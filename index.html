@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="vi" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>THANH STUDIO — AI-Native Creative Director & 24/7 Autonomous Booking Architect</title>
+  <meta name="description" content="High-converting SaaS Launch Videos, Executive Short-Form Media, and 24/7 AI Receptionist Booking Systems for Dental Clinics, MedSpas, and High-Ticket SMEs." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: '#06070a',
+            panel: '#0c0e14',
+            borderDark: '#1c202d',
+            neonLime: '#c4f82a',
+            neonCyan: '#00f0ff',
+            neonPurple: '#8b5cf6',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #06070a;
+      color: #f3f4f6;
+      overflow-x: hidden;
+    }
+    .grid-bg {
+      background-size: 44px 44px;
+      background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    }
+    .glow-lime {
+      box-shadow: 0 0 35px -5px rgba(196, 248, 42, 0.35);
+    }
+    .glow-cyan {
+      box-shadow: 0 0 35px -5px rgba(0, 240, 255, 0.25);
+    }
+    .glass-card {
+      background: rgba(12, 14, 20, 0.78);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .glass-card:hover {
+      border-color: rgba(196, 248, 42, 0.35);
+    }
+    input[type="range"] {
+      accent-color: #c4f82a;
+    }
+    .lang-en { display: none; }
+    html[data-lang="en"] .lang-vi { display: none !important; }
+    html[data-lang="en"] .lang-en { display: inline !important; }
+    html[data-lang="en"] div.lang-en,
+    html[data-lang="en"] p.lang-en,
+    html[data-lang="en"] section.lang-en { display: block !important; }
+    html[data-lang="en"] flex.lang-en { display: flex !important; }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-neonLime selection:text-obsidian grid-bg">
+
+  <!-- Ambient Top Glow -->
+  <div class="fixed top-0 left-1/2 -translate-x-1/2 w-[900px] h-[320px] bg-neonLime/10 blur-[150px] pointer-events-none -z-10"></div>
+  <div class="fixed top-1/3 right-0 w-[500px] h-[400px] bg-neonCyan/10 blur-[160px] pointer-events-none -z-10"></div>
+
+  <!-- NAVBAR -->
+  <header class="sticky top-0 z-50 border-b border-white/10 bg-obsidian/80 backdrop-blur-xl">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-xl bg-neonLime text-obsidian flex items-center justify-center font-black text-lg tracking-tighter shadow-lg group-hover:scale-105 transition">
+          TS
+        </div>
+        <div>
+          <div class="font-bold tracking-tight text-white flex items-center gap-2">
+            THANH.STUDIO
+            <span class="text-[10px] font-mono uppercase px-2 py-0.5 rounded-full bg-neonLime/15 text-neonLime border border-neonLime/30">v2.6 Engine</span>
+          </div>
+          <p class="text-xs text-gray-400 font-mono">AI Creative & Autonomous Systems</p>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-gray-300">
+        <a href="#flywheel" class="hover:text-neonLime transition">
+          <span class="lang-vi">Mô Hình Trinity</span>
+          <span class="lang-en">Trinity Flywheel</span>
+        </a>
+        <a href="#roi-calculator" class="hover:text-neonLime transition">
+          <span class="lang-vi">Tính Lợi Nhuận (ROI)</span>
+          <span class="lang-en">ROI Calculator</span>
+        </a>
+        <a href="#live-ai-demo" class="hover:text-neonLime transition flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-neonLime animate-ping"></span>
+          <span class="lang-vi">Test AI Lễ Tân</span>
+          <span class="lang-en">Live AI Demo</span>
+        </a>
+        <a href="#showreel" class="hover:text-neonLime transition">Showreel</a>
+        <a href="#pricing" class="hover:text-neonLime transition">
+          <span class="lang-vi">Bảng Giá</span>
+          <span class="lang-en">Pricing</span>
+        </a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <!-- Bilingual Switcher -->
+        <button id="langToggleBtn" onclick="toggleLanguage()" class="flex items-center gap-2 px-3.5 py-2 rounded-xl border border-white/15 bg-white/5 hover:bg-white/10 text-xs font-mono font-semibold text-white transition" title="Switch Language VI / EN">
+          <i data-lucide="globe" class="w-4 h-4 text-neonLime"></i>
+          <span id="langBadge">VI 🇻🇳 | EN</span>
+        </button>
+
+        <a href="#live-ai-demo" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-neonLime text-obsidian font-bold text-xs uppercase tracking-wider hover:bg-lime-300 transition glow-lime">
+          <span class="lang-vi">Đặt Lịch / Demo</span>
+          <span class="lang-en">Book Live Demo</span>
+          <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 1. HERO SECTION -->
+  <section class="relative pt-16 pb-24 lg:pt-24 lg:pb-32 border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-mono text-gray-300 mb-8">
+        <span class="w-2 h-2 rounded-full bg-neonLime"></span>
+        <span class="lang-vi">Đang nhận 3 suất Triển khai Hệ thống Tăng trưởng Quý này (VN & Global)</span>
+        <span class="lang-en">Accepting 3 Full-Stack Growth & AI Automation Clients This Quarter</span>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-7 space-y-6">
+          <div class="font-mono text-xs sm:text-sm uppercase tracking-widest text-neonLime font-semibold">
+            AI-Native Creative Director & 24/7 Autonomous Booking Architect
+          </div>
+
+          <h1 class="text-4xl sm:text-6xl font-black tracking-tight text-white leading-[1.08]">
+            <span class="lang-vi">Thu Hút Khách Hàng Bằng <span class="text-transparent bg-clip-text bg-gradient-to-r from-neonLime via-emerald-300 to-neonCyan">Video Đẳng Cấp.</span> Chốt Lịch Tự Động 24/7 Bằng <span class="underline decoration-neonLime/60">Lễ Tân AI.</span></span>
+            <span class="lang-en">Capture Attention With <span class="text-transparent bg-clip-text bg-gradient-to-r from-neonLime via-emerald-300 to-neonCyan">Kinetic Video.</span> Close Bookings 24/7 With <span class="underline decoration-neonLime/60">Autonomous AI.</span></span>
+          </h1>
+
+          <p class="text-lg sm:text-xl text-gray-400 max-w-2xl leading-relaxed">
+            <span class="lang-vi">Tôi giúp các Phòng khám Nha khoa, Thẩm mỹ viện, SME & Founder SaaS kết hợp **Video Ngắn Thương Hiệu (Code-Driven Motion)** với **Hệ Thống Lễ Tân AI Chốt Lịch 24/7** — nhân 3 tỷ lệ đặt lịch hẹn mà không cần thuê thêm nhân sự trực đêm.</span>
+            <span class="lang-en">We engineer a full-stack acquisition engine for Dental Clinics, MedSpas, SMEs, and SaaS Founders: combining **Code-Driven Motion Videos (PA4)** with a **24/7 Autonomous AI Booking Receptionist (PA1.1)**.</span>
+          </p>
+
+          <div class="flex flex-wrap items-center gap-4 pt-3">
+            <a href="#live-ai-demo" class="inline-flex items-center gap-2.5 px-7 py-4 rounded-2xl bg-neonLime text-obsidian font-extrabold text-sm sm:text-base hover:bg-lime-300 transition glow-lime">
+              <i data-lucide="bot" class="w-5 h-5"></i>
+              <span class="lang-vi">Trải Nghiệm Live AI Lễ Tân Ngay</span>
+              <span class="lang-en">Test Live AI Receptionist</span>
+            </a>
+
+            <a href="#roi-calculator" class="inline-flex items-center gap-2.5 px-6 py-4 rounded-2xl border border-white/15 bg-white/5 hover:bg-white/10 text-white font-semibold text-sm sm:text-base transition">
+              <i data-lucide="calculator" class="w-5 h-5 text-neonCyan"></i>
+              <span class="lang-vi">Tính Số Tiền Bạn Đang Đánh Rơi</span>
+              <span class="lang-en">Calculate Missed Revenue</span>
+            </a>
+          </div>
+
+          <!-- Key Metrics Strip -->
+          <div class="grid grid-cols-3 gap-4 pt-8 border-t border-white/10">
+            <div>
+              <div class="text-2xl sm:text-3xl font-black text-white font-mono">&lt; 3s</div>
+              <div class="text-xs text-gray-400 mt-1">
+                <span class="lang-vi">Tốc độ phản hồi khách 24/7</span>
+                <span class="lang-en">24/7 Lead Response Time</span>
+              </div>
+            </div>
+            <div>
+              <div class="text-2xl sm:text-3xl font-black text-neonLime font-mono">+210%</div>
+              <div class="text-xs text-gray-400 mt-1">
+                <span class="lang-vi">Tỷ lệ khách đặt lịch ca đêm</span>
+                <span class="lang-en">After-Hours Booking Lift</span>
+              </div>
+            </div>
+            <div>
+              <div class="text-2xl sm:text-3xl font-black text-neonCyan font-mono">-70%</div>
+              <div class="text-xs text-gray-400 mt-1">
+                <span class="lang-vi">Chi phí vận hành & sản xuất</span>
+                <span class="lang-en">Payroll & Production Cost</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Right Terminal Card -->
+        <div class="lg:col-span-5">
+          <div class="glass-card rounded-3xl p-6 border border-white/15 shadow-2xl relative overflow-hidden">
+            <div class="flex items-center justify-between pb-4 mb-4 border-b border-white/10">
+              <div class="flex items-center gap-2">
+                <span class="w-3 h-3 rounded-full bg-red-500/80"></span>
+                <span class="w-3 h-3 rounded-full bg-yellow-500/80"></span>
+                <span class="w-3 h-3 rounded-full bg-emerald-500/80"></span>
+                <span class="ml-2 font-mono text-xs text-gray-400">autonomous_pipeline.sh</span>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-md bg-emerald-500/15 text-emerald-400 font-mono text-[11px]">LIVE 24/7</span>
+            </div>
+
+            <div class="space-y-3.5 font-mono text-xs">
+              <div class="p-3.5 rounded-2xl bg-white/[0.03] border border-white/10">
+                <div class="text-neonCyan font-semibold mb-1">[01] PA4 MOTION ENGINE — TRAFFIC HOOK</div>
+                <p class="text-gray-300 leading-relaxed">
+                  <span class="lang-vi">→ Render Video 9:16 &amp; SaaS Launch Reel 60fps bằng Code (HyperFrames / Remotion / Kinetic 3D). Thu hút khách hàng chất lượng cao.</span>
+                  <span class="lang-en">→ Code-driven 60fps Launch Videos &amp; Executive Short-form Reels that stop the scroll and build instant authority.</span>
+                </p>
+              </div>
+
+              <div class="flex justify-center">
+                <i data-lucide="arrow-down" class="w-4 h-4 text-neonLime animate-bounce"></i>
+              </div>
+
+              <div class="p-3.5 rounded-2xl bg-neonLime/10 border border-neonLime/30">
+                <div class="text-neonLime font-semibold mb-1">[02] PA1.1 AI RECEPTIONIST — INSTANT CAPTURE</div>
+                <p class="text-gray-200 leading-relaxed">
+                  <span class="lang-vi">→ Khách inbox lúc 23:45 đêm hỏi giá bọc răng sứ / demo phần mềm. AI trả lời trong 2 giây, tư vấn đúng bảng giá &amp; xin SĐT.</span>
+                  <span class="lang-en">→ Prospect messages at 11:45 PM asking for pricing. AI replies in 2s, qualifies budget, and captures phone + booking slot.</span>
+                </p>
+              </div>
+
+              <div class="flex justify-center">
+                <i data-lucide="arrow-down" class="w-4 h-4 text-neonLime animate-bounce"></i>
+              </div>
+
+              <div class="p-3.5 rounded-2xl bg-white/[0.03] border border-white/10">
+                <div class="text-emerald-400 font-semibold mb-1">[03] GOOGLE CALENDAR + TELEGRAM ALERT</div>
+                <p class="text-gray-300 leading-relaxed">
+                  <span class="lang-vi">→ Lịch hẹn tự động ghi vào CRM &amp; bắn thông báo Telegram về máy chủ doanh nghiệp lúc sáng sớm hôm sau.</span>
+                  <span class="lang-en">→ Appointment auto-synced to calendar + instant Telegram lead alert sent to your sales team.</span>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. THE TRINITY FLYWHEEL SECTION -->
+  <section id="flywheel" class="py-24 border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <div class="text-xs font-mono uppercase tracking-widest text-neonLime mb-3">THE TRINITY FLYWHEEL ARCHITECTURE</div>
+        <h2 class="text-3xl sm:text-5xl font-black text-white tracking-tight">
+          <span class="lang-vi">Tại Sao 90% Doanh Nghiệp Đốt Tiền Quảng Cáo Mà Vẫn Rớt Khách?</span>
+          <span class="lang-en">Why 90% of Clinics &amp; SMEs Burn Ad Spend Without Scaling Revenue</span>
+        </h2>
+        <p class="text-gray-400 mt-4 text-base sm:text-lg">
+          <span class="lang-vi">Làm video hay mà không có người trực chốt lịch ngay lập tức = Mất khách. Có nhân viên trực page nhưng không có video thu hút = Không có khách. Hệ thống **Trinity Flywheel** giải quyết triệt để cả hai.</span>
+          <span class="lang-en">Great videos with slow human replies = lost leads. Fast replies with boring content = zero traffic. The **Trinity Flywheel** unifies attention and autonomous conversion.</span>
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8">
+        <!-- Pillar 1 -->
+        <div class="glass-card rounded-3xl p-8 transition relative group">
+          <div class="w-12 h-12 rounded-2xl bg-neonCyan/15 border border-neonCyan/30 flex items-center justify-center text-neonCyan mb-6">
+            <i data-lucide="clapperboard" class="w-6 h-6"></i>
+          </div>
+          <div class="font-mono text-xs text-neonCyan uppercase mb-2">PILLAR 01 • PA4 VIDEO ENGINE</div>
+          <h3 class="text-xl font-bold text-white mb-3">
+            <span class="lang-vi">Video Ngắn &amp; Launch Film Đẳng Cấp</span>
+            <span class="lang-en">High-Impact Short-Form &amp; Launch Video</span>
+          </h3>
+          <p class="text-sm text-gray-400 leading-relaxed mb-6">
+            <span class="lang-vi">Sản xuất video 9:16 cho CEO/Bác sĩ &amp; video ra mắt sản phẩm SaaS bằng công nghệ đồ họa lập trình (Code-Driven Typography, 3D HUD, Dynamic B-Roll) giúp tăng 300% tỷ lệ giữ chân người xem.</span>
+            <span class="lang-en">Code-engineered kinetic typography, 3D UI showcases, and executive talking-head reels that position your brand as the #1 authority in your niche.</span>
+          </p>
+          <div class="pt-4 border-t border-white/10 text-xs font-mono text-gray-300 flex items-center justify-between">
+            <span>Attention Multiplier</span>
+            <span class="text-neonCyan font-bold">3.4x CTR</span>
+          </div>
+        </div>
+
+        <!-- Pillar 2 -->
+        <div class="glass-card rounded-3xl p-8 transition relative group border-neonLime/40">
+          <div class="absolute -top-3 right-6 px-3 py-1 rounded-full bg-neonLime text-obsidian font-mono font-bold text-[10px] uppercase">
+            Core Conversion Engine
+          </div>
+          <div class="w-12 h-12 rounded-2xl bg-neonLime/15 border border-neonLime/30 flex items-center justify-center text-neonLime mb-6">
+            <i data-lucide="bot" class="w-6 h-6"></i>
+          </div>
+          <div class="font-mono text-xs text-neonLime uppercase mb-2">PILLAR 02 • PA1.1 AI RECEPTIONIST</div>
+          <h3 class="text-xl font-bold text-white mb-3">
+            <span class="lang-vi">Lễ Tân AI Trực Page &amp; Chốt Lịch 24/7</span>
+            <span class="lang-en">24/7 Autonomous AI Booking Agent</span>
+          </h3>
+          <p class="text-sm text-gray-400 leading-relaxed mb-6">
+            <span class="lang-vi">Huấn luyện riêng trên bảng giá, quy trình &amp; giọng điệu doanh nghiệp của bạn. Phản hồi khách trong 3 giây lúc 2h sáng, xử lý từ chối khéo léo và khóa lịch hẹn có SĐT thật.</span>
+            <span class="lang-en">Trained on your exact pricing, FAQs, and clinical/SaaS SOPs. Handles objections at 2 AM, checks availability, and locks in verified appointments.</span>
+          </p>
+          <div class="pt-4 border-t border-white/10 text-xs font-mono text-gray-300 flex items-center justify-between">
+            <span>Response Latency</span>
+            <span class="text-neonLime font-bold">&lt; 2.5 Seconds</span>
+          </div>
+        </div>
+
+        <!-- Pillar 3 -->
+        <div class="glass-card rounded-3xl p-8 transition relative group">
+          <div class="w-12 h-12 rounded-2xl bg-purple-500/15 border border-purple-500/30 flex items-center justify-center text-purple-400 mb-6">
+            <i data-lucide="trending-up" class="w-6 h-6"></i>
+          </div>
+          <div class="font-mono text-xs text-purple-400 uppercase mb-2">PILLAR 03 • COMPOUND ROI</div>
+          <h3 class="text-xl font-bold text-white mb-3">
+            <span class="lang-vi">Nhân 3 Doanh Thu • Cắt Giảm 70% Chi Phí</span>
+            <span class="lang-en">3x Revenue Velocity • 70% Lower Overhead</span>
+          </h3>
+          <p class="text-sm text-gray-400 leading-relaxed mb-6">
+            <span class="lang-vi">Không còn cảnh sáng ngủ dậy thấy khách nhắn từ đêm qua đã sang đối thủ. Mọi lead được gom vào phễu, phân loại độ nét và báo cáo trực tiếp qua Telegram/CRM.</span>
+            <span class="lang-en">Eliminate lead leakage forever. Every nocturnal or weekend inquiry is nurtured, booked, and pushed directly to your sales team's calendar.</span>
+          </p>
+          <div class="pt-4 border-t border-white/10 text-xs font-mono text-gray-300 flex items-center justify-between">
+            <span>Overhead Saved</span>
+            <span class="text-purple-400 font-bold">-70% HR Cost</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. INTERACTIVE ROI CALCULATOR -->
+  <section id="roi-calculator" class="py-24 border-b border-white/10 bg-panel/40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+        <!-- Sliders Column -->
+        <div class="lg:col-span-7 space-y-8">
+          <div>
+            <div class="text-xs font-mono uppercase tracking-widest text-neonCyan mb-2">INTERACTIVE REVENUE LEAKAGE CALCULATOR</div>
+            <h2 class="text-3xl sm:text-4xl font-black text-white tracking-tight">
+              <span class="lang-vi">Máy Tính Lợi Nhuận: Bạn Đang Đánh Rơi Bao Nhiêu Tiền Mỗi Tháng?</span>
+              <span class="lang-en">ROI Calculator: How Much Revenue Are You Losing After Hours?</span>
+            </h2>
+            <p class="text-gray-400 mt-2 text-sm sm:text-base">
+              <span class="lang-vi">Kéo thanh trượt bên dưới theo số liệu thực tế của Phòng khám / Doanh nghiệp bạn để xem số tiền bị rò rỉ do phản hồi chậm sau 18h tối.</span>
+              <span class="lang-en">Adjust the sliders below based on your monthly lead volume and average customer value to see your hidden revenue leak.</span>
+            </p>
+          </div>
+
+          <div class="glass-card rounded-3xl p-6 sm:p-8 space-y-7">
+            <!-- Slider 1: Leads per month -->
+            <div>
+              <div class="flex justify-between items-center mb-2">
+                <label class="text-sm font-semibold text-gray-200">
+                  <span class="lang-vi">1. Số lượng tin nhắn / khách hỏi mỗi tháng:</span>
+                  <span class="lang-en">1. Monthly Inbound Inquiries / Messages:</span>
+                </label>
+                <span id="leadsValueDisplay" class="font-mono text-lg font-bold text-neonLime">450 khách</span>
+              </div>
+              <input id="leadsInput" type="range" min="50" max="3000" step="50" value="450" oninput="updateROI()" class="w-full h-2 bg-gray-800 rounded-lg cursor-pointer" />
+              <div class="flex justify-between text-[11px] font-mono text-gray-500 mt-1">
+                <span>50</span>
+                <span>1,500</span>
+                <span>3,000+</span>
+              </div>
+            </div>
+
+            <!-- Slider 2: Average Customer Value (VND in millions / USD) -->
+            <div>
+              <div class="flex justify-between items-center mb-2">
+                <label class="text-sm font-semibold text-gray-200">
+                  <span class="lang-vi">2. Giá trị trung bình 1 khách hàng chốt thành công:</span>
+                  <span class="lang-en">2. Average Customer Lifetime / Order Value:</span>
+                </label>
+                <span id="aovValueDisplay" class="font-mono text-lg font-bold text-neonCyan">5.000.000 đ</span>
+              </div>
+              <input id="aovInput" type="range" min="1" max="50" step="1" value="5" oninput="updateROI()" class="w-full h-2 bg-gray-800 rounded-lg cursor-pointer" />
+              <div class="flex justify-between text-[11px] font-mono text-gray-500 mt-1">
+                <span>1M VND ($50)</span>
+                <span>25M VND ($1,000)</span>
+                <span>50M VND ($2,000)</span>
+              </div>
+            </div>
+
+            <!-- Slider 3: Night / Slow reply drop-off rate -->
+            <div>
+              <div class="flex justify-between items-center mb-2">
+                <label class="text-sm font-semibold text-gray-200">
+                  <span class="lang-vi">3. Tỷ lệ khách nhắn ngoài giờ / chờ lâu bị rớt (%):</span>
+                  <span class="lang-en">3. After-Hours / Slow-Reply Lead Drop-off Rate (%):</span>
+                </label>
+                <span id="dropValueDisplay" class="font-mono text-lg font-bold text-rose-400">35%</span>
+              </div>
+              <input id="dropInput" type="range" min="10" max="75" step="5" value="35" oninput="updateROI()" class="w-full h-2 bg-gray-800 rounded-lg cursor-pointer" />
+              <div class="flex justify-between text-[11px] font-mono text-gray-500 mt-1">
+                <span>10%</span>
+                <span>40% (Trung bình ngành)</span>
+                <span>75%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Results Column -->
+        <div class="lg:col-span-5">
+          <div class="glass-card rounded-3xl p-8 border-2 border-neonLime/40 relative overflow-hidden">
+            <div class="text-xs font-mono uppercase tracking-wider text-gray-400 mb-6 flex items-center justify-between">
+              <span>REAL-TIME DIAGNOSTIC REPORT</span>
+              <span class="text-neonLime">● AUTO-CALCULATED</span>
+            </div>
+
+            <div class="space-y-6">
+              <div class="p-5 rounded-2xl bg-rose-500/10 border border-rose-500/30">
+                <div class="text-xs font-mono uppercase text-rose-300">
+                  <span class="lang-vi">⚠️ SỐ TIỀN ĐANG ĐÁNH RƠI MỖI THÁNG (ƯỚC TÍNH):</span>
+                  <span class="lang-en">⚠️ ESTIMATED REVENUE LOST EVERY MONTH:</span>
+                </div>
+                <div id="lostRevenueDisplay" class="text-3xl sm:text-4xl font-black text-rose-400 font-mono mt-2">
+                  118.125.000 đ
+                </div>
+                <div id="lostLeadsCount" class="text-xs text-gray-400 mt-1">
+                  (~24 khách hàng tiềm năng bỏ đi vì không ai trả lời kịp)
+                </div>
+              </div>
+
+              <div class="p-5 rounded-2xl bg-neonLime/10 border border-neonLime/40">
+                <div class="text-xs font-mono uppercase text-neonLime">
+                  <span class="lang-vi">🚀 DOANH THU THU THÊM KHI LẮP AI LỄ TÂN + VIDEO PA4:</span>
+                  <span class="lang-en">🚀 RECOVERED MONTHLY REVENUE WITH PA1.1 + PA4:</span>
+                </div>
+                <div id="recoveredRevenueDisplay" class="text-3xl sm:text-4xl font-black text-neonLime font-mono mt-2">
+                  +88.590.000 đ/tháng
+                </div>
+                <div class="text-xs text-gray-300 mt-1">
+                  <span class="lang-vi">Khôi phục 75% lượng khách rớt ca đêm &amp; cuối tuần tự động 24/7.</span>
+                  <span class="lang-en">Recovers ~75% of missed after-hours bookings automatically.</span>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between pt-2 text-xs font-mono text-gray-400">
+                <span>
+                  <span class="lang-vi">Thời gian hoàn vốn hệ thống:</span>
+                  <span class="lang-en">Estimated Payback Period:</span>
+                </span>
+                <span class="text-white font-bold bg-white/10 px-3 py-1 rounded-lg">&lt; 11 Days</span>
+              </div>
+
+              <a href="#live-ai-demo" class="w-full inline-flex items-center justify-center gap-2 py-4 px-6 rounded-2xl bg-neonLime text-obsidian font-black text-sm uppercase tracking-wider hover:bg-lime-300 transition glow-lime">
+                <span class="lang-vi">Bịt Lỗ Hổng Doanh Thu Ngay Hôm Nay</span>
+                <span class="lang-en">Plug Your Revenue Leak Today</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. INTERACTIVE AI RECEPTIONIST CHAT WIDGET -->
+  <section id="live-ai-demo" class="py-24 border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-neonLime/15 text-neonLime font-mono text-xs mb-3">
+          <span class="w-2 h-2 rounded-full bg-neonLime animate-ping"></span>
+          INTERACTIVE SANDBOX • PA1.1 AI RECEPTIONIST
+        </div>
+        <h2 class="text-3xl sm:text-5xl font-black text-white tracking-tight">
+          <span class="lang-vi">Chat Thử Với Lễ Tân AI 24/7 Ngay Tại Đây</span>
+          <span class="lang-en">Test-Drive The 24/7 AI Receptionist Live</span>
+        </h2>
+        <p class="text-gray-400 mt-3 text-base">
+          <span class="lang-vi">Bấm chọn ngành nghề bên dưới và đóng vai một khách hàng khó tính nhắn tin lúc nửa đêm để xem AI xử lý và chốt lịch hẹn mượt như thế nào.</span>
+          <span class="lang-en">Select an industry persona below and test how the AI handles pricing questions, objections, and appointment booking in real time.</span>
+        </p>
+      </div>
+
+      <!-- Industry Selector Tabs -->
+      <div class="flex flex-wrap justify-center gap-3 mb-8">
+        <button onclick="switchIndustry('dental')" id="tab-dental" class="px-5 py-3 rounded-2xl font-bold text-xs sm:text-sm flex items-center gap-2 transition bg-neonLime text-obsidian">
+          <i data-lucide="smile" class="w-4 h-4"></i>
+          <span class="lang-vi">🦷 Nha Khoa Quốc Tế (Dental Clinic)</span>
+          <span class="lang-en">🦷 Luxury Dental Clinic</span>
+        </button>
+        <button onclick="switchIndustry('medspa')" id="tab-medspa" class="px-5 py-3 rounded-2xl font-bold text-xs sm:text-sm flex items-center gap-2 transition bg-white/5 text-gray-300 border border-white/10 hover:bg-white/10">
+          <i data-lucide="sparkles" class="w-4 h-4"></i>
+          <span class="lang-vi">✨ Thẩm Mỹ Viện &amp; Spa (MedSpa)</span>
+          <span class="lang-en">✨ Aesthetic MedSpa Clinic</span>
+        </button>
+        <button onclick="switchIndustry('saas')" id="tab-saas" class="px-5 py-3 rounded-2xl font-bold text-xs sm:text-sm flex items-center gap-2 transition bg-white/5 text-gray-300 border border-white/10 hover:bg-white/10">
+          <i data-lucide="cpu" class="w-4 h-4"></i>
+          <span class="lang-vi">💻 Phần Mềm B2B / SaaS (Tech Demo)</span>
+          <span class="lang-en">💻 B2B SaaS Enterprise Sales</span>
+        </button>
+      </div>
+
+      <!-- Chat Interface Box -->
+      <div class="max-w-4xl mx-auto glass-card rounded-3xl border border-white/15 overflow-hidden shadow-2xl">
+        <!-- Top Bar -->
+        <div class="px-6 py-4 bg-white/[0.03] border-b border-white/10 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-2xl bg-neonLime/20 border border-neonLime/40 flex items-center justify-center text-neonLime">
+              <i data-lucide="bot" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <div id="agentHeaderTitle" class="font-bold text-white text-sm">Lễ Tân AI — Nha Khoa Quốc Tế AuraDental</div>
+              <div class="text-[11px] font-mono text-emerald-400 flex items-center gap-1.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                Online 24/7 • Trả lời tức thì • Kết nối Google Calendar
+              </div>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <a href="./demo/" class="text-xs font-mono text-obsidian bg-neonLime hover:bg-lime-300 font-bold flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl transition">
+              <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+              <span class="lang-vi">Mở Full Studio (n8n + Calendar)</span>
+              <span class="lang-en">Open Full Studio (n8n + Calendar)</span>
+            </a>
+            <button onclick="resetChat()" class="text-xs font-mono text-gray-400 hover:text-white flex items-center gap-1 px-3 py-1.5 rounded-xl bg-white/5 border border-white/10">
+              <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Reset
+            </button>
+          </div>
+        </div>
+
+        <!-- Messages Feed -->
+        <div id="chatMessages" class="h-[360px] overflow-y-auto p-6 space-y-4 bg-obsidian/60">
+          <!-- Injected by JS -->
+        </div>
+
+        <!-- Quick Prompt Chips -->
+        <div class="px-6 py-3 bg-white/[0.02] border-t border-white/10 flex flex-wrap items-center gap-2">
+          <span class="text-[11px] font-mono text-gray-400 mr-1">Gợi ý bấm nhanh:</span>
+          <div id="quickChipsContainer" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <!-- Input Form -->
+        <form onsubmit="handleChatSubmit(event)" class="p-4 bg-panel border-t border-white/10 flex gap-3">
+          <input id="chatInputBox" type="text" placeholder="Nhập tin nhắn thử thách AI (VD: Giá bao nhiêu? Đặt lịch tối mai lúc 19h SĐT 0912345678)..." class="flex-1 bg-obsidian border border-white/15 rounded-2xl px-4 py-3 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-neonLime" />
+          <button type="submit" class="px-6 py-3 rounded-2xl bg-neonLime text-obsidian font-extrabold text-sm hover:bg-lime-300 transition flex items-center gap-2">
+            <span>Gửi</span>
+            <i data-lucide="send" class="w-4 h-4"></i>
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. SHOWREEL GALLERY (PA4.1 & PA4.2) -->
+  <section id="showreel" class="py-24 border-b border-white/10 bg-panel/30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
+        <div>
+          <div class="text-xs font-mono uppercase tracking-widest text-neonCyan mb-2">CODE-DRIVEN VIDEO STUDIO (PA4.1 &amp; PA4.2)</div>
+          <h2 class="text-3xl sm:text-5xl font-black text-white tracking-tight">
+            <span class="lang-vi">Showreel: Video Dựng Bằng Code &amp; AI</span>
+            <span class="lang-en">Showreel: Code-Engineered Motion &amp; Reels</span>
+          </h2>
+        </div>
+        <p class="text-gray-400 text-sm max-w-md font-mono">
+          Rendered locally on Linux GPU with HyperFrames, Remotion, GSAP &amp; FFmpeg. Zero generic Canva templates.
+        </p>
+      </div>
+
+      <div class="grid lg:grid-cols-2 gap-8">
+        <!-- Showreel Card 1: PA4.1 SaaS Launch Video -->
+        <div class="glass-card rounded-3xl overflow-hidden border border-white/15 flex flex-col justify-between">
+          <div class="relative aspect-video bg-black flex items-center justify-center overflow-hidden group">
+            <video class="w-full h-full object-cover" controls preload="metadata" poster="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='1280' height='720'><rect width='100%' height='100%' fill='%23090b10'/><text x='50%' y='45%' fill='%23c4f82a' font-family='monospace' font-size='28' font-weight='bold' text-anchor='middle'>PA4.1 — 72H SAAS LAUNCH SHOWREEL (16:9)</text><text x='50%' y='55%' fill='%239ca3af' font-family='sans-serif' font-size='16' text-anchor='middle'>./renders/pa4_1_saas_launch_showreel.mp4</text></svg>">
+              <source src="./renders/pa4_1_saas_launch_showreel.mp4" type="video/mp4" />
+            </video>
+            <div class="absolute top-4 left-4 px-3 py-1 rounded-full bg-obsidian/80 border border-neonLime/40 text-neonLime font-mono text-xs">
+              PA4.1 • 16:9 SaaS Product Launch
+            </div>
+          </div>
+
+          <div class="p-6 sm:p-8">
+            <div class="flex items-center justify-between text-xs font-mono text-gray-400 mb-2">
+              <span>ENGINE: HYPERFRAMES + GSAP + 3D HUD</span>
+              <span class="text-neonLime">1920x1080 • 60FPS</span>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-2">
+              <span class="lang-vi">PA4.1 — Video Ra Mắt Sản Phẩm SaaS &amp; AI Trong 72 Giờ</span>
+              <span class="lang-en">PA4.1 — 72-Hour SaaS &amp; AI Product Launch Film</span>
+            </h3>
+            <p class="text-sm text-gray-400 leading-relaxed mb-4">
+              <span class="lang-vi">Thiết kế chuyển động Kinetic Typography kết hợp mô phỏng giao diện UI sản phẩm sắc nét đến từng pixel. Dành cho Founder gọi vốn, ra mắt trên ProductHunt, X (Twitter) và Landing Page.</span>
+              <span class="lang-en">High-velocity kinetic typography paired with pixel-accurate interactive UI choreography. Built for ProductHunt launches, VCs, and hero landing pages.</span>
+            </p>
+            <div class="text-xs font-mono text-gray-500 bg-obsidian/70 px-3 py-2 rounded-xl border border-white/5 truncate">
+              Path: ./renders/pa4_1_saas_launch_showreel.mp4
+            </div>
+          </div>
+        </div>
+
+        <!-- Showreel Card 2: PA4.2 Executive Short-Form -->
+        <div class="glass-card rounded-3xl overflow-hidden border border-white/15 flex flex-col justify-between">
+          <div class="relative aspect-video bg-black flex items-center justify-center overflow-hidden group">
+            <video class="w-full h-full object-cover" controls preload="metadata" poster="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='1280' height='720'><rect width='100%' height='100%' fill='%23090b10'/><text x='50%' y='45%' fill='%2300f0ff' font-family='monospace' font-size='28' font-weight='bold' text-anchor='middle'>PA4.2 — EXECUTIVE SHORT-FORM REEL (9:16)</text><text x='50%' y='55%' fill='%239ca3af' font-family='sans-serif' font-size='16' text-anchor='middle'>./renders/pa4_2_executive_short_showreel.mp4</text></svg>">
+              <source src="./renders/pa4_2_executive_short_showreel.mp4" type="video/mp4" />
+            </video>
+            <div class="absolute top-4 left-4 px-3 py-1 rounded-full bg-obsidian/80 border border-neonCyan/40 text-neonCyan font-mono text-xs">
+              PA4.2 • 9:16 Executive Authority Shorts
+            </div>
+          </div>
+
+          <div class="p-6 sm:p-8">
+            <div class="flex items-center justify-between text-xs font-mono text-gray-400 mb-2">
+              <span>ENGINE: FILMCRAFT + EMBEDDED CAPTIONS + SFX</span>
+              <span class="text-neonCyan">1080x1920 • 60FPS</span>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-2">
+              <span class="lang-vi">PA4.2 — Gói 15 Video Ngắn Xây Thương Hiệu Chủ Doanh Nghiệp</span>
+              <span class="lang-en">PA4.2 — Executive &amp; Clinic Founder Short-Form Engine</span>
+            </h3>
+            <p class="text-sm text-gray-400 leading-relaxed mb-4">
+              <span class="lang-vi">Chữ chìm sau lưng chủ thể (Depth-Matted Captions), đồ họa số liệu nổi trực quan, âm thanh SFX chuẩn điện ảnh giúp Bác sĩ / CEO xây kênh TikTok, Reels &amp; Shorts thu hút khách hàng cao cấp.</span>
+              <span class="lang-en">Subject-matted depth typography, dynamic data callouts, and studio-mastered -14 LUFS sound design tailored for TikTok, Reels, and YouTube Shorts.</span>
+            </p>
+            <div class="text-xs font-mono text-gray-500 bg-obsidian/70 px-3 py-2 rounded-xl border border-white/5 truncate">
+              Path: ./renders/pa4_2_executive_short_showreel.mp4
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. PRICING PACKAGES (VN & GLOBAL) -->
+  <section id="pricing" class="py-24 border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <div class="text-xs font-mono uppercase tracking-widest text-neonLime mb-3">TRANSPARENT PRODUCTIZED PRICING (VN &amp; GLOBAL)</div>
+        <h2 class="text-3xl sm:text-5xl font-black text-white tracking-tight">
+          <span class="lang-vi">Bảng Giá Đầu Tư Hệ Thống Tăng Trưởng</span>
+          <span class="lang-en">Productized Packages &amp; Growth Retainers</span>
+        </h2>
+        <p class="text-gray-400 mt-4 text-base">
+          <span class="lang-vi">Rõ ràng, minh bạch, bàn giao đúng hạn. Không chi phí ẩn. Chọn gói lẻ từng cấu phần hoặc Gói Combo Hủy Diệt để tự động hóa toàn diện.</span>
+          <span class="lang-en">Clear deliverables, rapid turnaround, and measurable ROI for both Vietnam and Global markets.</span>
+        </p>
+      </div>
+
+      <div class="grid lg:grid-cols-4 gap-6 items-stretch">
+        <!-- Package 1: PA4.1 -->
+        <div class="glass-card rounded-3xl p-7 flex flex-col justify-between">
+          <div>
+            <div class="font-mono text-xs text-neonCyan uppercase mb-2">PA4.1 • LAUNCH FILM</div>
+            <h3 class="text-xl font-bold text-white mb-2">72h SaaS Launch Video</h3>
+            <p class="text-xs text-gray-400 mb-6">
+              <span class="lang-vi">1 Video Ra mắt sản phẩm / Dịch vụ chủ lực 60–90s dựng bằng Code &amp; Motion 60fps.</span>
+              <span class="lang-en">One 60–90s flagship product launch video engineered in code at 60fps.</span>
+            </p>
+            <div class="mb-6 pb-6 border-b border-white/10">
+              <div class="text-3xl font-black text-white font-mono">12.000.000 đ</div>
+              <div class="text-xs font-mono text-neonCyan mt-1">Global: $790 USD / video</div>
+            </div>
+            <ul class="space-y-3 text-xs text-gray-300 mb-8">
+              <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-neonLime shrink-0"></i><span>Kịch bản chuyển đổi cao &amp; Storyboard</span></li>
+              <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-neonLime shrink-0"></i><span>Quay UI sản phẩm sắc nét + Kinetic Motion</span></li>
+              <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-neonLime shrink-0"></i><span>Master âm thanh SFX &amp; BGM bản quyền</span></li>
+              <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-neonLime shrink-0"></i><span>Bàn giao cả bản ngang 16:9 &amp; dọc 9:16</span></li>
+            </ul>
+          </div>
+          <a href="#live-ai-demo" class="w-full py-3.5 rounded-xl bg-white/10 hover:bg-white/15 text-white font-bold text-xs uppercase tracking-wider text-center transition">
+            <span class="lang-vi">Chọn Gói PA4.1</span>
+            <span class="lang-en">Select PA4.1</span>
+          </a>
+        </div>
+
+        <!-- Package 2: PA4.2 -->
+        <div class="glass-card rounded-3xl p-7 flex flex-col justify-between">
+          <div>
+            <div class="font-mono text-xs text-neonCyan uppercase mb-2">PA4.2 • AUTHORITY RETAINER</div>
+            <h3 class="text-xl font-bold text-white mb-2">15 Executive Shorts / Mo</h3>
+            <p class="text-xs text-gray-400 mb-6">
+              <span class="lang-vi">15 Video ngắn 9:16/tháng xây nhân hiệu chất lượng cao cho Bác sĩ, CEO, Founder.</span>
+              <span class="lang-en">15 high-retention vertical reels/month for Founders, Doctors, and Executives.</span>
+            </p>
+            <div class="mb-6 pb-6 border-b border-white/10">
+              <div class="text-3xl font-black text-white font-mono">18.000.000 đ<span class="text-sm font-normal text-gray-400">/tháng</span></div>
+              <div class="text-xs font-mono text-neonCyan mt-1">Global: $1,250 USD / month</div>
+            </div>
+            <ul class="space-y-3 text-xs text-gray-300 mb-8">
+              <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-neonLime shrink-0"></i><span>Bộ 15 Kịch bản + Máy nhắc chữ quay trong 2h</span></li>
+              <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-neonLime shrink-0"></i><span>Caption chữ chìm sau chủ thể &amp; đồ họa B-Roll</span></li>
+              <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-neonLime shrink-0"></i><span>Lọc ồn phòng thu AI (-14 LUFS)</span></li>
+              <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-neonLime shrink-0"></i><span>Tối ưu Hook 3 giây đầu tăng chuyển đổi inbox</span></li>
+            </ul>
+          </div>
+          <a href="#live-ai-demo" class="w-full py-3.5 rounded-xl bg-white/10 hover:bg-white/15 text-white font-bold text-xs uppercase tracking-wider text-center transition">
+            <span class="lang-vi">Chọn Gói PA4.2</span>
+            <span class="lang-en">Select PA4.2</span>
+          </a>
+        </div>
+
+        <!-- Package 3: PA1.1 -->
+        <div class="glass-card rounded-3xl p-7 flex flex-col justify-between">
+          <div>
+            <div class="font-mono text-xs text-neonLime uppercase mb-2">PA1.1 • AI BOOKING AGENT</div>
+            <h3 class="text-xl font-bold text-white mb-2">24/7 AI Receptionist</h3>
+            <p class="text-xs text-gray-400 mb-6">
+              <span class="lang-vi">Hệ thống Lễ tân AI trực Fanpage/Web/Zalo 24/7, tự động tư vấn &amp; chốt lịch hẹn.</span>
+              <span class="lang-en">Autonomous 24/7 AI booking agent trained on your clinic or business SOPs.</span>
+            </p>
+            <div class="mb-6 pb-6 border-b border-white/10">
+              <div class="text-3xl font-black text-white font-mono">9.500.000 đ<span class="text-sm font-normal text-gray-400"> setup</span></div>
+              <div class="text-xs font-mono text-neonLime mt-1">+ 2.5M/tháng (Global: $650 + $150/mo)</div>
+            </div>
+            <ul class="space-y-3 text-xs text-gray-300 mb-8">
+              <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-neonLime shrink-0"></i><span>Huấn luyện AI chuẩn bảng giá &amp; dịch vụ riêng</span></li>
+              <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-neonLime shrink-0"></i><span>Phản hồi khách &lt; 3 giây cả đêm lẫn Lễ Tết</span></li>
+              <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-neonLime shrink-0"></i><span>Tự động thu SĐT, giờ hẹn &amp; ghi vào CRM</span></li>
+              <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-neonLime shrink-0"></i><span>Bắn cảnh báo Khách Nóng về Telegram tức thì</span></li>
+            </ul>
+          </div>
+          <a href="#live-ai-demo" class="w-full py-3.5 rounded-xl bg-white/10 hover:bg-white/15 text-white font-bold text-xs uppercase tracking-wider text-center transition">
+            <span class="lang-vi">Lắp Đặt AI Lễ Tân</span>
+            <span class="lang-en">Deploy PA1.1 AI</span>
+          </a>
+        </div>
+
+        <!-- Package 4: COMBO FULL-STACK GROWTH ENGINE -->
+        <div class="glass-card rounded-3xl p-7 flex flex-col justify-between border-2 border-neonLime relative glow-lime">
+          <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-neonLime text-obsidian font-mono font-black text-[10px] uppercase tracking-wider whitespace-nowrap">
+            🔥 GÓI COMBO HỦY DIỆT • BEST ROI
+          </div>
+          <div>
+            <div class="font-mono text-xs text-neonLime uppercase mb-2">FULL-STACK GROWTH ENGINE</div>
+            <h3 class="text-xl font-black text-white mb-2">Trinity Autonomous Suite</h3>
+            <p class="text-xs text-gray-300 mb-6">
+              <span class="lang-vi">Trọn gói Video kéo khách + Lễ tân AI khóa lịch 24/7 + Landing Page phễu chuyển đổi.</span>
+              <span class="lang-en">Complete Content + 24/7 AI Booking Receptionist + High-Converting Funnel.</span>
+            </p>
+            <div class="mb-6 pb-6 border-b border-white/10">
+              <div class="text-3xl font-black text-neonLime font-mono">29.000.000 đ<span class="text-sm font-normal text-gray-300">/tháng</span></div>
+              <div class="text-xs font-mono text-white mt-1">Global: $1,950 USD / month (Save 30%)</div>
+            </div>
+            <ul class="space-y-3 text-xs text-gray-200 mb-8">
+              <li class="flex items-start gap-2"><i data-lucide="sparkles" class="w-4 h-4 text-neonLime shrink-0"></i><span><strong>15 Video Ngắn PA4.2</strong> xây kênh chủ doanh nghiệp</span></li>
+              <li class="flex items-start gap-2"><i data-lucide="sparkles" class="w-4 h-4 text-neonLime shrink-0"></i><span><strong>01 Video Launch PA4.1</strong> chạy Ads chủ lực</span></li>
+              <li class="flex items-start gap-2"><i data-lucide="sparkles" class="w-4 h-4 text-neonLime shrink-0"></i><span><strong>Hệ thống Lễ Tân AI PA1.1</strong> trực chốt khách 24/7</span></li>
+              <li class="flex items-start gap-2"><i data-lucide="sparkles" class="w-4 h-4 text-neonLime shrink-0"></i><span><strong>Tặng kèm Website Phễu B2B</strong> + Máy tính ROI riêng</span></li>
+            </ul>
+          </div>
+          <a href="#live-ai-demo" class="w-full py-4 rounded-xl bg-neonLime hover:bg-lime-300 text-obsidian font-black text-xs uppercase tracking-wider text-center transition">
+            <span class="lang-vi">Nhận Tư Vấn Gói Combo Ngay</span>
+            <span class="lang-en">Claim Full-Stack Combo</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. ZERO-COST DEPLOYMENT BAR & FOOTER -->
+  <footer class="py-16 bg-obsidian">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+      <div class="glass-card rounded-3xl p-6 sm:p-8 border border-white/10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+        <div>
+          <div class="text-xs font-mono uppercase text-neonLime mb-1">1-COMMAND ZERO-COST DEPLOYMENT (0Đ HOSTING)</div>
+          <h4 class="text-lg font-bold text-white">
+            <span class="lang-vi">Đẩy Website Portfolio này lên Internet miễn phí trong 10 giây:</span>
+            <span class="lang-en">Deploy this Single-File Portfolio live in 10 seconds for $0:</span>
+          </h4>
+        </div>
+        <div class="w-full lg:w-auto bg-black/80 border border-white/15 rounded-2xl px-4 py-3 font-mono text-xs text-neonCyan overflow-x-auto">
+          <code>npx vercel --prod --yes</code> &nbsp;or&nbsp; <code>npx wrangler pages deploy . --project-name=thanh-studio</code>
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row items-center justify-between text-xs text-gray-500 font-mono pt-6 border-t border-white/10 gap-4">
+        <div>© 2026 THANH.STUDIO — AI-Native Creative Director &amp; 24/7 Autonomous Booking Architect.</div>
+        <div class="flex items-center gap-4">
+          <a href="./demo/" class="text-neonCyan hover:underline">Open Full AI Demo Studio →</a>
+          <a href="./teleprompter/" class="text-neonLime hover:underline">Open Teleprompter Studio →</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JAVASCRIPT LOGIC -->
+  <script>
+    lucide.createIcons();
+
+    // 1. Bilingual Toggle
+    let currentLang = 'vi';
+    function toggleLanguage() {
+      currentLang = currentLang === 'vi' ? 'en' : 'vi';
+      document.documentElement.setAttribute('data-lang', currentLang);
+      document.getElementById('langBadge').textContent = currentLang === 'vi' ? 'VI 🇻🇳 | EN' : 'EN 🇺🇸 | VI';
+      updateROI();
+    }
+
+    // 2. Interactive ROI Calculator
+    function formatCurrencyVND(num) {
+      return new Intl.NumberFormat('vi-VN').format(Math.round(num)) + ' đ';
+    }
+    function formatCurrencyUSD(num) {
+      return '$' + new Intl.NumberFormat('en-US').format(Math.round(num));
+    }
+
+    function updateROI() {
+      const leads = parseInt(document.getElementById('leadsInput').value, 10);
+      const aovMillion = parseInt(document.getElementById('aovInput').value, 10); // in million VND
+      const dropRate = parseInt(document.getElementById('dropInput').value, 10);
+
+      // Assume 15% baseline qualified booking conversion on lost leads
+      const lostLeads = Math.round(leads * (dropRate / 100) * 0.15);
+      const lostVND = lostLeads * (aovMillion * 1000000);
+      const recoveredVND = lostVND * 0.75;
+
+      const aovUSD = aovMillion * 40;
+      const lostUSD = lostLeads * aovUSD;
+      const recoveredUSD = lostUSD * 0.75;
+
+      if (currentLang === 'vi') {
+        document.getElementById('leadsValueDisplay').textContent = leads + ' tin nhắn/tháng';
+        document.getElementById('aovValueDisplay').textContent = formatCurrencyVND(aovMillion * 1000000);
+        document.getElementById('dropValueDisplay').textContent = dropRate + '%';
+        document.getElementById('lostRevenueDisplay').textContent = formatCurrencyVND(lostVND) + '/tháng';
+        document.getElementById('lostLeadsCount').textContent = `(~${lostLeads} khách hàng sẵn sàng mua bị rớt mỗi tháng do phản hồi chậm)`;
+        document.getElementById('recoveredRevenueDisplay').textContent = '+' + formatCurrencyVND(recoveredVND) + '/tháng';
+      } else {
+        document.getElementById('leadsValueDisplay').textContent = leads + ' leads/mo';
+        document.getElementById('aovValueDisplay').textContent = formatCurrencyUSD(aovUSD);
+        document.getElementById('dropValueDisplay').textContent = dropRate + '%';
+        document.getElementById('lostRevenueDisplay').textContent = formatCurrencyUSD(lostUSD) + '/mo';
+        document.getElementById('lostLeadsCount').textContent = `(~${lostLeads} high-intent bookings lost every month due to slow replies)`;
+        document.getElementById('recoveredRevenueDisplay').textContent = '+' + formatCurrencyUSD(recoveredUSD) + '/mo';
+      }
+    }
+
+    // 3. Interactive AI Receptionist Widget
+    const industryPersonas = {
+      dental: {
+        title: 'Lễ Tân AI — Nha Khoa Quốc Tế AuraDental (Trực 24/7)',
+        greeting: 'Dạ em chào anh/chị ạ! 🦷 Em là Trợ lý AI trực 24/7 của Nha khoa AuraDental. Hiện bên em đang có ưu đãi Thăm khám & Chụp phim CT ConeBeam 3D miễn phí. Anh/chị đang quan tâm Bọc răng sứ, Trồng Implant hay Niềng răng để em báo giá chi tiết ngay ạ?',
+        chips: [
+          'Bọc răng sứ giá bao nhiêu em?',
+          'Làm răng sứ có đau hay mài nhiều không?',
+          'Đặt lịch cho anh tối mai 19h, SĐT 0912345678'
+        ],
+        replyLogic: (msg) => {
+          const m = msg.toLowerCase();
+          if (m.includes('09') || m.includes('08') || m.includes('03') || m.includes('07') || m.includes('đặt lịch') || m.includes('19h')) {
+            return '✅ Dạ em đã khóa lịch hẹn ưu tiên cho anh/chị vào **19:00 tối mai** tại Nha khoa AuraDental và ghi nhận số điện thoại của mình trên hệ thống Google Calendar rồi ạ! Bác sĩ Trưởng khoa sẽ trực tiếp thăm khám cho mình. Hệ thống vừa gửi tin nhắn xác nhận qua Zalo cho anh/chị nhé!';
+          }
+          if (m.includes('giá') || m.includes('bao nhiêu') || m.includes('chi phí')) {
+            return 'Dạ hiện tại dòng Răng toàn sứ Đức Cercon HT chính hãng bên em đang ưu đãi còn **3.500.000đ/răng** (Bảo hành thẻ ID chính hãng 10 năm). Nếu làm combo thẩm mỹ từ 8 răng được giảm thêm 15% ạ. Anh/chị muốn ghé kiểm tra răng vào chiều mai hay cuối tuần này để em giữ suất chụp phim 3D miễn phí cho mình ạ?';
+          }
+          if (m.includes('đau') || m.includes('mài')) {
+            return 'Dạ anh/chị hoàn toàn yên tâm ạ! Bên em áp dụng công nghệ thiết kế nụ cười DSD và phủ sứ xâm lấn tối thiểu (chỉ xử lý bề mặt 0.3mm), kết hợp gây tê lạnh không đau. Anh/chị để lại **Số điện thoại + Khung giờ rảnh** để em đặt lịch Bác sĩ tư vấn trực tiếp 1-1 miễn phí nhé!';
+          }
+          return 'Dạ em đã ghi nhận thông tin của anh/chị! Để Bác sĩ giữ suất khám miễn phí và gửi phác đồ kèm bảng giá ưu đãi qua Zalo, anh/chị cho em xin **Số điện thoại** và **Khung giờ mình tiện ghé** (Sáng / Chiều / Tối) nhé ạ!';
+        }
+      },
+      medspa: {
+        title: 'Lễ Tân AI — Viện Thẩm Mỹ & Trẻ Hóa Lumina MedSpa',
+        greeting: 'Dạ Lumina MedSpa xin chào chị đẹp ạ! ✨ Em là Lễ tân AI trực 24/7. Tháng này bên em đang tặng suất Soi da AI đa tầng & Giảm 40% liệu trình Nâng cơ trẻ hóa Ultherapy / Meso Căng bóng. Chị đang muốn cải thiện vùng da nào để em tư vấn phác đồ chuẩn Y khoa ngay ạ?',
+        chips: [
+          'Liệu trình Meso căng bóng giá sao em?',
+          'Làm xong có bị sưng hay cần nghỉ dưỡng không?',
+          'Chốt lịch cho chị 14h chiều thứ 7 nhé, SĐT 0988777666'
+        ],
+        replyLogic: (msg) => {
+          const m = msg.toLowerCase();
+          if (m.includes('09') || m.includes('08') || m.includes('chốt lịch') || m.includes('thứ 7') || m.includes('14h')) {
+            return '✅ Dạ tuyệt vời quá! Em đã đặt lịch VIP cho chị vào **14:00 Chiều Thứ 7** kèm suất Soi da Visia miễn phí với Bác sĩ Da liễu rồi ạ. Thông báo lịch hẹn đã được đồng bộ thẳng lên hệ thống phòng khám!';
+          }
+          if (m.includes('giá') || m.includes('meso') || m.includes('bao nhiêu')) {
+            return 'Dạ liệu trình Meso Căng bóng chuẩn Thụy Sĩ bên em đang có giá trải nghiệm buổi đầu chỉ **1.950.000đ** (giá gốc 4.500.000đ), cam kết bác sĩ chuyên khoa trực tiếp thực hiện. Chị muốn đặt lịch qua soi da vào ngày mai hay cuối tuần này ạ?';
+          }
+          return 'Dạ liệu trình bên em hoàn toàn không sưng, không nghỉ dưỡng, làm xong đi tiệc được ngay ạ. Chị cho em xin **Số điện thoại** và **Giờ hẹn dự kiến** để em khóa mã giảm 40% ngay trên hệ thống cho mình nhé!';
+        }
+      },
+      saas: {
+        title: 'AI Growth Concierge — B2B SaaS & Enterprise Automation',
+        greeting: 'Welcome! ⚡ I am the 24/7 AI Sales Engineer for Thanh Studio. Whether you need a 72-hour SaaS Launch Video (PA4.1) or want to deploy this exact 24/7 AI Receptionist on your company website/Fanpage, I can quote and schedule your architecture call right now. What are you building?',
+        chips: [
+          'How much for the Full-Stack Combo (Video + AI)?',
+          'Can this AI integrate with our Fanpage & Telegram?',
+          'Book a Demo call tomorrow at 10 AM, phone 0909111222'
+        ],
+        replyLogic: (msg) => {
+          const m = msg.toLowerCase();
+          if (m.includes('09') || m.includes('book') || m.includes('10 am') || m.includes('demo')) {
+            return '✅ Confirmed! Your 1-on-1 Architecture & Live Demo session is locked in for **Tomorrow at 10:00 AM**. An instant notification with your phone/contact has been dispatched to Thanh via Telegram Bot.';
+          }
+          if (m.includes('much') || m.includes('combo') || m.includes('price') || m.includes('giá')) {
+            return 'Our **Full-Stack Growth Engine Combo** (15 Executive Short Videos + 1 Flagship Launch Film + 24/7 AI Booking Receptionist) is **29.000.000 VND/month ($1,950 USD/mo)**. Most clinics and SaaS teams recover the entire investment within the first 11 days. Drop your phone number or email to lock in a 15-min technical walkthrough!';
+          }
+          return 'Yes! We deploy natively across Facebook Messenger, Website Live Chat, Zalo OA, and push real-time qualified bookings straight to Google Sheets & Telegram. Share your **Phone Number + Preferred Time** and I will book your technical onboarding slot right now!';
+        }
+      }
+    };
+
+    let activeIndustry = 'dental';
+
+    function switchIndustry(key) {
+      activeIndustry = key;
+      ['dental', 'medspa', 'saas'].forEach(k => {
+        const btn = document.getElementById('tab-' + k);
+        if (k === key) {
+          btn.className = 'px-5 py-3 rounded-2xl font-bold text-xs sm:text-sm flex items-center gap-2 transition bg-neonLime text-obsidian';
+        } else {
+          btn.className = 'px-5 py-3 rounded-2xl font-bold text-xs sm:text-sm flex items-center gap-2 transition bg-white/5 text-gray-300 border border-white/10 hover:bg-white/10';
+        }
+      });
+      resetChat();
+    }
+
+    function appendMessage(sender, text) {
+      const container = document.getElementById('chatMessages');
+      const wrapper = document.createElement('div');
+      if (sender === 'ai') {
+        wrapper.className = 'flex items-start gap-3';
+        wrapper.innerHTML = `
+          <div class="w-8 h-8 rounded-xl bg-neonLime/20 border border-neonLime/40 flex items-center justify-center text-neonLime shrink-0 font-mono text-xs font-bold">AI</div>
+          <div class="max-w-xl rounded-2xl rounded-tl-none bg-white/[0.06] border border-white/10 px-4 py-3 text-sm text-gray-100 leading-relaxed">${text}</div>
+        `;
+      } else {
+        wrapper.className = 'flex items-start justify-end gap-3';
+        wrapper.innerHTML = `
+          <div class="max-w-xl rounded-2xl rounded-tr-none bg-neonLime text-obsidian font-semibold px-4 py-3 text-sm leading-relaxed">${text}</div>
+        `;
+      }
+      container.appendChild(wrapper);
+      container.scrollTop = container.scrollHeight;
+    }
+
+    function resetChat() {
+      const persona = industryPersonas[activeIndustry];
+      document.getElementById('agentHeaderTitle').textContent = persona.title;
+      const container = document.getElementById('chatMessages');
+      container.innerHTML = '';
+      appendMessage('ai', persona.greeting);
+
+      const chipsDiv = document.getElementById('quickChipsContainer');
+      chipsDiv.innerHTML = '';
+      persona.chips.forEach(chipText => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'text-xs px-3 py-1.5 rounded-xl bg-white/5 hover:bg-neonLime/20 hover:text-neonLime border border-white/10 text-gray-300 transition';
+        btn.textContent = chipText;
+        btn.onclick = () => triggerUserMessage(chipText);
+        chipsDiv.appendChild(btn);
+      });
+    }
+
+    function triggerUserMessage(text) {
+      appendMessage('user', text);
+      setTimeout(() => {
+        const reply = industryPersonas[activeIndustry].replyLogic(text);
+        appendMessage('ai', reply);
+      }, 450);
+    }
+
+    function handleChatSubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById('chatInputBox');
+      const val = input.value.trim();
+      if (!val) return;
+      input.value = '';
+      triggerUserMessage(val);
+    }
+
+    // Initialize on load
+    updateROI();
+    resetChat();
+  </script>
+</body>
+</html>

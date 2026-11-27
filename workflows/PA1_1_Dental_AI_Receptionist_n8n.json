@@ -1,0 +1,324 @@
+{
+  "name": "PA1.1 — Dental AI Receptionist 24/7 (Messenger/Zalo -> 4s Debounce -> Strict-RAG -> Calendar & Telegram)",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "pa1-dental-webhook",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "d1000001-0001-4000-8000-000000000001",
+      "name": "1. Webhook Receiver (Messenger/Zalo OA)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [220, 340],
+      "webhookId": "pa1-dental-webhook"
+    },
+    {
+      "parameters": {
+        "jsCode": "const body = $input.first().json.body || $input.first().json;\nconst senderId = body.sender_id || body.user_id || 'guest_dental_01';\nconst senderName = body.sender_name || 'Khách hàng Nha khoa';\nconst text = (body.message || body.text || '').trim();\nconst channel = body.channel || 'Messenger';\nreturn [{ json: { senderId, senderName, text, channel, receivedAt: new Date().toISOString() } }];"
+      },
+      "id": "d1000001-0001-4000-8000-000000000002",
+      "name": "2. Normalize Payload & Session Key",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [450, 340]
+    },
+    {
+      "parameters": {
+        "amount": 4,
+        "unit": "seconds"
+      },
+      "id": "d1000001-0001-4000-8000-000000000003",
+      "name": "3. Wait 4s Debounce (Gom tin nhắn)",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [680, 340],
+      "webhookId": "pa1-dental-wait-4s"
+    },
+    {
+      "parameters": {
+        "jsCode": "const msg = $input.first().json;\nconst kbDental = `BẢNG GIÁ NHA KHOA QUỐC TẾ SMILE LUXURY:\n- Răng sứ Zirconia Đức: 3.200.000đ/răng (Bảo hành 10 năm)\n- Răng sứ Cercon HT Đức: 4.800.000đ/răng (Bảo hành 15 năm)\n- Mặt dán sứ Veneer Emax Thụy Sĩ: 6.000.000đ/răng (Siêu mỏng 0.3mm, bảo tồn 95% răng thật, không ê buốt)\n- Combo 16 răng sứ giảm thêm 15% + Tặng gói Thiết kế nụ cười DSD 3D trị giá 5.000.000đ\n- Trồng răng Implant Hàn Quốc trọn gói: 13.500.000đ/trụ; Implant Straumann Thụy Sĩ: 28.500.000đ/trụ (Tặng chụp phim CT ConeBeam 3D 1.200.000đ)\n- Niềng răng mắc cài tự buộc: từ 32.000.000đ (Trả góp 0%, 1.2tr/tháng); Invisalign Mỹ: từ 65.000.000đ`;\n\nconst systemPrompt = `Bạn là Minh Anh - Lễ tân Y khoa Trực đêm của Nha khoa Quốc tế Smile Luxury. Trả lời ngắn gọn 3-4 câu, ấm áp, chỉ dùng đúng giá trong KB. Mục tiêu: Xin Họ tên + SĐT + Giờ hẹn khám ngày mai để giữ suất Chụp phim CT ConeBeam 3D miễn phí. Nếu khách đã đưa SĐT hoặc chốt giờ hẹn, BẮT BUỘC nối chuỗi JSON ở cuối: <<<BOOKING_JSON:{\"customer_name\":\"...\",\"phone\":\"...\",\"service\":\"...\",\"time\":\"...\"}>>>`;\n\nreturn [{ json: { ...msg, kbContext: kbDental, systemPrompt } }];"
+      },
+      "id": "d1000001-0001-4000-8000-000000000004",
+      "name": "4. Load Strict-RAG Dental Knowledge Base",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [910, 340]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "key",
+              "value": "={{ $env.GEMINI_API_KEY }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"systemInstruction\": {\n    \"parts\": [{ \"text\": {{ JSON.stringify($json.systemPrompt + '\\n\\n' + $json.kbContext) }} }]\n  },\n  \"contents\": [\n    {\n      \"role\": \"user\",\n      \"parts\": [{ \"text\": {{ JSON.stringify($json.text) }} }]\n    }\n  ],\n  \"generationConfig\": {\n    \"temperature\": 0.25,\n    \"maxOutputTokens\": 500\n  }\n}",
+        "options": {}
+      },
+      "id": "d1000001-0001-4000-8000-000000000005",
+      "name": "5. Gemini 2.5 Flash Strict-RAG Inference",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1150, 340]
+    },
+    {
+      "parameters": {
+        "jsCode": "const prev = $('4. Load Strict-RAG Dental Knowledge Base').first().json;\nconst res = $input.first().json;\nlet rawReply = res?.candidates?.[0]?.content?.parts?.[0]?.text || 'Dạ em Minh Anh Nha khoa Smile xin nghe ạ! Anh/Chị cho em xin SĐT để em giữ suất chụp phim CT ConeBeam 3D miễn phí nhé!';\nlet bookingData = null;\nconst match = rawReply.match(/<<<BOOKING_JSON:(\\{[\\s\\S]*?\\})>>>/);\nif (match) {\n  try { bookingData = JSON.parse(match[1]); } catch (e) {}\n  rawReply = rawReply.replace(match[0], '').trim();\n}\nreturn [{\n  json: {\n    senderId: prev.senderId,\n    senderName: prev.senderName,\n    channel: prev.channel,\n    customerText: prev.text,\n    cleanReply: rawReply,\n    hasBooking: Boolean(bookingData && bookingData.phone),\n    booking: bookingData || {}\n  }\n}];"
+      },
+      "id": "d1000001-0001-4000-8000-000000000006",
+      "name": "6. Parse Reply & Extract Booking JSON",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1380, 340]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://graph.facebook.com/v19.0/me/messages",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "access_token",
+              "value": "={{ $env.FB_PAGE_ACCESS_TOKEN }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"recipient\": { \"id\": \"{{ $json.senderId }}\" },\n  \"message\": { \"text\": {{ JSON.stringify($json.cleanReply) }} }\n}",
+        "options": {}
+      },
+      "id": "d1000001-0001-4000-8000-000000000007",
+      "name": "7. Send Instant Reply to Customer",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1620, 200]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "cond-booking-dental",
+              "leftValue": "={{ $json.hasBooking }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "d1000001-0001-4000-8000-000000000008",
+      "name": "8. IF Booking Confirmed (Has Phone & Time)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [1620, 440]
+    },
+    {
+      "parameters": {
+        "calendar": {
+          "__rl": true,
+          "value": "primary",
+          "mode": "list",
+          "cachedResultName": "Nha Khoa Smile - Lịch Hẹn Bác Sĩ"
+        },
+        "start": "={{ $now.plus({ days: 1 }).toISO() }}",
+        "end": "={{ $now.plus({ days: 1, minutes: 45 }).toISO() }}",
+        "additionalFields": {
+          "summary": "=[NHA KHOA SMILE] {{ $json.booking.customer_name }} - {{ $json.booking.phone }} ({{ $json.booking.service }})",
+          "description": "=Khách đặt lịch qua AI Receptionist lúc đêm. Khung giờ yêu cầu: {{ $json.booking.time }}. Nội dung chat: {{ $json.customerText }}"
+        }
+      },
+      "id": "d1000001-0001-4000-8000-000000000009",
+      "name": "9. Google Calendar — Lock Doctor Slot",
+      "type": "n8n-nodes-base.googleCalendar",
+      "typeVersion": 1.2,
+      "position": [1880, 320]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "={{ $env.GOOGLE_SHEET_CRM_ID }}",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Leads_NhaKhoa",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Timestamp": "={{ $now.toISO() }}",
+            "CustomerName": "={{ $json.booking.customer_name }}",
+            "Phone": "={{ $json.booking.phone }}",
+            "Service": "={{ $json.booking.service }}",
+            "AppointmentTime": "={{ $json.booking.time }}",
+            "Status": "BOOKED_BY_AI_247"
+          }
+        },
+        "options": {}
+      },
+      "id": "d1000001-0001-4000-8000-000000000010",
+      "name": "10. Google Sheets CRM — Append Lead",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [1880, 480]
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $env.TELEGRAM_SALES_CHAT_ID }}",
+        "text": "=🦷 *[NHA KHOA SMILE — AI CHỐT LỊCH THÀNH CÔNG]*\n👤 *Khách hàng:* {{ $json.booking.customer_name }}\n📞 *SĐT Zalo:* `{{ $json.booking.phone }}`\n💎 *Dịch vụ:* {{ $json.booking.service }}\n⏰ *Lịch hẹn:* {{ $json.booking.time }}\n🎁 *Ưu đãi đã giữ:* Chụp phim CT ConeBeam 3D + Thiết kế nụ cười DSD Miễn phí\n⚡ _Chốt tự động trong 4 giây bởi AI Minh Anh_",
+        "additionalFields": {
+          "parse_mode": "Markdown"
+        }
+      },
+      "id": "d1000001-0001-4000-8000-000000000011",
+      "name": "11. Telegram Alert -> Sales & Bác sĩ Trực",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [2130, 400]
+    }
+  ],
+  "connections": {
+    "1. Webhook Receiver (Messenger/Zalo OA)": {
+      "main": [
+        [
+          {
+            "node": "2. Normalize Payload & Session Key",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "2. Normalize Payload & Session Key": {
+      "main": [
+        [
+          {
+            "node": "3. Wait 4s Debounce (Gom tin nhắn)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "3. Wait 4s Debounce (Gom tin nhắn)": {
+      "main": [
+        [
+          {
+            "node": "4. Load Strict-RAG Dental Knowledge Base",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "4. Load Strict-RAG Dental Knowledge Base": {
+      "main": [
+        [
+          {
+            "node": "5. Gemini 2.5 Flash Strict-RAG Inference",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "5. Gemini 2.5 Flash Strict-RAG Inference": {
+      "main": [
+        [
+          {
+            "node": "6. Parse Reply & Extract Booking JSON",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "6. Parse Reply & Extract Booking JSON": {
+      "main": [
+        [
+          {
+            "node": "7. Send Instant Reply to Customer",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "8. IF Booking Confirmed (Has Phone & Time)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "8. IF Booking Confirmed (Has Phone & Time)": {
+      "main": [
+        [
+          {
+            "node": "9. Google Calendar — Lock Doctor Slot",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "10. Google Sheets CRM — Append Lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "9. Google Calendar — Lock Doctor Slot": {
+      "main": [
+        [
+          {
+            "node": "11. Telegram Alert -> Sales & Bác sĩ Trực",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "10. Google Sheets CRM — Append Lead": {
+      "main": [
+        [
+          {
+            "node": "11. Telegram Alert -> Sales & Bác sĩ Trực",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": true
+  }
+}

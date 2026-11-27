@@ -1,0 +1,324 @@
+{
+  "name": "PA1.1 — MedSpa & Dermatology AI Receptionist 24/7 (Visia Skin Scan Booking & Telegram Alert)",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "pa1-medspa-webhook",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "m2000001-0001-4000-8000-000000000001",
+      "name": "1. Webhook Receiver (Fanpage / Instagram / Zalo)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [220, 340],
+      "webhookId": "pa1-medspa-webhook"
+    },
+    {
+      "parameters": {
+        "jsCode": "const body = $input.first().json.body || $input.first().json;\nconst senderId = body.sender_id || body.user_id || 'guest_medspa_01';\nconst senderName = body.sender_name || 'Khách hàng Aura MedSpa';\nconst text = (body.message || body.text || '').trim();\nconst channel = body.channel || 'Messenger';\nreturn [{ json: { senderId, senderName, text, channel, receivedAt: new Date().toISOString() } }];"
+      },
+      "id": "m2000001-0001-4000-8000-000000000002",
+      "name": "2. Normalize Payload & Customer Session",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [450, 340]
+    },
+    {
+      "parameters": {
+        "amount": 4,
+        "unit": "seconds"
+      },
+      "id": "m2000001-0001-4000-8000-000000000003",
+      "name": "3. Wait 4s Debounce Buffer",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [680, 340],
+      "webhookId": "pa1-medspa-wait-4s"
+    },
+    {
+      "parameters": {
+        "jsCode": "const msg = $input.first().json;\nconst kbMedSpa = `BẢNG GIÁ AURA MEDSPA & DERMATOLOGY CLINIC:\n- Trị nám chân sâu Laser PicoSure Pro (Mỹ): Buổi trải nghiệm 890.000đ (Giá gốc 3.500.000đ, không bong tróc, không nghỉ dưỡng) + Tặng Soi da cắt lớp 8 chiều Visia Mỹ trị giá 1.000.000đ.\n- Phác đồ Trị nám đa tầng 5 buổi PicoSure Pro + Meso: 16.500.000đ (Cam kết mờ 75-90% sắc tố bằng văn bản).\n- Nâng cơ Ultherapy Prime 400 Lines chính hãng Mỹ: 24.000.000đ; Thermage FLX 900 Shots đầu tip tím: 42.000.000đ; HIFU LinearZ Ultra: 4.900.000đ/buổi.\n- Meso Căng bóng HA Peptide Thụy Sĩ: 1.950.000đ/buổi; Meso Exosome phục hồi da: 5.800.000đ/buổi; Trị sẹo rỗ chuẩn Bác sĩ Da liễu: 2.500.000đ/buổi.`;\n\nconst systemPrompt = `Bạn là Bảo Ngọc - Chuyên viên Tư vấn Da liễu Thẩm mỹ tại Aura MedSpa. Trả lời tinh tế, chuẩn Y khoa trong 3-4 câu. Mục tiêu: Chốt lịch Soi da Visia 8 chiều Miễn phí cùng Bác sĩ Chuyên khoa Da liễu (Xin Họ tên + SĐT + Giờ hẹn). Khi khách cho SĐT và Giờ hẹn, nối chuỗi JSON ở cuối: <<<BOOKING_JSON:{\"customer_name\":\"...\",\"phone\":\"...\",\"service\":\"...\",\"time\":\"...\"}>>>`;\n\nreturn [{ json: { ...msg, kbContext: kbMedSpa, systemPrompt } }];"
+      },
+      "id": "m2000001-0001-4000-8000-000000000004",
+      "name": "4. Load MedSpa Strict-RAG Knowledge Base",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [910, 340]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "key",
+              "value": "={{ $env.GEMINI_API_KEY }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"systemInstruction\": {\n    \"parts\": [{ \"text\": {{ JSON.stringify($json.systemPrompt + '\\n\\n' + $json.kbContext) }} }]\n  },\n  \"contents\": [\n    {\n      \"role\": \"user\",\n      \"parts\": [{ \"text\": {{ JSON.stringify($json.text) }} }]\n    }\n  ],\n  \"generationConfig\": {\n    \"temperature\": 0.25,\n    \"maxOutputTokens\": 500\n  }\n}",
+        "options": {}
+      },
+      "id": "m2000001-0001-4000-8000-000000000005",
+      "name": "5. Gemini 2.5 Flash Dermatology RAG Agent",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1150, 340]
+    },
+    {
+      "parameters": {
+        "jsCode": "const prev = $('4. Load MedSpa Strict-RAG Knowledge Base').first().json;\nconst res = $input.first().json;\nlet rawReply = res?.candidates?.[0]?.content?.parts?.[0]?.text || 'Dạ em Bảo Ngọc Aura MedSpa xin chào Chị ạ! Chị cho em xin SĐT để em giữ suất Soi da Visia 8 chiều miễn phí cùng Bác sĩ Da liễu nhé!';\nlet bookingData = null;\nconst match = rawReply.match(/<<<BOOKING_JSON:(\\{[\\s\\S]*?\\})>>>/);\nif (match) {\n  try { bookingData = JSON.parse(match[1]); } catch (e) {}\n  rawReply = rawReply.replace(match[0], '').trim();\n}\nreturn [{\n  json: {\n    senderId: prev.senderId,\n    senderName: prev.senderName,\n    channel: prev.channel,\n    customerText: prev.text,\n    cleanReply: rawReply,\n    hasBooking: Boolean(bookingData && bookingData.phone),\n    booking: bookingData || {}\n  }\n}];"
+      },
+      "id": "m2000001-0001-4000-8000-000000000006",
+      "name": "6. Extract Visia Skin Scan Booking JSON",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1380, 340]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://graph.facebook.com/v19.0/me/messages",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "access_token",
+              "value": "={{ $env.FB_PAGE_ACCESS_TOKEN }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"recipient\": { \"id\": \"{{ $json.senderId }}\" },\n  \"message\": { \"text\": {{ JSON.stringify($json.cleanReply) }} }\n}",
+        "options": {}
+      },
+      "id": "m2000001-0001-4000-8000-000000000007",
+      "name": "7. Reply to Social Messaging Channel",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1620, 200]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "cond-booking-medspa",
+              "leftValue": "={{ $json.hasBooking }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "m2000001-0001-4000-8000-000000000008",
+      "name": "8. IF VIP Consultation Booked",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [1620, 440]
+    },
+    {
+      "parameters": {
+        "calendar": {
+          "__rl": true,
+          "value": "primary",
+          "mode": "list",
+          "cachedResultName": "Aura MedSpa - Phòng Soi Da Visia & Bác Sĩ"
+        },
+        "start": "={{ $now.plus({ days: 1 }).toISO() }}",
+        "end": "={{ $now.plus({ days: 1, minutes: 60 }).toISO() }}",
+        "additionalFields": {
+          "summary": "=[AURA MEDSPA] {{ $json.booking.customer_name }} - {{ $json.booking.phone }} ({{ $json.booking.service }})",
+          "description": "=Lịch hẹn Soi da Visia 8 chiều + Tư vấn Bác sĩ Da liễu. Giờ hẹn: {{ $json.booking.time }}"
+        }
+      },
+      "id": "m2000001-0001-4000-8000-000000000009",
+      "name": "9. Google Calendar — Book Visia Room",
+      "type": "n8n-nodes-base.googleCalendar",
+      "typeVersion": 1.2,
+      "position": [1880, 320]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "={{ $env.GOOGLE_SHEET_CRM_ID }}",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Leads_MedSpa",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Timestamp": "={{ $now.toISO() }}",
+            "CustomerName": "={{ $json.booking.customer_name }}",
+            "Phone": "={{ $json.booking.phone }}",
+            "Treatment": "={{ $json.booking.service }}",
+            "BookingTime": "={{ $json.booking.time }}",
+            "Status": "VISIA_SCAN_LOCKED"
+          }
+        },
+        "options": {}
+      },
+      "id": "m2000001-0001-4000-8000-000000000010",
+      "name": "10. Google Sheets CRM — Log MedSpa Lead",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [1880, 480]
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $env.TELEGRAM_SALES_CHAT_ID }}",
+        "text": "=✨ *[AURA MEDSPA — AI CHỐT LỊCH SOI DA VISIA]*\n👩 *Khách hàng:* {{ $json.booking.customer_name }}\n📞 *SĐT Zalo:* `{{ $json.booking.phone }}`\n💆‍♀️ *Liệu trình quan tâm:* {{ $json.booking.service }}\n⏰ *Khung giờ hẹn:* {{ $json.booking.time }}\n🎁 *Quyền lợi:* Miễn phí Soi da Visia 8 chiều + Bác sĩ Da liễu 1:1\n⚡ _Chốt tự động bởi AI Bảo Ngọc 24/7_",
+        "additionalFields": {
+          "parse_mode": "Markdown"
+        }
+      },
+      "id": "m2000001-0001-4000-8000-000000000011",
+      "name": "11. Telegram Alert -> Quản lý Clinic",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [2130, 400]
+    }
+  ],
+  "connections": {
+    "1. Webhook Receiver (Fanpage / Instagram / Zalo)": {
+      "main": [
+        [
+          {
+            "node": "2. Normalize Payload & Customer Session",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "2. Normalize Payload & Customer Session": {
+      "main": [
+        [
+          {
+            "node": "3. Wait 4s Debounce Buffer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "3. Wait 4s Debounce Buffer": {
+      "main": [
+        [
+          {
+            "node": "4. Load MedSpa Strict-RAG Knowledge Base",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "4. Load MedSpa Strict-RAG Knowledge Base": {
+      "main": [
+        [
+          {
+            "node": "5. Gemini 2.5 Flash Dermatology RAG Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "5. Gemini 2.5 Flash Dermatology RAG Agent": {
+      "main": [
+        [
+          {
+            "node": "6. Extract Visia Skin Scan Booking JSON",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "6. Extract Visia Skin Scan Booking JSON": {
+      "main": [
+        [
+          {
+            "node": "7. Reply to Social Messaging Channel",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "8. IF VIP Consultation Booked",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "8. IF VIP Consultation Booked": {
+      "main": [
+        [
+          {
+            "node": "9. Google Calendar — Book Visia Room",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "10. Google Sheets CRM — Log MedSpa Lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "9. Google Calendar — Book Visia Room": {
+      "main": [
+        [
+          {
+            "node": "11. Telegram Alert -> Quản lý Clinic",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "10. Google Sheets CRM — Log MedSpa Lead": {
+      "main": [
+        [
+          {
+            "node": "11. Telegram Alert -> Quản lý Clinic",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": true
+  }
+}

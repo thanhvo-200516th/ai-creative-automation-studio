@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="vi" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TELEPROMPTER STUDIO — PA5 Ready-To-Record Scripts (Linux Browser Edition)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      background-color: #050608;
+      color: #f9fafb;
+      font-family: 'Inter', sans-serif;
+      overflow: hidden;
+    }
+    .mirror-x {
+      transform: scaleX(-1);
+    }
+    .reading-guide {
+      background: linear-gradient(90deg, rgba(196, 248, 42, 0.14) 0%, rgba(196, 248, 42, 0.04) 100%);
+      border-left: 6px solid #c4f82a;
+    }
+    .cue-badge {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.65em;
+      padding: 0.15em 0.55em;
+      border-radius: 0.45em;
+      background: rgba(0, 240, 255, 0.16);
+      color: #00f0ff;
+      border: 1px solid rgba(0, 240, 255, 0.4);
+      margin-right: 0.35em;
+      vertical-align: middle;
+    }
+    .obs-badge {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.65em;
+      padding: 0.15em 0.55em;
+      border-radius: 0.45em;
+      background: rgba(196, 248, 42, 0.18);
+      color: #c4f82a;
+      border: 1px solid rgba(196, 248, 42, 0.45);
+      margin-right: 0.35em;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="h-screen flex flex-col select-none">
+
+  <!-- TOP CONTROL DECK -->
+  <header class="bg-[#0b0d13] border-b border-white/10 px-4 py-3 flex flex-wrap items-center justify-between gap-4 z-30">
+    <div class="flex items-center gap-3">
+      <span class="px-2.5 py-1 rounded-lg bg-[#c4f82a] text-black font-black text-xs font-mono">PA5 TELEPROMPTER</span>
+      <select id="scriptSelect" onchange="loadSelectedScript()" class="bg-[#131722] text-white text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl border border-white/15 focus:outline-none focus:border-[#c4f82a]">
+        <option value="yt01">🎥 Kịch bản 1 (YouTube 8-10p): Xây Hệ Thống Lễ Tân AI 24/7 Trên Linux (0đ Vốn)</option>
+        <option value="short01">⚡ Kịch bản 2 (TikTok/Shorts 45s): Đừng Thuê Nhân Viên Trực Page Ca Đêm Nếu Chưa Xem AI Này</option>
+        <option value="short02">🎬 Kịch bản 3 (TikTok/Shorts 45s): Cách Creative Director Dùng Code & AI Tạo Video Launch Trong 3 Giờ</option>
+      </select>
+    </div>
+
+    <!-- Playback Controls -->
+    <div class="flex flex-wrap items-center gap-3">
+      <button id="playPauseBtn" onclick="togglePlay()" class="px-5 py-2 rounded-xl bg-[#c4f82a] text-black font-extrabold text-xs sm:text-sm uppercase tracking-wider hover:bg-lime-300 transition">
+        ▶ BẮT ĐẦU CUỘN (SPACE)
+      </button>
+
+      <button onclick="resetScroll()" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-white text-xs font-mono">
+        ↺ ĐẦU TRANG (R)
+      </button>
+
+      <!-- Speed -->
+      <div class="flex items-center gap-2 bg-white/5 px-3 py-1.5 rounded-xl border border-white/10">
+        <span class="text-xs font-mono text-gray-400">Tốc độ:</span>
+        <input id="speedSlider" type="range" min="1" max="12" step="0.5" value="3.5" oninput="updateSpeedLabel()" class="w-20 accent-[#c4f82a]" />
+        <span id="speedValue" class="text-xs font-mono font-bold text-[#c4f82a]">3.5x</span>
+      </div>
+
+      <!-- Font Size -->
+      <div class="flex items-center gap-2 bg-white/5 px-3 py-1.5 rounded-xl border border-white/10">
+        <span class="text-xs font-mono text-gray-400">Cỡ chữ:</span>
+        <input id="fontSlider" type="range" min="26" max="72" step="2" value="42" oninput="updateFontSize()" class="w-20 accent-[#c4f82a]" />
+        <span id="fontValue" class="text-xs font-mono font-bold text-white">42px</span>
+      </div>
+
+      <!-- Mirror Toggle -->
+      <button id="mirrorBtn" onclick="toggleMirror()" class="px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 text-xs font-mono text-gray-300">
+        🪞 Lật Gương (M)
+      </button>
+
+      <!-- Timer -->
+      <div id="timerDisplay" class="px-3 py-1.5 rounded-xl bg-black border border-white/15 font-mono text-sm font-bold text-[#00f0ff]">
+        00:00
+      </div>
+    </div>
+  </header>
+
+  <!-- TELEPROMPTER STAGE -->
+  <main class="relative flex-1 overflow-hidden flex justify-center">
+    <!-- Eye-level Reading Highlight Band -->
+    <div class="reading-guide pointer-events-none fixed top-[34%] left-0 right-0 h-28 z-20 flex items-center">
+      <span class="ml-3 text-xs font-mono uppercase tracking-widest text-[#c4f82a] opacity-80">EYE LINE ▶</span>
+    </div>
+
+    <!-- Scrollable Container -->
+    <div id="prompterViewport" class="w-full max-w-5xl h-full overflow-y-scroll px-8 sm:px-16 pt-[32vh] pb-[65vh] scroll-smooth">
+      <div id="scriptContent" class="font-bold leading-[1.48] tracking-tight text-white space-y-10" style="font-size: 42px;">
+        <!-- Injected via JS -->
+      </div>
+    </div>
+  </main>
+
+  <!-- FOOTER SHORTCUTS -->
+  <footer class="bg-[#0b0d13] border-t border-white/10 px-6 py-2 flex items-center justify-between text-xs font-mono text-gray-400 z-30">
+    <div>Phím tắt: [SPACE] Chạy/Dừng • [↑/↓] Tăng/Giảm tốc độ • [M] Lật gương • [R] Về đầu kịch bản • [1/2/3] Đổi kịch bản</div>
+    <a href="../" class="text-[#c4f82a] hover:underline">← Về Trang Portfolio B2B</a>
+  </footer>
+
+  <script>
+    const SCRIPTS = {
+      yt01: `
+        <div class="text-2xl font-mono text-[#c4f82a] uppercase tracking-wider border-b border-white/15 pb-4">
+          🎥 KỊCH BẢN 1 — YOUTUBE DÀI #01 (8–10 PHÚT)<br/>
+          "Tôi Đã Dùng AI & Linux Xây Dựng Hệ Thống Lễ Tân Trực Page 24/7 & Tự Động Chốt Lịch Hẹn Cho Doanh Nghiệp (0đ Vốn)"
+        </div>
+
+        <p><span class="cue-badge">[00:00 - NHÌN THẲNG CAMERA - GIỌNG DỨT KHOÁT]</span> Nếu bạn đang làm chủ một Phòng khám Nha khoa, Thẩm mỹ viện, hay bất kỳ doanh nghiệp dịch vụ nào... bạn có biết khung giờ nào khách hàng nhắn tin hỏi giá nhiều nhất không?</p>
+
+        <p>Không phải 9 giờ sáng đâu. Mà là từ **9 giờ tối đến 1 giờ sáng** — lúc nhân viên trực Page của bạn đã tắt máy đi ngủ hết rồi!</p>
+
+        <p><span class="obs-badge">[CHUYỂN CẢNH OBS: MÀN HÌNH MÁY TÍNH QUAY ROI CALCULATOR]</span> Hãy nhìn vào con số thực tế này trên màn hình. Một phòng khám trung bình nhận 450 tin nhắn mỗi tháng. Chỉ cần 35% số đó nhắn vào ban đêm và phải chờ đến sáng hôm sau mới được trả lời... bạn đang vứt qua cửa sổ từ **80 triệu đến hơn 100 triệu đồng doanh thu mỗi tháng** cho đối thủ phản hồi nhanh hơn.</p>
+
+        <p><span class="cue-badge">[NHÌN CAMERA - CƯỜI NHẸ]</span> Và hôm nay, tôi sẽ mở toàn bộ màn hình chiếc máy tính Linux này ra để cho bạn thấy cách tôi xây dựng một **Hệ thống Lễ Tân AI Trực Page 24/7 kết hợp Video Ngắn Chuyển Đổi Cao** — tự động tư vấn bảng giá, xử lý từ chối và khóa lịch hẹn có Số điện thoại thật trong đúng 3 giây mà không tốn một đồng tiền thuê mặt bằng hay nhân sự ca đêm.</p>
+
+        <p><span class="obs-badge">[CHUYỂN CẢNH OBS: MỞ TERMINAL & GIAO DIỆN LIVE AI CHAT WIDGET]</span> Đây không phải là mấy con chatbot bấm nút ngây ngô kiểu "Bấm phím 1 để xem giá, bấm phím 2 để gặp tư vấn viên" làm khách phát bực rồi thoát ra đâu nhé.</p>
+
+        <p>Hãy xem tôi đóng vai một khách hàng khó tính nhắn tin lúc 11 giờ 45 đêm hỏi bọc răng sứ tại Nha khoa:</p>
+
+        <p><span class="obs-badge">[THAO TÁC GÕ TRỰC TIẾP TRÊN WEB PORTFOLIO]</span> Tôi gõ vào đây: *"Bọc răng sứ giá bao nhiêu em? Có đau hay phải mài nhỏ răng không?"*.</p>
+
+        <p>Nhìn tốc độ phản hồi này: Chưa đầy 2 giây! AI lập tức trả lời đúng chuẩn kiến thức Y khoa của phòng khám: báo giá rõ dòng sứ Đức Cercon HT 3 triệu 5, giải thích công nghệ xâm lấn tối thiểu 0.3mm không đau, và quan trọng nhất — luôn kết thúc bằng một câu hỏi điều hướng thông minh để xin Số điện thoại và Khung giờ khách rảnh!</p>
+
+        <p><span class="cue-badge">[NHÌN CAMERA - NHẤN MẠNH]</span> Tại sao hệ thống của tôi lại chốt lịch mượt như một nhân viên sale 5 năm kinh nghiệm? Vì tôi thiết kế nó dựa trên kiến trúc **Trinity Flywheel (Bánh Đà Ba Trụ Cột)**:</p>
+
+        <p>Trụ cột thứ nhất: **PA4 Code-Driven Video**. Bạn không thể có khách nhắn tin nếu nội dung trên kênh TikTok, Facebook của bạn trông nhàm chán. Tôi sử dụng mã nguồn lập trình đồ họa để tạo ra những thước phim ra mắt sản phẩm và video ngắn sắc nét 60 khung hình/giây, kéo khách hàng chất lượng cao đổ về phễu.</p>
+
+        <p><span class="obs-badge">[CHUYỂN CẢNH OBS: BẬT SHOWREEL PA4.1 & PA4.2 TRÊN TRANG WEB]</span> Trụ cột thứ hai: **PA1.1 Lễ Tân AI 24/7**. Ngay khi khách xem video xong và bấm vào nhắn tin lúc nửa đêm, Lễ tân AI lập tức đón lõng, giải đáp mọi thắc mắc và thu thập Tên + Số điện thoại + Giờ hẹn.</p>
+
+        <p>Và trụ cột thứ ba: **Đồng bộ CRM & Báo cáo Telegram tức thì**. Ngay khoảnh khắc khách gõ số điện thoại xác nhận đặt lịch lúc 19h tối mai...</p>
+
+        <p><span class="obs-badge">[GIƠ ĐIỆN THOẠI HOẶC MỞ TELEGRAM DESKTOP LÊN MÀN HÌNH]</span> *Ting!* Một tin nhắn báo cáo Khách Nóng kèm đầy đủ lịch sử chat và số điện thoại bắn thẳng về máy chủ doanh nghiệp. Sáng hôm sau đội sale của bạn thức dậy, danh sách lịch hẹn đã nằm sẵn trên bàn!</p>
+
+        <p><span class="cue-badge">[NHÌN THẲNG CAMERA - KÊU GỌI HÀNH ĐỘNG (CTA)]</span> Nếu bạn là Chủ phòng khám Nha khoa, Thẩm mỹ viện, hoặc Founder SaaS muốn bịt ngay lỗ hổng rớt khách ban đêm và sở hữu dàn Video thương hiệu đẳng cấp: Tôi đã để sẵn đường link **Trang Web Trải Nghiệm AI Lễ Tân & Máy Tính Lợi Nhuận ROI** ngay dưới phần mô tả video này.</p>
+
+        <p>Bạn hãy bấm vào, tự tay kéo thanh trượt tính thử số tiền doanh nghiệp mình đang đánh rơi, chat thử với con AI Lễ tân của tôi, và đặt lịch Demo 1-1 ngay trên đó nhé. Hẹn gặp bạn ở bên trong hệ thống!</p>
+      `,
+      short01: `
+        <div class="text-2xl font-mono text-[#00f0ff] uppercase tracking-wider border-b border-white/15 pb-4">
+          ⚡ KỊCH BẢN 2 — TIKTOK / REELS / SHORTS #01 (45 GIÂY)<br/>
+          "Đừng thuê thêm nhân viên trực Page ca đêm nếu bạn chưa xem hệ thống AI Lễ Tân này"
+        </div>
+
+        <p><span class="cue-badge">[00:00 - 00:04 | HOOK NHÌN THẲNG CAMERA]</span> Đừng vội bỏ ra 10 triệu mỗi tháng thuê thêm nhân viên trực Fanpage ca đêm, nếu bạn chưa xem hệ thống Lễ Tân AI này hoạt động!</p>
+
+        <p><span class="obs-badge">[00:04 - 00:15 | QUAY MÀN HÌNH ROI CALCULATOR]</span> Sự thật đau lòng là 40% khách hàng hỏi giá Nha khoa, Spa hay dịch vụ cao cấp đều nhắn tin sau 9 giờ tối. Nhân viên của bạn ngủ, khách chờ lâu quá sẽ sang thẳng fanpage đối thủ đặt lịch.</p>
+
+        <p><span class="obs-badge">[00:15 - 00:32 | QUAY CẬN CẢNH CHAT VỚI AI LỄ TÂN]</span> Thay vì để rớt mất hàng chục triệu mỗi tháng, tôi lắp một Lễ Tân AI được huấn luyện riêng trên chính bảng giá và quy trình của phòng khám. Khách hỏi giá bọc răng sứ lúc 1 giờ sáng? AI trả lời trong 2 giây, giải thích êm ái không đau, rồi khéo léo xin Số điện thoại khóa lịch hẹn vào 19h tối hôm sau!</p>
+
+        <p><span class="cue-badge">[00:32 - 00:45 | NHÌN CAMERA + CHỈ XUỐNG BIO]</span> Toàn bộ lịch hẹn tự động bắn thẳng về Telegram của chủ doanh nghiệp ngay trong đêm. Muốn biết cơ sở của bạn đang đánh rơi bao nhiêu tiền mỗi tháng và chat thử với con AI này? Bấm ngay vào link ở Bio của tôi để test trực tiếp miễn phí nhé!</p>
+      `,
+      short02: `
+        <div class="text-2xl font-mono text-[#c4f82a] uppercase tracking-wider border-b border-white/15 pb-4">
+          🎬 KỊCH BẢN 3 — TIKTOK / REELS / SHORTS #02 (45 GIÂY)<br/>
+          "Cách một Creative Director dùng Code & AI tạo Video Ra mắt Sản phẩm trong 3 giờ"
+        </div>
+
+        <p><span class="cue-badge">[00:00 - 00:05 | HOOK CỰC MẠNH]</span> Tại sao các agency truyền thống mất 3 tuần và đòi bạn 50 triệu để làm một video ra mắt sản phẩm, trong khi tôi chỉ mất đúng 3 giờ trên chiếc máy Linux này?</p>
+
+        <p><span class="obs-badge">[00:05 - 00:18 | QUAY MÀN HÌNH CODE + SHOWREEL PA4.1]</span> Bí mật nằm ở chỗ: Tôi không kéo thả từng chữ thủ công trên phần mềm cũ kỹ. Tôi dựng video bằng **Code và AI (HyperFrames & Remotion)**! Mọi chuyển động chữ Kinetic, hiệu ứng 3D HUD và giao diện phần mềm đều được lập trình chính xác tới từng mili-giây ở tốc độ 60 khung hình/giây.</p>
+
+        <p><span class="obs-badge">[00:18 - 00:33 | QUAY SHOWREEL PA4.2 + PHỄU AI]</span> Nhưng một video triệu view mà không chốt được khách thì cũng chỉ là pháo hoa. Đó là lý do tôi luôn đóng gói Video tốc độ cao đi kèm **Lễ Tân AI Trực Chốt Lịch 24/7** ngay trên Landing Page — biến người xem thành lịch hẹn thực tế ngay lập tức.</p>
+
+        <p><span class="cue-badge">[00:33 - 00:45 | CTA NHÌN CAMERA]</span> Nếu bạn là Founder SaaS hoặc Chủ doanh nghiệp cần Video đẳng cấp kèm phễu AI tự động khóa lịch khách hàng: Bấm vào link ở Bio để xem Showreel và đặt lịch triển khai ngay hôm nay!</p>
+      `
+    };
+
+    let isPlaying = false;
+    let scrollSpeed = 3.5;
+    let isMirrored = false;
+    let animFrame = null;
+    let secondsElapsed = 0;
+    let timerInterval = null;
+
+    const viewport = document.getElementById('prompterViewport');
+    const contentEl = document.getElementById('scriptContent');
+
+    function loadSelectedScript() {
+      const key = document.getElementById('scriptSelect').value;
+      contentEl.innerHTML = SCRIPTS[key];
+      resetScroll();
+    }
+
+    function stepScroll() {
+      if (!isPlaying) return;
+      viewport.scrollTop += scrollSpeed * 0.45;
+      animFrame = requestAnimationFrame(stepScroll);
+    }
+
+    function togglePlay() {
+      isPlaying = !isPlaying;
+      const btn = document.getElementById('playPauseBtn');
+      if (isPlaying) {
+        btn.textContent = '⏸ TẠM DỪNG (SPACE)';
+        btn.className = 'px-5 py-2 rounded-xl bg-rose-500 text-white font-extrabold text-xs sm:text-sm uppercase tracking-wider hover:bg-rose-400 transition';
+        if (!timerInterval) {
+          timerInterval = setInterval(() => {
+            secondsElapsed++;
+            const m = String(Math.floor(secondsElapsed / 60)).padStart(2, '0');
+            const s = String(secondsElapsed % 60).padStart(2, '0');
+            document.getElementById('timerDisplay').textContent = `${m}:${s}`;
+          }, 1000);
+        }
+        animFrame = requestAnimationFrame(stepScroll);
+      } else {
+        btn.textContent = '▶ TIẾP TỤC CUỘN (SPACE)';
+        btn.className = 'px-5 py-2 rounded-xl bg-[#c4f82a] text-black font-extrabold text-xs sm:text-sm uppercase tracking-wider hover:bg-lime-300 transition';
+        cancelAnimationFrame(animFrame);
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+    }
+
+    function resetScroll() {
+      if (isPlaying) togglePlay();
+      viewport.scrollTop = 0;
+      secondsElapsed = 0;
+      document.getElementById('timerDisplay').textContent = '00:00';
+      document.getElementById('playPauseBtn').textContent = '▶ BẮT ĐẦU CUỘN (SPACE)';
+    }
+
+    function updateSpeedLabel() {
+      scrollSpeed = parseFloat(document.getElementById('speedSlider').value);
+      document.getElementById('speedValue').textContent = scrollSpeed.toFixed(1) + 'x';
+    }
+
+    function updateFontSize() {
+      const size = document.getElementById('fontSlider').value;
+      contentEl.style.fontSize = size + 'px';
+      document.getElementById('fontValue').textContent = size + 'px';
+    }
+
+    function toggleMirror() {
+      isMirrored = !isMirrored;
+      contentEl.classList.toggle('mirror-x', isMirrored);
+      const btn = document.getElementById('mirrorBtn');
+      btn.className = isMirrored
+        ? 'px-3.5 py-2 rounded-xl bg-[#c4f82a] text-black font-bold text-xs font-mono'
+        : 'px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 text-xs font-mono text-gray-300';
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (e.code === 'Space') {
+        e.preventDefault();
+        togglePlay();
+      } else if (e.key === 'r' || e.key === 'R') {
+        resetScroll();
+      } else if (e.key === 'm' || e.key === 'M') {
+        toggleMirror();
+      } else if (e.code === 'ArrowUp') {
+        e.preventDefault();
+        const slider = document.getElementById('speedSlider');
+        slider.value = Math.min(12, parseFloat(slider.value) + 0.5);
+        updateSpeedLabel();
+      } else if (e.code === 'ArrowDown') {
+        e.preventDefault();
+        const slider = document.getElementById('speedSlider');
+        slider.value = Math.max(1, parseFloat(slider.value) - 0.5);
+        updateSpeedLabel();
+      } else if (e.key === '1') {
+        document.getElementById('scriptSelect').value = 'yt01';
+        loadSelectedScript();
+      } else if (e.key === '2') {
+        document.getElementById('scriptSelect').value = 'short01';
+        loadSelectedScript();
+      } else if (e.key === '3') {
+        document.getElementById('scriptSelect').value = 'short02';
+        loadSelectedScript();
+      }
+    });
+
+    // Init
+    loadSelectedScript();
+  </script>
+</body>
+</html>

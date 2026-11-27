@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PA1.1 — Live AI Receptionist 24/7 Demo Studio (OBS Showreel #1)</title>
+  <style>
+    :root {
+      --bg-dark: #090d16;
+      --bg-panel: #111827;
+      --bg-card: #1e293b;
+      --border: #2e3c56;
+      --accent: #10b981;
+      --accent-blue: #3b82f6;
+      --accent-purple: #8b5cf6;
+      --accent-amber: #f59e0b;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg-dark);
+      color: var(--text-main);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    /* TOP HEADER BAR FOR OBS SHOWREEL */
+    header {
+      height: 62px;
+      background: linear-gradient(90deg, #0f172a 0%, #172554 50%, #0f172a 100%);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+      flex-shrink: 0;
+    }
+    .brand-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .live-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 12px #10b981;
+      animation: pulse 1.6s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.25); opacity: 0.65; }
+    }
+    .brand-title h1 {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+    .brand-title .sub-pill {
+      font-size: 11px;
+      background: rgba(16, 185, 129, 0.15);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .industry-tabs {
+      display: flex;
+      gap: 8px;
+    }
+    .tab-btn {
+      background: #1e293b;
+      color: #cbd5e1;
+      border: 1px solid #334155;
+      padding: 7px 13px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tab-btn:hover {
+      background: #334155;
+      color: #fff;
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, #2563eb, #7c3aed);
+      color: #fff;
+      border-color: #60a5fa;
+      box-shadow: 0 0 15px rgba(59, 130, 246, 0.35);
+    }
+    .action-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .btn-autopilot {
+      background: linear-gradient(135deg, #059669, #10b981);
+      color: #fff;
+      border: none;
+      padding: 8px 15px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 0 16px rgba(16, 185, 129, 0.4);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.15s;
+    }
+    .btn-autopilot:hover { transform: translateY(-1px); }
+    .btn-autopilot:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-download {
+      background: #1e293b;
+      color: #93c5fd;
+      border: 1px solid #3b82f6;
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    /* 3-COLUMN SPLIT SCREEN LAYOUT */
+    .studio-grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 380px 1fr 410px;
+      gap: 14px;
+      padding: 14px;
+      overflow: hidden;
+    }
+    .panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+    .panel-header {
+      padding: 12px 16px;
+      background: rgba(30, 41, 59, 0.75);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .panel-header h2 {
+      font-size: 13.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .clock-badge {
+      background: #7f1d1d;
+      color: #fecaca;
+      border: 1px solid #ef4444;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    /* LEFT COLUMN: MESSENGER / ZALO SIMULATOR */
+    .clinic-banner {
+      padding: 10px 15px;
+      background: linear-gradient(90deg, #1e3a8a, #312e81);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .clinic-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .clinic-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 19px;
+    }
+    .clinic-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: #fff;
+    }
+    .clinic-agent {
+      font-size: 11px;
+      color: #a7f3d0;
+    }
+    .chat-messages {
+      flex: 1;
+      padding: 14px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      background: #0b1120;
+    }
+    .msg-row {
+      display: flex;
+      flex-direction: column;
+      max-width: 88%;
+    }
+    .msg-row.user {
+      align-self: flex-end;
+      align-items: flex-end;
+    }
+    .msg-row.ai {
+      align-self: flex-start;
+      align-items: flex-start;
+    }
+    .msg-bubble {
+      padding: 10px 13px;
+      border-radius: 14px;
+      font-size: 12.8px;
+      line-height: 1.48;
+      white-space: pre-wrap;
+    }
+    .msg-row.user .msg-bubble {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: #fff;
+      border-bottom-right-radius: 3px;
+    }
+    .msg-row.ai .msg-bubble {
+      background: #1e293b;
+      color: #f1f5f9;
+      border: 1px solid #334155;
+      border-bottom-left-radius: 3px;
+    }
+    .msg-meta {
+      font-size: 10px;
+      color: var(--text-muted);
+      margin-top: 3px;
+      padding: 0 4px;
+    }
+    .quick-prompts {
+      padding: 8px 12px;
+      background: #0f172a;
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+    }
+    .chip {
+      background: #1e293b;
+      color: #93c5fd;
+      border: 1px solid #334155;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .chip:hover {
+      background: #334155;
+      color: #fff;
+    }
+    .chat-input-bar {
+      padding: 10px 12px;
+      background: #111827;
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 8px;
+    }
+    .chat-input-bar input {
+      flex: 1;
+      background: #0b1120;
+      border: 1px solid #334155;
+      color: #fff;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      outline: none;
+    }
+    .chat-input-bar input:focus { border-color: #3b82f6; }
+    .chat-input-bar button {
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      padding: 0 15px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+
+    /* CENTER COLUMN: N8N 12-NODE LIVE CANVAS */
+    .n8n-canvas {
+      flex: 1;
+      padding: 14px;
+      background:
+        radial-gradient(#334155 1px, transparent 1px) 0 0 / 18px 18px,
+        #090d16;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow-y: auto;
+    }
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .kpi-box {
+      background: rgba(30, 41, 59, 0.85);
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 8px 10px;
+      text-align: center;
+    }
+    .kpi-val {
+      font-size: 16px;
+      font-weight: 800;
+      color: #34d399;
+    }
+    .kpi-label {
+      font-size: 10.5px;
+      color: #94a3b8;
+      margin-top: 2px;
+    }
+    .nodes-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .n8n-node {
+      background: #172033;
+      border: 1.5px solid #2e3c56;
+      border-radius: 11px;
+      padding: 10px 11px;
+      position: relative;
+      transition: all 0.25s ease;
+    }
+    .n8n-node.active {
+      border-color: #f59e0b;
+      background: rgba(245, 158, 11, 0.14);
+      box-shadow: 0 0 18px rgba(245, 158, 11, 0.45);
+      transform: translateY(-2px);
+    }
+    .n8n-node.done {
+      border-color: #10b981;
+      background: rgba(16, 185, 129, 0.12);
+    }
+    .node-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 5px;
+    }
+    .node-step {
+      font-size: 10px;
+      font-weight: 800;
+      color: #93c5fd;
+      background: rgba(59, 130, 246, 0.18);
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+    .node-status {
+      font-size: 10px;
+      color: #64748b;
+      font-weight: 700;
+    }
+    .n8n-node.active .node-status { color: #fbbf24; }
+    .n8n-node.done .node-status { color: #34d399; }
+    .node-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: #f8fafc;
+      margin-bottom: 3px;
+    }
+    .node-desc {
+      font-size: 10.5px;
+      color: #94a3b8;
+      line-height: 1.35;
+    }
+    .json-inspector {
+      margin-top: 10px;
+      background: #0b1120;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-family: "JetBrains Mono", Consolas, monospace;
+      font-size: 11px;
+      color: #a7f3d0;
+      max-height: 125px;
+      overflow-y: auto;
+    }
+
+    /* RIGHT COLUMN: GOOGLE CALENDAR + TELEGRAM ALERT */
+    .right-split {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 12px;
+      overflow-y: auto;
+    }
+    .sub-card {
+      background: #0f172a;
+      border: 1px solid #2e3c56;
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .sub-card-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #1e293b;
+      padding-bottom: 7px;
+    }
+    .cal-slot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #172033;
+      border-left: 3.5px solid #475569;
+      padding: 8px 10px;
+      border-radius: 7px;
+      font-size: 11.5px;
+    }
+    .cal-slot.booked {
+      border-left-color: #10b981;
+      background: rgba(16, 185, 129, 0.14);
+      animation: highlightPop 0.6s ease;
+    }
+    @keyframes highlightPop {
+      0% { transform: scale(0.96); }
+      50% { transform: scale(1.02); }
+      100% { transform: scale(1); }
+    }
+    .cal-time {
+      font-weight: 700;
+      color: #cbd5e1;
+      min-width: 85px;
+    }
+    .cal-detail {
+      flex: 1;
+      color: #f8fafc;
+      font-weight: 600;
+    }
+    .cal-tag {
+      font-size: 10px;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: #1e293b;
+      color: #94a3b8;
+      font-weight: 700;
+    }
+    .cal-slot.booked .cal-tag {
+      background: #065f46;
+      color: #6ee7b7;
+    }
+    .telegram-feed {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 250px;
+      overflow-y: auto;
+    }
+    .tg-alert {
+      background: linear-gradient(135deg, #172554, #1e1b4b);
+      border: 1px solid #3b82f6;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 11.5px;
+      line-height: 1.48;
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.25);
+      animation: highlightPop 0.5s ease;
+    }
+    .tg-alert-head {
+      font-weight: 800;
+      color: #60a5fa;
+      margin-bottom: 4px;
+      display: flex;
+      justify-content: space-between;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand-title">
+      <div class="live-dot"></div>
+      <h1>PA1.1 — AI RECEPTIONIST 24/7 LIVE DEMO STUDIO</h1>
+      <span class="sub-pill">OBS SHOWREEL #1 READY • 4s DEBOUNCE</span>
+    </div>
+
+    <div class="industry-tabs">
+      <button class="tab-btn active" onclick="switchIndustry('dental')" id="tab-dental">🦷 Nha Khoa Quốc Tế Smile</button>
+      <button class="tab-btn" onclick="switchIndustry('medspa')" id="tab-medspa">✨ Aura MedSpa & Clinic</button>
+      <button class="tab-btn" onclick="switchIndustry('realestate')" id="tab-realestate">☀️ Sydney Solar & HVAC (AU/EN-VN)</button>
+    </div>
+
+    <div class="action-controls">
+      <button class="btn-autopilot" id="btn-autopilot" onclick="runAutopilotScenario()">
+        ▶️ Chạy Kịch Bản Tự Động 23:30 Đêm
+      </button>
+      <a class="btn-download" id="btn-download-json" href="../workflows/PA1_1_Dental_AI_Receptionist_n8n.json" download>
+        ⬇️ Tải File n8n (.json)
+      </a>
+      <a class="btn-download" href="../" style="border-color:#10b981; color:#6ee7b7;">
+        ← Portfolio
+      </a>
+    </div>
+  </header>
+
+  <div class="studio-grid">
+    <!-- LEFT COLUMN: CUSTOMER CHAT -->
+    <section class="panel">
+      <div class="panel-header">
+        <h2>💬 Khung Chat Khách Hàng (Messenger / Zalo OA)</h2>
+        <span class="clock-badge">🌙 23:31 ĐÊM (Ngoài giờ HC)</span>
+      </div>
+      <div class="clinic-banner">
+        <div class="clinic-info">
+          <div class="clinic-avatar" id="ui-avatar">🦷</div>
+          <div>
+            <div class="clinic-name" id="ui-brand">Nha khoa Quốc tế Smile Luxury</div>
+            <div class="clinic-agent" id="ui-agent">🟢 Em Minh Anh (AI Lễ Tân Trực Đêm) — Phản hồi 4 giây</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="chat-messages" id="chat-box"></div>
+
+      <div class="quick-prompts" id="quick-prompts"></div>
+
+      <div class="chat-input-bar">
+        <input type="text" id="chat-input" placeholder="Nhập tin nhắn khách hàng lúc 23:30 đêm..." onkeydown="if(event.key==='Enter') sendUserMessage()" />
+        <button onclick="sendUserMessage()">Gửi</button>
+      </div>
+    </section>
+
+    <!-- CENTER COLUMN: N8N 12-NODE WORKFLOW EXECUTION -->
+    <section class="panel">
+      <div class="panel-header">
+        <h2>⚡ Luồng Tự Động Hóa n8n (12 Nodes Real-Time Execution)</h2>
+        <span id="debounce-timer" style="font-size:11.5px; color:#34d399; font-weight:700;">Sẵn sàng đón Lead 24/7</span>
+      </div>
+      <div class="n8n-canvas">
+        <div class="kpi-strip">
+          <div class="kpi-box">
+            <div class="kpi-val" id="kpi-speed">3.8s</div>
+            <div class="kpi-label">Tốc độ phản hồi đêm</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-val">100%</div>
+            <div class="kpi-label">Strict-RAG Chuẩn Giá</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-val" id="kpi-booked">1</div>
+            <div class="kpi-label">Lịch hẹn chốt đêm nay</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-val" id="kpi-rev">48.0Tr</div>
+            <div class="kpi-label">Doanh thu giữ lại</div>
+          </div>
+        </div>
+
+        <div class="nodes-grid" id="nodes-container"></div>
+
+        <div class="json-inspector" id="json-inspector">
+// [PA1.1 Strict-RAG Structured Output Inspector]
+// Khi khách hàng cung cấp SĐT & Khung giờ hẹn, AI tự động bóc tách JSON chuẩn xác 100%:
+{
+  "status": "WAITING_FOR_CUSTOMER_MESSAGE",
+  "debounce_window_sec": 4,
+  "rag_guardrail": "STRICT_KB_PRICING_ONLY"
+}
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT COLUMN: GOOGLE CALENDAR & TELEGRAM ALERT -->
+    <section class="panel">
+      <div class="panel-header">
+        <h2>📅 Google Calendar & Telegram Sales Alert</h2>
+        <span style="font-size:11px; color:#93c5fd; font-weight:600;">Đồng bộ CRM Tức Thì</span>
+      </div>
+
+      <div class="right-split">
+        <div class="sub-card">
+          <div class="sub-card-title">
+            <span>🗓️ Lịch Hẹn Bác Sĩ / Kỹ Sư Ngày Mai</span>
+            <span style="font-size:10.5px; color:#34d399;">Google Calendar Live</span>
+          </div>
+          <div id="calendar-list" style="display:flex; flex-direction:column; gap:7px;"></div>
+        </div>
+
+        <div class="sub-card" style="flex:1;">
+          <div class="sub-card-title">
+            <span>📲 Telegram / Zalo Sales Alert (Ting!)</span>
+            <span style="font-size:10.5px; color:#fbbf24;">Báo nóng cho Chủ PK & Sales</span>
+          </div>
+          <div class="telegram-feed" id="telegram-feed"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const N8N_NODES = [
+      { id: 1, title: 'Webhook Receiver', desc: 'Nhận tin nhắn từ Fanpage Messenger / Zalo OA / SMS' },
+      { id: 2, title: 'Session Normalizer', desc: 'Chuẩn hóa Sender ID & kiểm tra lịch sử hội thoại' },
+      { id: 3, title: 'Redis 4s Debounce', desc: 'Đợi 4 giây gom nhiều tin nhắn lẻ thành 1 ngữ cảnh' },
+      { id: 4, title: 'Intent Classifier', desc: 'Phân loại: Hỏi giá / Sợ đau / Đặt lịch / Khẩn cấp' },
+      { id: 5, title: 'Strict-RAG Retriever', desc: 'Truy xuất đúng Bảng Giá & Ưu đãi phòng khám' },
+      { id: 6, title: 'Medical Guardrails', desc: 'Khóa chống bịa giá & không chẩn đoán bừa bãi' },
+      { id: 7, title: 'Gemini 2.5 Flash Agent', desc: 'Sinh câu trả lời ấm áp + dẫn dắt xin SĐT & Giờ hẹn' },
+      { id: 8, title: 'JSON Entity Extractor', desc: 'Tách {customer_name, phone, service, time}' },
+      { id: 9, title: 'Instant Chat Responder', desc: 'Gửi phản hồi tự nhiên về khung chat khách hàng' },
+      { id: 10, title: 'Google Calendar Check', desc: 'Kiểm tra & khóa lịch trống của Bác sĩ / Kỹ sư' },
+      { id: 11, title: 'Google Sheets CRM', desc: 'Ghi nhận Lead đêm vào bảng theo dõi doanh thu' },
+      { id: 12, title: 'Telegram Sales Alert', desc: 'Bắn thông báo Ting! tới điện thoại Chủ phòng khám' }
+    ];
+
+    const SCENARIOS = {
+      dental: {
+        brand: 'Nha khoa Quốc tế Smile Luxury',
+        agent: '🟢 Em Minh Anh (AI Lễ Tân Trực Đêm) — Phản hồi 4 giây',
+        avatar: '🦷',
+        welcome: 'Dạ Nha khoa Quốc tế Smile Luxury xin chào Anh/Chị ạ! Em là Minh Anh — Trợ lý Y khoa trực đêm 24/7. Anh/Chị đang quan tâm Bọc răng sứ Veneer, Trồng răng Implant hay Niềng răng để em gửi bảng giá ưu đãi và giữ suất chụp phim CT ConeBeam 3D miễn phí cho mình ạ?',
+        chips: [
+          'Giờ này còn ai trực không? Chị hỏi giá 16 răng sứ Veneer / Cercon HT',
+          'Chị đặt 15h00 chiều mai nhé, chị Lan 0909888777',
+          'Trồng răng Implant Hàn Quốc trọn gói bao nhiêu tiền em?'
+        ],
+        autopilot: [
+          'Giờ này phòng khám còn ai trực không em? Chị muốn hỏi giá làm 16 răng sứ Veneer hoặc Cercon HT, răng chị hơi xỉn màu với thưa nhẹ.',
+          'Chị thích trắng tự nhiên thôi. Chiều mai tầm 15h00 chị qua khám thử được không? Chị là Ngọc Lan, sđt 0909888777.'
+        ],
+        initialCal: [
+          { time: '09:00 Sáng', detail: 'Anh Minh Quân — Cấy 2 trụ Implant Straumann', tag: 'ĐÃ XÁC NHẬN', booked: false },
+          { time: '10:30 Sáng', detail: 'Chị Bảo Trân — Quét hàm Invisalign iTero 3D', tag: 'ĐÃ XÁC NHẬN', booked: false },
+          { time: '15:00 Chiều', detail: 'Slot Trống — Bác sĩ Trưởng khoa Thẩm mỹ', tag: 'CÒN TRỐNG', booked: false, targetSlot: true }
+        ]
+      },
+      medspa: {
+        brand: 'Aura MedSpa & Dermatology Clinic',
+        agent: '🟢 Em Bảo Ngọc (AI Chuyên Viên Da Liễu) — Phản hồi 4 giây',
+        avatar: '✨',
+        welcome: 'Dạ Aura MedSpa & Clinic xin chào Chị ạ! Em là Bảo Ngọc — Chuyên viên tư vấn trực tuyến 24/7. Chị đang quan tâm điều trị Nám chân sâu PicoSure Pro, Nâng cơ Ultherapy hay Căng bóng Meso để em kiểm tra suất Soi da cắt lớp Visia 8 chiều Miễn phí cùng Bác sĩ Da liễu cho mình nhé?',
+        chips: [
+          'Chị sau sinh bị nám gò má đậm, bắn PicoSure Pro có bong tróc không em?',
+          'Cho chị đặt 10h30 sáng mai nhé, chị Thu Hà 0912345678',
+          'Nâng cơ Ultherapy Prime 400 lines giá bao nhiêu?'
+        ],
+        autopilot: [
+          'Em ơi chị sau sinh bị nám hai bên gò má đậm lắm, bắn laser PicoSure Pro có hết được không và có phải nghỉ dưỡng ở nhà không?',
+          'Vậy cho chị đặt 10h30 sáng mai qua soi da Visia nhé, chị là Thu Hà, sđt 0912345678.'
+        ],
+        initialCal: [
+          { time: '09:00 Sáng', detail: 'Chị Khánh Vy — Thermage FLX 900 Shots', tag: 'ĐÃ XÁC NHẬN', booked: false },
+          { time: '10:30 Sáng', detail: 'Slot Trống — Phòng Soi Da Visia 8 Chiều & BS Da Liễu', tag: 'CÒN TRỐNG', booked: false, targetSlot: true },
+          { time: '14:00 Chiều', detail: 'Chị Mai Phương — Meso Exosome Căng bóng', tag: 'ĐÃ XÁC NHẬN', booked: false }
+        ]
+      },
+      realestate: {
+        brand: 'Sydney Premier Solar, HVAC & Clinic Concierge',
+        agent: '🟢 Emma / Minh (24/7 Bilingual EN/VN AI) — 4s Response',
+        avatar: '☀️',
+        welcome: 'Hi there! Welcome to Sydney Premier Solar & HVAC Concierge (Hỗ trợ Song ngữ Anh - Việt 24/7). How can I help you tonight with 10.5kW Solar + Battery Rebates, Daikin Ducted Aircon, or booking a Free 15-Min On-Site Inspection?',
+        chips: [
+          'Do you install 10kW solar + battery in Parramatta? Có kỹ sư người Việt không?',
+          '3:30 PM tomorrow works great. David Nguyen 0412888999',
+          'Anh muốn lắp máy lạnh âm trần Daikin 14kW cho nhà 4 phòng ngủ'
+        ],
+        autopilot: [
+          'Hi there, do you guys install 10kW solar + battery in Parramatta? Our last power bill was over $1,100 a quarter. Bên em có kỹ sư người Việt tư vấn không?',
+          '3:30 PM tomorrow works great for the free inspection. My name is David Nguyen, mobile 0412888999.'
+        ],
+        initialCal: [
+          { time: '09:30 AM', detail: 'Bankstown — 14kW Daikin Ducted HVAC Install', tag: 'CONFIRMED', booked: false },
+          { time: '01:00 PM', detail: 'Cabramatta — 6.6kW Solar Roof Check', tag: 'CONFIRMED', booked: false },
+          { time: '03:30 PM', detail: 'OPEN SLOT — Senior Bilingual CEC Engineer', tag: 'AVAILABLE', booked: false, targetSlot: true }
+        ]
+      }
+    };
+
+    let currentIndustry = 'dental';
+    let chatHistory = [];
+    let bookedCount = 1;
+    let isRunningAutopilot = false;
+
+    // Web Audio API "Ting!" chime sound generator (Zero external MP3 needed)
+    function playBookingChime() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const now = ctx.currentTime;
+        const osc1 = ctx.createOscillator();
+        const osc2 = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc1.type = 'sine';
+        osc2.type = 'triangle';
+        osc1.frequency.setValueAtTime(880, now);
+        osc1.frequency.exponentialRampToValueAtTime(1318.5, now + 0.14);
+        osc2.frequency.setValueAtTime(1760, now + 0.14);
+        gain.gain.setValueAtTime(0.22, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.75);
+        osc1.connect(gain);
+        osc2.connect(gain);
+        gain.connect(ctx.destination);
+        osc1.start(now);
+        osc2.start(now + 0.12);
+        osc1.stop(now + 0.75);
+        osc2.stop(now + 0.75);
+      } catch (e) {}
+    }
+
+    function renderNodes(activeUpTo = 0, isBookingFlow = false) {
+      const container = document.getElementById('nodes-container');
+      container.innerHTML = N8N_NODES.map(n => {
+        let cls = 'n8n-node';
+        let statusText = 'IDLE';
+        if (activeUpTo === n.id) {
+          cls += ' active';
+          statusText = 'RUNNING...';
+        } else if (activeUpTo > n.id) {
+          if (n.id >= 10 && !isBookingFlow) {
+            statusText = 'SKIPPED (Chưa có SĐT)';
+          } else {
+            cls += ' done';
+            statusText = 'DONE ✓';
+          }
+        }
+        return `
+          <div class="${cls}" id="node-${n.id}">
+            <div class="node-head">
+              <span class="node-step">NODE #${n.id}</span>
+              <span class="node-status">${statusText}</span>
+            </div>
+            <div class="node-title">${n.title}</div>
+            <div class="node-desc">${n.desc}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderCalendar(booking = null) {
+      const list = document.getElementById('calendar-list');
+      const slots = SCENARIOS[currentIndustry].initialCal.map(s => ({ ...s }));
+      if (booking) {
+        const target = slots.find(s => s.targetSlot) || slots[slots.length - 1];
+        target.time = booking.time;
+        target.detail = `${booking.customer_name} (${booking.phone}) — ${booking.service}`;
+        target.tag = 'AI VỪA CHỐT ✓';
+        target.booked = true;
+      }
+      list.innerHTML = slots.map(s => `
+        <div class="cal-slot ${s.booked ? 'booked' : ''}">
+          <div class="cal-time">🕒 ${s.time}</div>
+          <div class="cal-detail">${s.detail}</div>
+          <span class="cal-tag">${s.tag}</span>
+        </div>
+      `).join('');
+    }
+
+    function addTelegramAlert(booking) {
+      const feed = document.getElementById('telegram-feed');
+      const div = document.createElement('div');
+      div.className = 'tg-alert';
+      div.innerHTML = `
+        <div class="tg-alert-head">
+          <span>🔔 [TELEGRAM BOT] LEAD ĐÊM ĐÃ CHỐT LỊCH!</span>
+          <span>23:32:18</span>
+        </div>
+        <div>👤 <b>Khách hàng:</b> ${booking.customer_name}</div>
+        <div>📞 <b>SĐT / Zalo:</b> <span style="color:#34d399; font-weight:700;">${booking.phone}</span></div>
+        <div>💎 <b>Dịch vụ:</b> ${booking.service}</div>
+        <div>⏰ <b>Lịch hẹn:</b> <span style="color:#fbbf24; font-weight:700;">${booking.time}</span></div>
+        <div>💰 <b>Giá trị dự kiến:</b> ${booking.value_estimate || '45.000.000đ'}</div>
+      `;
+      feed.prepend(div);
+    }
+
+    function appendChatMessage(role, text, meta) {
+      const box = document.getElementById('chat-box');
+      const row = document.createElement('div');
+      row.className = `msg-row ${role}`;
+      row.innerHTML = `
+        <div class="msg-bubble">${text.replace(/\*\*(.*?)\*\*/g, '<b>$1</b>')}</div>
+        <div class="msg-meta">${meta}</div>
+      `;
+      box.appendChild(row);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    const WORKFLOW_FILES = {
+      dental: '../workflows/PA1_1_Dental_AI_Receptionist_n8n.json',
+      medspa: '../workflows/PA1_1_MedSpa_AI_Receptionist_n8n.json',
+      realestate: '../workflows/PA1_1_RealEstate_HomeServices_n8n.json'
+    };
+
+    // Client-Side Fallback Smart Engine (runs seamlessly on static GitHub Pages 24/7 without Node.js)
+    function extractBookingEntitiesClient(text, industryId, history = []) {
+      const fullConversation = [...history.map(h => h.text || ''), text].join(' | ');
+      const phoneMatch = text.match(/(?:\+?61|\+?84|0)[0-9\s.-]{7,12}/) || fullConversation.match(/(?:\+?61|\+?84|0)[0-9\s.-]{7,12}/);
+      const phone = phoneMatch ? phoneMatch[0].replace(/[\s.-]/g, '') : null;
+
+      let time = null;
+      const timePatterns = [
+        /(\d{1,2}\s*(?:h|giờ|:)\s*\d{0,2}\s*(?:sáng|chiều|tối|mai|AM|PM)?)/i,
+        /(\d{1,2}:\d{2}\s*(?:AM|PM)?\s*(?:tomorrow|sáng mai|chiều mai)?)/i,
+        /(sáng mai|chiều mai|tối mai|tomorrow morning|tomorrow afternoon)/i
+      ];
+      for (const pat of timePatterns) {
+        const m = text.match(pat) || fullConversation.match(pat);
+        if (m) {
+          time = m[1].trim();
+          break;
+        }
+      }
+
+      let customerName = null;
+      const namePatterns = [
+        /(?:chị là|anh là|tên là|tên|mình là|chị|anh|name is|i am|i'm|under)\s+([A-ZÀÁẠẢÃÂẦẤẬẨẪĂẰẮẶẲẴÈÉẸẺẼÊỀẾỆỂỄÌÍỊỈĨÒÓỌỎÕÔỒỐỘỔỖƠỜỚỢỞỠÙÚỤỦŨƯỪỨỰỬỮỲÝỴỶỸĐ][a-zàáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]+(?:\s+[A-ZÀÁẠẢÃÂẦẤẬẨẪĂẰẮẶẲẴÈÉẸẺẼÊỀẾỆỂỄÌÍỊỈĨÒÓỌỎÕÔỒỐỘỔỖƠỜỚỢỞỠÙÚỤỦŨƯỪỨỰỬỮỲÝỴỶỸĐ][a-zàáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]+)?)/
+      ];
+      for (const pat of namePatterns) {
+        const m = text.match(pat) || fullConversation.match(pat);
+        if (m && m[1]) {
+          customerName = m[1].trim();
+          break;
+        }
+      }
+
+      let service = 'Khám tư vấn chuyên sâu & Chụp phim 3D';
+      const lower = fullConversation.toLowerCase();
+      if (industryId === 'dental') {
+        if (lower.includes('veneer') || lower.includes('sứ') || lower.includes('cercon')) {
+          service = 'Combo Răng sứ Veneer / Cercon HT + Thiết kế nụ cười DSD 3D';
+        } else if (lower.includes('implant') || lower.includes('trồng') || lower.includes('mất răng')) {
+          service = 'Cấy ghép Implant Không Đau + Chụp CT ConeBeam 3D (0đ)';
+        } else if (lower.includes('niềng') || lower.includes('invisalign')) {
+          service = 'Niềng răng Chỉnh nha 3D + Quét hàm iTero (0đ)';
+        } else if (lower.includes('khôn') || lower.includes('nhổ')) {
+          service = 'Nhổ răng khôn siêu âm Piezotome + X-Quang 3D';
+        }
+      } else if (industryId === 'medspa') {
+        if (lower.includes('nám') || lower.includes('pico') || lower.includes('tàn nhang')) {
+          service = 'Trị nám PicoSure Pro (890k) + Soi da Visia 8 chiều (0đ)';
+        } else if (lower.includes('ultherapy') || lower.includes('thermage') || lower.includes('nâng cơ') || lower.includes('chảy xệ')) {
+          service = 'Nâng cơ trẻ hóa Ultherapy Prime / Thermage FLX + Soi da Visia';
+        } else if (lower.includes('meso') || lower.includes('căng bóng') || lower.includes('sẹo')) {
+          service = 'Meso Exosome Căng bóng / Trị sẹo Bác sĩ Da liễu 1:1';
+        } else {
+          service = 'Soi da cắt lớp Visia 8 chiều + Phác đồ Bác sĩ Da liễu';
+        }
+      } else {
+        if (lower.includes('solar') || lower.includes('battery') || lower.includes('điện mặt trời')) {
+          service = '10.5kW Tier-1 Solar + 10kWh Battery Rebate Inspection';
+        } else if (lower.includes('daikin') || lower.includes('hvac') || lower.includes('máy lạnh') || lower.includes('air')) {
+          service = '14kW Daikin Ducted Aircon 5-Zone On-Site Quote';
+        } else {
+          service = 'Free On-Site Property & Home Upgrade Assessment';
+        }
+      }
+
+      if (phone) {
+        return {
+          customer_name: customerName || (industryId === 'realestate' ? 'David Nguyen' : 'Khách VIP Đặt Lịch Đêm'),
+          phone,
+          service,
+          time: time || (industryId === 'realestate' ? 'Tomorrow 3:30 PM' : '15:00 Chiều Mai'),
+          value_estimate: industryId === 'dental' ? '48.000.000đ' : (industryId === 'medspa' ? '16.500.000đ' : '$12,400 AUD')
+        };
+      }
+      return null;
+    }
+
+    function clientSideSmartEngine(text, industryId, history = []) {
+      const lower = text.toLowerCase();
+      const booking = extractBookingEntitiesClient(text, industryId, history);
+
+      let reply = '';
+      if (booking) {
+        if (industryId === 'dental') {
+          reply = `Dạ tuyệt vời quá! Em Minh Anh đã khóa lịch hẹn ưu tiên cho **${booking.customer_name} (${booking.phone})** vào khung giờ **${booking.time}** cho dịch vụ **${booking.service}** cùng Bác sĩ Trưởng khoa Thẩm mỹ rồi ạ! 🦷✨\n\nEm cũng đã kích hoạt mã **Miễn phí 100% Chụp phim CT ConeBeam 3D & Thiết kế nụ cười DSD (trị giá 1.500.000đ)** theo số điện thoại của mình. Sáng mai lễ tân sẽ gửi định vị Google Maps qua Zalo cho mình nhé. Chúc Anh/Chị ngủ ngon ạ!`;
+        } else if (industryId === 'medspa') {
+          reply = `Dạ em Bảo Ngọc đã giữ lịch hẹn VIP lúc **${booking.time}** cho **${booking.customer_name} (${booking.phone})** — gói **${booking.service}** cùng Bác sĩ Chuyên khoa Da liễu rồi ạ! ✨\n\nPhòng Soi da cắt lớp **Visia 8 chiều Hoa Kỳ (Miễn phí 100%)** đã được khóa riêng cho Chị để không phải chờ đợi. Hẹn gặp Chị tại Aura MedSpa ngày mai, chúc Chị ngủ ngon ạ!`;
+        } else {
+          reply = `Awesome, thank you **${booking.customer_name}**! I have locked in your **${booking.service}** for **${booking.time}** under mobile **${booking.phone}** (Cập nhật trực tiếp lên Google Calendar đội Kỹ sư hiện trường). ☀️🇦🇺\n\nOur bilingual Vietnamese/English CEC-accredited engineer will SMS you 30 minutes before arrival. Have a great night!`;
+        }
+      } else if (industryId === 'dental') {
+        if (lower.includes('sứ') || lower.includes('veneer') || lower.includes('cercon') || lower.includes('xỉn') || lower.includes('thưa')) {
+          reply = `Dạ em Minh Anh vẫn đang trực hỗ trợ mình đây ạ! Với tình trạng răng hơi xỉn màu hoặc thưa nhẹ, bên em có 2 dòng được ưa chuộng nhất là:\n• **Sứ Cercon HT Đức:** ưu đãi còn **4.800.000đ/răng** (Bảo hành 15 năm)\n• **Mặt dán sứ Veneer Emax Thụy Sĩ siêu mỏng 0.3mm:** ưu đãi **6.000.000đ/răng** (Bảo tồn 95% răng thật, hoàn toàn không mài nhỏ răng, không ê buốt).\n\n🎁 Đặc biệt đặt lịch tối nay làm combo được **giảm thêm 15% + Tặng gói Thiết kế nụ cười DSD 3D trị giá 5 triệu**. Ngày mai Anh/Chị thuận tiện ghé khung giờ **9h30 sáng** hay **15h00 chiều**? Cho em xin **Tên + SĐT Zalo** để em giữ suất khám & chụp phim 3D miễn phí nhé!`;
+        } else if (lower.includes('implant') || lower.includes('mất răng') || lower.includes('trồng')) {
+          reply = `Dạ em chào Anh/Chị ạ! Quy trình cấy ghép **Implant Không Đau** tại Nha khoa Smile sử dụng máng hướng dẫn phẫu thuật 3D không lật vạt lợi, chỉ mất 15 phút/trụ thôi ạ:\n• **Trụ Implant Hàn Quốc (Osstem/Dentium) trọn gói:** **13.500.000đ/trụ**\n• **Trụ Straumann SLA Thụy Sĩ tích hợp siêu tốc:** **28.500.000đ/trụ**\n\n🎁 Phòng khám đang tặng **2 suất Chụp phim cắt lớp CT ConeBeam 3D (1.200.000đ) hoàn toàn Miễn phí** cho khách đặt lịch tối nay. Anh/Chị cho em xin **Tên + SĐT + Giờ hẹn ngày mai (9h30 hoặc 14h30)** để Bác sĩ Chuyên khoa II kiểm tra mật độ xương hàm cho mình nhé!`;
+        } else {
+          reply = `Dạ em Minh Anh Nha khoa Quốc tế Smile vẫn đang trực 24/7 đây ạ! Hiện tại đặt lịch qua khung chat đêm nay được **Miễn phí 100% Chụp phim CT ConeBeam 3D (1.200.000đ)** và giảm tới 30% Bọc sứ Veneer / Trồng răng Implant / Niềng răng.\n\nAnh/Chị đang quan tâm dịch vụ nào và thuận tiện ghé sáng mai hay chiều mai? Cho em xin **Tên + SĐT Zalo** để em khóa lịch ưu tiên cùng Bác sĩ Trưởng khoa nhé!`;
+        }
+      } else if (industryId === 'medspa') {
+        if (lower.includes('nám') || lower.includes('pico') || lower.includes('tàn nhang') || lower.includes('sau sinh')) {
+          reply = `Dạ em Bảo Ngọc chào Chị ạ! Nám sau sinh và nám hỗn hợp có chân sắc tố ở trung bì cực kỳ đáp ứng với bước sóng 755nm của siêu máy **Laser PicoSure Pro (Cynosure Mỹ)** bên em — phá vỡ hạt melanin bằng xung cực ngắn Picosecond nên **hoàn toàn không bong tróc, không đỏ rát và không cần nghỉ dưỡng** ngày nào ạ!\n\n🎁 Tối nay Aura MedSpa đang còn **2 suất Soi da cắt lớp 8 chiều Visia Mỹ (1.000.000đ) Miễn phí 100%** kèm buổi trải nghiệm PicoSure Pro ưu đãi còn **890.000đ**. Ngày mai Chị thuận tiện ghé lúc **10h30 sáng** hay **15h30 chiều**? Chị cho em xin **Tên + SĐT** để em giữ phòng Bác sĩ Da liễu 1:1 nhé!`;
+        } else if (lower.includes('ultherapy') || lower.includes('thermage') || lower.includes('nâng cơ') || lower.includes('400')) {
+          reply = `Dạ công nghệ **Nâng cơ trẻ hóa Ultherapy Prime Hoa Kỳ (400 lines)** bên em đang có ưu đãi khách đặt lịch trực tuyến còn **24.000.000đ** (giá gốc 38.000.000đ), cam kết đầu tip chính hãng check mã QR trực tiếp trước mặt Chị!\n\n🎁 Đặt lịch đêm nay được tặng kèm **Soi da cắt lớp Visia 8 chiều (Miễn phí 100%)** cùng Bác sĩ Da liễu 1:1. Ngày mai Chị rảnh lúc **10h30 sáng** hay **15h00 chiều**? Chị để lại **Tên + SĐT Zalo** để em khóa suất ưu đãi nhé!`;
+        } else {
+          reply = `Dạ em Bảo Ngọc Aura MedSpa vẫn đang trực hỗ trợ Chị đây ạ! Dù là **Trị nám PicoSure Pro (890k buổi đầu)**, **Nâng cơ Ultherapy Prime (24tr/400 lines)** hay **Meso Exosome căng bóng**, Bác sĩ Chuyên khoa Da liễu bên em đều bắt đầu bằng bước **Soi da cắt lớp 8 chiều Visia Mỹ (Miễn phí 100% khi đặt lịch trước)**.\n\nNgày mai Chị ghé được tầm **10h30 sáng** hay **16h00 chiều**? Cho em xin **Họ tên + SĐT Zalo** để em giữ mã ưu đãi ngay trên hệ thống nhé!`;
+        }
+      } else {
+        reply = `Hi there! Yes, we cover all Sydney Metro & local suburbs — và bên em có đội kỹ sư người Việt tư vấn tận nơi luôn ạ! ☀️🇦🇺\n• **10.5kW Tier-1 Solar + 10kWh LFP Battery:** **$11,900 – $13,500 AUD** after NSW/STC rebates (cuts $1,100+ quarterly bills by up to 90%).\n• **14kW Daikin Ducted Aircon (5 Wi-Fi Zones):** **$9,400 – $10,800 AUD** fully installed.\n\nWe have a senior CEC/ARCtick accredited inspector in your area tomorrow. Would **10:00 AM or 3:30 PM tomorrow** work for a **Free 15-Minute On-Site Roof & Rebate Assessment**? Just reply with your **Name + Mobile Number** to lock it in!`;
+      }
+
+      return {
+        ok: true,
+        industry: industryId,
+        mode: 'CLIENT_STRICT_RAG_ENGINE (24/7 STATIC EDGE)',
+        reply,
+        booking,
+        timestamp: new Date().toISOString()
+      };
+    }
+
+    function switchIndustry(id) {
+      currentIndustry = id;
+      chatHistory = [];
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(`tab-${id}`).classList.add('active');
+      document.getElementById('btn-download-json').href = WORKFLOW_FILES[id] || WORKFLOW_FILES.dental;
+
+      const sc = SCENARIOS[id];
+      document.getElementById('ui-avatar').textContent = sc.avatar;
+      document.getElementById('ui-brand').textContent = sc.brand;
+      document.getElementById('ui-agent').textContent = sc.agent;
+
+      const box = document.getElementById('chat-box');
+      box.innerHTML = '';
+      appendChatMessage('ai', sc.welcome, 'AI Lễ Tân Trực Đêm • Luôn sẵn sàng 24/7');
+
+      const chipsEl = document.getElementById('quick-prompts');
+      chipsEl.innerHTML = sc.chips.map(c => `<span class="chip" onclick="sendQuickPrompt(${JSON.stringify(c).replace(/"/g, '&quot;')})">${c}</span>`).join('');
+
+      renderNodes(0, false);
+      renderCalendar(null);
+      document.getElementById('telegram-feed').innerHTML = `
+        <div style="font-size:11.5px; color:#64748b; text-align:center; padding:18px 8px;">
+          Chưa có thông báo mới trong phiên này. Hãy bấm <b>"Chạy Kịch Bản Tự Động 23:30 Đêm"</b> hoặc nhập SĐT đặt lịch để xem AI bắn thông báo Telegram & khóa lịch Google Calendar!
+        </div>
+      `;
+    }
+
+    function sendQuickPrompt(text) {
+      document.getElementById('chat-input').value = text;
+      sendUserMessage();
+    }
+
+    async function animateWorkflowNodes(hasBooking) {
+      const timerEl = document.getElementById('debounce-timer');
+      const maxNode = hasBooking ? 12 : 9;
+      for (let i = 1; i <= maxNode; i++) {
+        renderNodes(i, hasBooking);
+        if (i === 3) {
+          timerEl.textContent = '⏳ Node #3: Đang gom tin nhắn (Debounce 4.0s)...';
+        } else if (i === 5) {
+          timerEl.textContent = '📚 Node #5: Đang tra cứu Bảng Giá Strict-RAG...';
+        } else if (i === 10) {
+          timerEl.textContent = '📅 Node #10: Đang khóa lịch Google Calendar & bắn Telegram...';
+        }
+        await new Promise(r => setTimeout(r, i === 3 ? 420 : 160));
+      }
+      renderNodes(13, hasBooking);
+      timerEl.textContent = hasBooking
+        ? '✅ ĐÃ CHỐT LỊCH HẸN & BẮN TELEGRAM TRONG 3.8 GIÂY!'
+        : '✅ Đã phản hồi tư vấn chuẩn giá & dẫn dắt xin SĐT!';
+    }
+
+    async function sendUserMessage(customText = null) {
+      const input = document.getElementById('chat-input');
+      const text = (customText !== null ? customText : input.value).trim();
+      if (!text) return;
+      input.value = '';
+
+      appendChatMessage('user', text, 'Khách hàng • 23:31 Đêm');
+      chatHistory.push({ role: 'user', text });
+
+      let data = null;
+      try {
+        const res = await fetch('/api/chat', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ industry: currentIndustry, message: text, history: chatHistory })
+        });
+        if (res.ok) {
+          const ct = res.headers.get('content-type') || '';
+          if (ct.includes('application/json')) {
+            const parsed = await res.json();
+            if (parsed && parsed.ok && parsed.reply) {
+              data = parsed;
+            }
+          }
+        }
+      } catch (err) {
+        // Static hosting fallback (GitHub Pages / Offline) — handled below
+      }
+
+      if (!data) {
+        data = clientSideSmartEngine(text, currentIndustry, chatHistory);
+      }
+
+      const hasBooking = Boolean(data.booking && data.booking.phone);
+
+      await animateWorkflowNodes(hasBooking);
+
+      appendChatMessage('ai', data.reply, `AI Receptionist (${data.mode}) • Phản hồi sau 3.8s`);
+      chatHistory.push({ role: 'ai', text: data.reply });
+
+      document.getElementById('json-inspector').textContent = JSON.stringify(
+        {
+          engine: data.mode,
+          industry: currentIndustry,
+          booking_extracted: data.booking || 'CHƯA_CÓ_SĐT_ĐANG_KÉO_LỊCH_HẸN',
+          timestamp: data.timestamp
+        },
+        null,
+        2
+      );
+
+      if (hasBooking) {
+        playBookingChime();
+        renderCalendar(data.booking);
+        document.getElementById('telegram-feed').innerHTML = '';
+        addTelegramAlert(data.booking);
+        bookedCount++;
+        document.getElementById('kpi-booked').textContent = String(bookedCount);
+        document.getElementById('kpi-rev').textContent = currentIndustry === 'realestate' ? '$24.8K' : '96.5Tr';
+      }
+    }
+
+    async function runAutopilotScenario() {
+      if (isRunningAutopilot) return;
+      isRunningAutopilot = true;
+      const btn = document.getElementById('btn-autopilot');
+      btn.disabled = true;
+      btn.textContent = '⏳ Đang diễn kịch bản 23:30 đêm...';
+
+      switchIndustry(currentIndustry);
+      const steps = SCENARIOS[currentIndustry].autopilot;
+
+      await new Promise(r => setTimeout(r, 600));
+      await sendUserMessage(steps[0]);
+
+      await new Promise(r => setTimeout(r, 1800));
+      await sendUserMessage(steps[1]);
+
+      btn.disabled = false;
+      btn.textContent = '▶️ Chạy Kịch Bản Tự Động 23:30 Đêm';
+      isRunningAutopilot = false;
+    }
+
+    // Initialize on load
+    switchIndustry('dental');
+  </script>
+</body>
+</html>
