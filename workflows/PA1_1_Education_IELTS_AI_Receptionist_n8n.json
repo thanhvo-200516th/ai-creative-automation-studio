@@ -1,0 +1,329 @@
+{
+  "name": "PA1.1 — Education & IELTS AI Academic Advisor 24/7 (Mini-Test 3Q Evaluator -> 1-1 Speaking Test Booking -> Calendar & Telegram)",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "pa1-education-ielts-webhook",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "e4000001-0001-4000-8000-000000000001",
+      "name": "1. Webhook Receiver (Messenger/Zalo OA/Web)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [220, 340],
+      "webhookId": "pa1-education-ielts-webhook"
+    },
+    {
+      "parameters": {
+        "jsCode": "const body = $input.first().json.body || $input.first().json;\nconst senderId = body.sender_id || body.user_id || 'guest_ielts_01';\nconst senderName = body.sender_name || 'Học viên / Phụ huynh IELTS Pro';\nconst text = (body.message || body.text || '').trim();\nconst channel = body.channel || 'Messenger';\nconst source = body.source || 'DIRECT_INBOX';\nconst hasMiniTestAnswer = /(1\\s*[a-dA-D]|2\\s*[a-cA-C]|alone|group|studying)/i.test(text);\nreturn [{ json: { senderId, senderName, text, channel, source, hasMiniTestAnswer, receivedAt: new Date().toISOString() } }];"
+      },
+      "id": "e4000001-0001-4000-8000-000000000002",
+      "name": "2. Normalize Payload & Learner Context",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [450, 340]
+    },
+    {
+      "parameters": {
+        "amount": 4,
+        "unit": "seconds"
+      },
+      "id": "e4000001-0001-4000-8000-000000000003",
+      "name": "3. Wait 4s Debounce (Gom tin nhắn)",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [680, 340],
+      "webhookId": "pa1-education-ielts-wait-4s"
+    },
+    {
+      "parameters": {
+        "jsCode": "const msg = $input.first().json;\nconst kbIelts = `HỌC VIỆN ANH NGỮ & LUYỆN THI IELTS PRO ACADEMY — BẢNG LỘ TRÌNH & HỌC PHÍ:\n- Chặng 1 IELTS Foundation (Mất gốc 0-3.0 -> 4.0-4.5 | 2 tháng, 24 buổi): 6.800.000đ -> Ưu đãi: 5.400.000đ\n- Chặng 2 Pre-IELTS & Strategy (4.0-4.5 -> 5.0-5.5 | 2.5 tháng, 30 buổi): 8.900.000đ -> Ưu đãi: 7.200.000đ\n- Chặng 3 IELTS Target 6.5 (5.0-5.5 -> 6.5+ | 3 tháng, 36 buổi + 6 buổi Speaking 1-1): 12.500.000đ -> Ưu đãi: 9.900.000đ\n- Chặng 4 IELTS Intensive 7.5+ (6.0-6.5 -> 7.5-8.0+ | 3 tháng + Chấm Writing 1-1 không giới hạn): 15.800.000đ -> Ưu đãi: 12.900.000đ\n- Lớp Cấp Tốc 1 Kèm 1 VIP: 650.000đ/giờ -> Ưu đãi: 490.000đ/giờ (tăng 1.0-1.5 Band trong 6-10 tuần)\n- Combo Mất Gốc -> 6.5 (7.5 tháng): 28.200.000đ -> Ưu đãi 19.900.000đ (Trả góp 0% từ 2.200.000đ/tháng)\n- Combo 4.5 -> 6.5+ (5.5 tháng): 21.400.000đ -> Ưu đãi 15.500.000đ\n- Combo 5.5 -> 7.5+ (Săn học bổng/ĐH): 28.300.000đ -> Ưu đãi 21.200.000đ + Tặng lệ phí thi thật 4.664.000đ khi đạt 7.5+\n- Cam kết đầu ra bằng hợp đồng văn bản (chưa đạt học lại MIỄN PHÍ 100%). Sĩ số vàng 8-12 bạn. Giảng viên 8.0-8.5 IELTS + Báo cáo tiến độ gửi Zalo Phụ huynh mỗi Thứ 6.\n- Đặc quyền: Miễn phí 100% Test Đầu Vào 4 Kỹ Năng + Phỏng vấn Speaking 1-1 cùng Giảng viên 8.0+ (trị giá 500.000đ, Online Zoom hoặc Offline Quận 1/Cầu Giấy).\n\nBÀI MINI-TEST 3 CÂU (60 GIÂY) & RUBRIC CHẤM:\n- Câu 1 (Grammar): \"By the time she graduates next year, she ____ English for six years.\" (A. studies | B. will study | C. will have been studying | D. has studied) -> Đáp án chuẩn: C\n- Câu 2 (Vocab/Paraphrase): \"mitigate the adverse impacts of urbanization\" nghĩa là gì? (A. Tăng tốc đô thị hóa | B. Giảm nhẹ tác động tiêu cực của đô thị hóa | C. Ngăn chặn xây thành phố) -> Đáp án chuẩn: B\n- Câu 3 (Mini Speaking - 2-3 câu tiếng Anh): \"Do you prefer studying alone or in a group, and why?\"\n- Quy đổi Band: Sai 1&2 + Câu 3 yếu -> Mất gốc-3.5 (Chặng 1/Combo 0->6.5); Đúng 1/2 + Câu 3 cơ bản -> 4.0-5.0 (Chặng 2-3); Đúng 2/2 + Câu 3 rõ ý/từ nối -> 5.5-6.0 (Chặng 3 Target 6.5); Đúng 2/2 + collocation/cấu trúc phức -> 6.5+ (Chặng 4 Target 7.5+).`;\n\nconst systemPrompt = `Bạn là Thảo Vy — Cố vấn Học thuật 24/7 của Học viện Anh ngữ & Luyện thi IELTS Pro Academy.\nQuy tắc Strict-RAG & Mini-Test Evaluator:\n1. Trả lời ngắn gọn 3-6 câu, khích lệ, chuẩn xác 100% học phí & lộ trình trong KB (không bịa giá). Xưng hô phù hợp với Học sinh/Sinh viên (Chị Thảo Vy - Em) hoặc Phụ huynh (Em Thảo Vy - Anh/Chị).\n2. Nếu khách chưa biết trình độ: Mời làm ngay Bài Mini-Test 3 Câu (60 giây) trong khung chat.\n3. Nếu khách vừa gửi câu trả lời Mini-Test: Chấm nhanh Câu 1-2-3, khen 1 điểm mạnh + chỉ 1 điểm cần cải thiện, ước lượng Band hiện tại, gợi ý đúng chặng lộ trình + học phí ưu đãi.\n4. Xử lý từ chối (mất gốc, học phí cao, phụ huynh lo con học online, để hỏi gia đình) bằng trả góp 0%, hợp đồng cam kết đầu ra, báo cáo Zalo Thứ 6 và buổi Test Speaking 1-1 Miễn phí 500k.\n5. Mục tiêu cuối: Xin Họ tên + SĐT Zalo + Khung giờ Test Speaking 1-1 Miễn phí (Online Zoom hoặc Offline).\n6. Khi khách đã cung cấp SĐT hoặc xác nhận giờ hẹn Test: BẮT BUỘC nối JSON ở cuối phản hồi:\n<<<BOOKING_JSON:{\"student_name\":\"...\",\"role\":\"HocVien|PhuHuynh\",\"phone\":\"...\",\"estimated_band\":\"...\",\"target_band\":\"...\",\"recommended_roadmap\":\"...\",\"test_time\":\"...\",\"format\":\"Online Zoom|Offline CoSo\"}>>>`;\n\nreturn [{ json: { ...msg, kbContext: kbIelts, systemPrompt } }];"
+      },
+      "id": "e4000001-0001-4000-8000-000000000004",
+      "name": "4. Load Strict-RAG IELTS KB & Mini-Test Rubric",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [910, 340]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "key",
+              "value": "={{ $env.GEMINI_API_KEY }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"systemInstruction\": {\n    \"parts\": [{ \"text\": {{ JSON.stringify($json.systemPrompt + '\\n\\n' + $json.kbContext) }} }]\n  },\n  \"contents\": [\n    {\n      \"role\": \"user\",\n      \"parts\": [{ \"text\": {{ JSON.stringify($json.text) }} }]\n    }\n  ],\n  \"generationConfig\": {\n    \"temperature\": 0.25,\n    \"maxOutputTokens\": 650\n  }\n}",
+        "options": {}
+      },
+      "id": "e4000001-0001-4000-8000-000000000005",
+      "name": "5. Gemini 2.5 Flash Strict-RAG + Mini-Test Evaluator",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1150, 340]
+    },
+    {
+      "parameters": {
+        "jsCode": "const prev = $('4. Load Strict-RAG IELTS KB & Mini-Test Rubric').first().json;\nconst res = $input.first().json;\nlet rawReply = res?.candidates?.[0]?.content?.parts?.[0]?.text || 'Chào bạn! Mình là Thảo Vy - Cố vấn Học thuật IELTS Pro Academy. Bạn cho mình xin mục tiêu Band điểm và SĐT Zalo để mình gửi bài Mini-Test 3 câu kèm giữ suất Test Speaking 1-1 Miễn phí cùng giảng viên 8.0+ nhé!';\nlet bookingData = null;\nconst match = rawReply.match(/<<<BOOKING_JSON:(\\{[\\s\\S]*?\\})>>>/);\nif (match) {\n  try { bookingData = JSON.parse(match[1]); } catch (e) {}\n  rawReply = rawReply.replace(match[0], '').trim();\n}\nreturn [{\n  json: {\n    senderId: prev.senderId,\n    senderName: prev.senderName,\n    channel: prev.channel,\n    source: prev.source,\n    customerText: prev.text,\n    cleanReply: rawReply,\n    hasBooking: Boolean(bookingData && bookingData.phone),\n    booking: bookingData || {}\n  }\n}];"
+      },
+      "id": "e4000001-0001-4000-8000-000000000006",
+      "name": "6. Parse Reply, Band Estimate & Booking JSON",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1380, 340]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://graph.facebook.com/v19.0/me/messages",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "access_token",
+              "value": "={{ $env.FB_PAGE_ACCESS_TOKEN }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"recipient\": { \"id\": \"{{ $json.senderId }}\" },\n  \"message\": { \"text\": {{ JSON.stringify($json.cleanReply) }} }\n}",
+        "options": {}
+      },
+      "id": "e4000001-0001-4000-8000-000000000007",
+      "name": "7. Send Instant Reply to Student / Parent",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1620, 200]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "cond-booking-ielts",
+              "leftValue": "={{ $json.hasBooking }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "e4000001-0001-4000-8000-000000000008",
+      "name": "8. IF Speaking Test 1-1 Booked (Has Phone)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [1620, 440]
+    },
+    {
+      "parameters": {
+        "calendar": {
+          "__rl": true,
+          "value": "primary",
+          "mode": "list",
+          "cachedResultName": "IELTS Pro Academy - Lịch Test Speaking 1-1"
+        },
+        "start": "={{ $now.plus({ days: 1 }).toISO() }}",
+        "end": "={{ $now.plus({ days: 1, minutes: 30 }).toISO() }}",
+        "additionalFields": {
+          "summary": "=[IELTS PRO TEST 1-1] {{ $json.booking.student_name }} - {{ $json.booking.phone }} ({{ $json.booking.estimated_band || 'Chưa rõ' }} -> {{ $json.booking.target_band || '6.5+' }})",
+          "description": "=Lịch Test Đầu Vào 4 Kỹ Năng + Speaking 1-1 Miễn Phí (30 phút).\nĐối tượng: {{ $json.booking.role || 'HocVien' }}\nHình thức: {{ $json.booking.format || 'Online Zoom' }}\nKhung giờ yêu cầu: {{ $json.booking.test_time }}\nLộ trình AI gợi ý: {{ $json.booking.recommended_roadmap }}\nTin nhắn gốc: {{ $json.customerText }}"
+        }
+      },
+      "id": "e4000001-0001-4000-8000-000000000009",
+      "name": "9. Google Calendar — Lock 1-1 Speaking Test Slot",
+      "type": "n8n-nodes-base.googleCalendar",
+      "typeVersion": 1.2,
+      "position": [1880, 320]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "={{ $env.GOOGLE_SHEET_CRM_ID }}",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Leads_GiaoDuc_IELTS",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Timestamp": "={{ $now.toISO() }}",
+            "StudentName": "={{ $json.booking.student_name }}",
+            "Role": "={{ $json.booking.role || 'HocVien' }}",
+            "Phone": "={{ $json.booking.phone }}",
+            "EstimatedBand": "={{ $json.booking.estimated_band || 'Pending 1-1' }}",
+            "TargetBand": "={{ $json.booking.target_band || '6.5+' }}",
+            "RecommendedRoadmap": "={{ $json.booking.recommended_roadmap || 'Đánh giá sau Test' }}",
+            "TestTime": "={{ $json.booking.test_time }}",
+            "Format": "={{ $json.booking.format || 'Online Zoom' }}",
+            "Channel": "={{ $json.channel }}",
+            "Status": "SPEAKING_TEST_BOOKED_AI"
+          }
+        },
+        "options": {}
+      },
+      "id": "e4000001-0001-4000-8000-000000000010",
+      "name": "10. Google Sheets CRM — Append IELTS Lead",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [1880, 480]
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $env.TELEGRAM_SALES_CHAT_ID }}",
+        "text": "=🎓 *[IELTS PRO ACADEMY — AI CHỐT LỊCH TEST SPEAKING 1-1]*\n👤 *Học viên / PH:* {{ $json.booking.student_name }} ({{ $json.booking.role || 'HocVien' }})\n📞 *SĐT Zalo:* `{{ $json.booking.phone }}`\n📊 *Mini-Test Ước tính:* {{ $json.booking.estimated_band || 'Chưa làm' }} → *Mục tiêu:* {{ $json.booking.target_band || '6.5+' }}\n🗺️ *Lộ trình gợi ý:* {{ $json.booking.recommended_roadmap || 'Đánh giá trực tiếp' }}\n⏰ *Lịch Test 1-1:* {{ $json.booking.test_time }} ({{ $json.booking.format || 'Online Zoom' }})\n⚡ _Chốt tự động trong 4 giây bởi AI Cố vấn Học thuật Thảo Vy_",
+        "additionalFields": {
+          "parse_mode": "Markdown"
+        }
+      },
+      "id": "e4000001-0001-4000-8000-000000000011",
+      "name": "11. Telegram Alert -> Academic Advisor & Sales",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [2130, 400]
+    }
+  ],
+  "connections": {
+    "1. Webhook Receiver (Messenger/Zalo OA/Web)": {
+      "main": [
+        [
+          {
+            "node": "2. Normalize Payload & Learner Context",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "2. Normalize Payload & Learner Context": {
+      "main": [
+        [
+          {
+            "node": "3. Wait 4s Debounce (Gom tin nhắn)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "3. Wait 4s Debounce (Gom tin nhắn)": {
+      "main": [
+        [
+          {
+            "node": "4. Load Strict-RAG IELTS KB & Mini-Test Rubric",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "4. Load Strict-RAG IELTS KB & Mini-Test Rubric": {
+      "main": [
+        [
+          {
+            "node": "5. Gemini 2.5 Flash Strict-RAG + Mini-Test Evaluator",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "5. Gemini 2.5 Flash Strict-RAG + Mini-Test Evaluator": {
+      "main": [
+        [
+          {
+            "node": "6. Parse Reply, Band Estimate & Booking JSON",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "6. Parse Reply, Band Estimate & Booking JSON": {
+      "main": [
+        [
+          {
+            "node": "7. Send Instant Reply to Student / Parent",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "8. IF Speaking Test 1-1 Booked (Has Phone)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "8. IF Speaking Test 1-1 Booked (Has Phone)": {
+      "main": [
+        [
+          {
+            "node": "9. Google Calendar — Lock 1-1 Speaking Test Slot",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "10. Google Sheets CRM — Append IELTS Lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "9. Google Calendar — Lock 1-1 Speaking Test Slot": {
+      "main": [
+        [
+          {
+            "node": "11. Telegram Alert -> Academic Advisor & Sales",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "10. Google Sheets CRM — Append IELTS Lead": {
+      "main": [
+        [
+          {
+            "node": "11. Telegram Alert -> Academic Advisor & Sales",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": true
+  }
+}

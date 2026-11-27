@@ -1,0 +1,306 @@
+{
+  "name": "PA4 -> PA1.1 — Comment-to-DM Auto-Booking Bridge (FB/IG Reel Comment -> Keyword Filter -> 15s Anti-Spam -> Public Reply + Case Study DM -> PA1.1 AI Receptionist)",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "pa4-comment-to-dm-webhook",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "c5000001-0001-4000-8000-000000000001",
+      "name": "1. Webhook Receiver (FB Page / IG Reel Comments)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [200, 340],
+      "webhookId": "pa4-comment-to-dm-webhook"
+    },
+    {
+      "parameters": {
+        "jsCode": "const raw = $input.first().json.body || $input.first().json;\nconst change = raw?.entry?.[0]?.changes?.[0]?.value;\n\nconst platform = (raw.platform || (raw.object === 'instagram' ? 'Instagram' : 'Facebook')).toString();\nconst commentId = change?.comment_id || change?.id || raw.comment_id || `cmt_${Date.now()}`;\nconst postId = change?.post_id || change?.media?.id || raw.post_id || 'pa4_reel_001';\nconst senderId = change?.from?.id || raw.sender_id || raw.user_id || 'lead_reel_01';\nconst senderName = change?.from?.name || change?.from?.username || raw.sender_name || 'Khách xem Reel PA4';\nconst commentText = (change?.message || change?.text || raw.comment_text || raw.message || '').trim();\nconst pageId = raw?.entry?.[0]?.id || raw.page_id || '';\nconst isSelfComment = Boolean(pageId && senderId && String(pageId) === String(senderId));\n\nconst normalized = commentText\n  .toUpperCase()\n  .normalize('NFC');\n\nconst triggerKeywords = [\n  { label: '[AI]', regex: /(\\[\\s*AI\\s*\\]|\\bAI\\b)/i, niche: 'dental' },\n  { label: '[BẢNG GIÁ]', regex: /(\\[\\s*BẢNG\\s*GIÁ\\s*\\]|BẢNG\\s*GIÁ|BANG\\s*GIA)/i, niche: 'dental' },\n  { label: '[TƯ VẤN]', regex: /(\\[\\s*TƯ\\s*VẤN\\s*\\]|TƯ\\s*VẤN|TU\\s*VAN)/i, niche: 'dental' },\n  { label: '[DEMO]', regex: /(\\[\\s*DEMO\\s*\\]|\\bDEMO\\b)/i, niche: 'dental' },\n  { label: '[NHA KHOA]', regex: /(\\[\\s*NHA\\s*KHOA\\s*\\]|NHA\\s*KHOA)/i, niche: 'dental' },\n  { label: '[SPA]', regex: /(\\[\\s*SPA\\s*\\]|\\bSPA\\b|MEDSPA|THẨM\\s*MỸ)/i, niche: 'medspa' },\n  { label: '[IELTS]', regex: /(\\[\\s*IELTS\\s*\\]|\\bIELTS\\b|TIẾNG\\s*ANH)/i, niche: 'education' }\n];\n\nlet matched = null;\nfor (const kw of triggerKeywords) {\n  if (kw.regex.test(normalized)) {\n    matched = kw;\n    break;\n  }\n}\n\nconst overrideNiche = (raw.target_niche || '').toLowerCase();\nconst targetNiche = overrideNiche || (matched ? matched.niche : 'dental');\n\nreturn [{\n  json: {\n    platform,\n    postId,\n    commentId,\n    senderId,\n    senderName,\n    commentText,\n    isSelfComment,\n    keywordMatched: Boolean(matched) && !isSelfComment,\n    matchedKeyword: matched ? matched.label : '',\n    targetNiche,\n    receivedAt: new Date().toISOString()\n  }\n}];"
+      },
+      "id": "c5000001-0001-4000-8000-000000000002",
+      "name": "2. Parse Comment & Filter Trigger Keywords",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [440, 340]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "cond-pa4-keyword",
+              "leftValue": "={{ $json.keywordMatched }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "c5000001-0001-4000-8000-000000000003",
+      "name": "3. IF Trigger Keyword Matched & Valid User",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [680, 340]
+    },
+    {
+      "parameters": {
+        "amount": 15,
+        "unit": "seconds"
+      },
+      "id": "c5000001-0001-4000-8000-000000000004",
+      "name": "4. Wait 15s Anti-Spam Delay (Tránh Spam Meta)",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [920, 340],
+      "webhookId": "pa4-comment-to-dm-wait-15s"
+    },
+    {
+      "parameters": {
+        "jsCode": "const item = $input.first().json;\nconst nicheMap = {\n  dental: {\n    webhookPath: 'pa1-dental-webhook',\n    brand: 'Nha khoa Quốc tế Smile Luxury',\n    caseStudyTitle: 'Case Study: AI Lễ Tân 24/7 Chốt 38 Lịch Khám Răng Sứ & Implant Lúc Nửa Đêm',\n    videoUrl: $env.PA4_CASE_STUDY_VIDEO_URL || 'https://youtu.be/PA4-CaseStudy-AI-Receptionist-Dental'\n  },\n  medspa: {\n    webhookPath: 'pa1-medspa-webhook',\n    brand: 'Aura MedSpa & Dermatology',\n    caseStudyTitle: 'Case Study: AI Tư Vấn Da Liễu Chốt Lịch Soi Da Visia 3D Tự Động 24/7',\n    videoUrl: $env.PA4_CASE_STUDY_VIDEO_URL || 'https://youtu.be/PA4-CaseStudy-AI-Receptionist-MedSpa'\n  },\n  education: {\n    webhookPath: 'pa1-education-ielts-webhook',\n    brand: 'Học viện Anh ngữ IELTS Pro Academy',\n    caseStudyTitle: 'Case Study: AI Cố Vấn Chấm Mini-Test & Chốt Lịch Speaking 1-1 Tự Động',\n    videoUrl: $env.PA4_CASE_STUDY_VIDEO_URL || 'https://youtu.be/PA4-CaseStudy-AI-Receptionist-IELTS'\n  }\n};\n\nconst route = nicheMap[item.targetNiche] || nicheMap.dental;\nconst publicReplies = [\n  `Dạ chào ${item.senderName} ạ! Em vừa gửi chi tiết Video Case Study & Bảng giá ưu đãi qua tin nhắn riêng (Inbox/DM) rồi nhé, mình kiểm tra hộp thư chờ giúp em nha!`,\n  `Cảm ơn ${item.senderName} đã quan tâm ${item.matchedKeyword}! Đội ngũ đã gửi ngay Video Demo thực tế + suất ưu đãi vào hộp thư DM của mình rồi ạ, mời bạn check tin nhắn nhé!`,\n  `Dạ ${item.senderName} ơi, em đã inbox gửi riêng Video Case Study & thông tin tư vấn chi tiết theo từ khóa ${item.matchedKeyword} rồi ạ. Mình mở Messenger/DM xem ngay nhé!`\n];\nconst publicReplyText = publicReplies[Math.floor(Math.random() * publicReplies.length)];\n\nconst dmText = `Chào ${item.senderName}! Cảm ơn bạn đã bình luận ${item.matchedKeyword} dưới video của tụi mình.\\n\\n🎬 *${route.caseStudyTitle}*\\n👉 Xem ngay Video Case Study (90 giây): ${route.videoUrl}\\n\\n🤖 Ngay sau tin nhắn này, Trợ lý AI Lễ Tân 24/7 của *${route.brand}* sẽ trực tiếp gửi bảng giá chi tiết và hỗ trợ đặt lịch trải nghiệm / tư vấn miễn phí cho bạn trong vài giây nhé!`;\n\nconst n8nHost = $env.N8N_HOST || 'localhost';\nconst n8nPort = $env.N8N_PORT || '5678';\nconst n8nProto = $env.N8N_PROTOCOL || 'http';\nconst pa1WebhookUrl = `${n8nProto}://${n8nHost}:${n8nPort}/webhook/${route.webhookPath}`;\n\nconst pa1ForwardPayload = {\n  sender_id: item.senderId,\n  sender_name: item.senderName,\n  channel: `${item.platform}_CommentToDM`,\n  source: 'PA4_VIDEO_COMMENT_TO_DM',\n  matched_keyword: item.matchedKeyword,\n  post_id: item.postId,\n  comment_id: item.commentId,\n  message: `Khách vừa bình luận từ khóa ${item.matchedKeyword} trên Video ngắn PA4 (nội dung: \"${item.commentText}\") và đã nhận Video Case Study. Hãy chào ${item.senderName}, gửi nhanh bảng giá/lộ trình nổi bật và mời đặt lịch hẹn tư vấn miễn phí ngay!`\n};\n\nreturn [{\n  json: {\n    ...item,\n    brand: route.brand,\n    caseStudyTitle: route.caseStudyTitle,\n    videoUrl: route.videoUrl,\n    targetWebhookPath: route.webhookPath,\n    pa1WebhookUrl,\n    publicReplyText,\n    dmText,\n    pa1ForwardPayload\n  }\n}];"
+      },
+      "id": "c5000001-0001-4000-8000-000000000005",
+      "name": "5. Build Public Reply, Case Study DM & PA1.1 Handoff",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1160, 340]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://graph.facebook.com/v19.0/{{ $json.commentId }}/comments",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "access_token",
+              "value": "={{ $env.FB_PAGE_ACCESS_TOKEN }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"message\": {{ JSON.stringify($json.publicReplyText) }}\n}",
+        "options": {}
+      },
+      "id": "c5000001-0001-4000-8000-000000000006",
+      "name": "6. Post Public Reply Under Comment (15s Delayed)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1420, 220]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://graph.facebook.com/v19.0/me/messages",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "access_token",
+              "value": "={{ $env.FB_PAGE_ACCESS_TOKEN }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"recipient\": { \"comment_id\": \"{{ $('5. Build Public Reply, Case Study DM & PA1.1 Handoff').first().json.commentId }}\" },\n  \"message\": { \"text\": {{ JSON.stringify($('5. Build Public Reply, Case Study DM & PA1.1 Handoff').first().json.dmText) }} }\n}",
+        "options": {}
+      },
+      "id": "c5000001-0001-4000-8000-000000000007",
+      "name": "7. Send Private DM + Video Case Study (Meta API)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1680, 220]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('5. Build Public Reply, Case Study DM & PA1.1 Handoff').first().json.pa1WebhookUrl }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($('5. Build Public Reply, Case Study DM & PA1.1 Handoff').first().json.pa1ForwardPayload) }}",
+        "options": {}
+      },
+      "id": "c5000001-0001-4000-8000-000000000008",
+      "name": "8. Forward Lead to PA1.1 AI Receptionist Webhook",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1940, 220]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "={{ $env.GOOGLE_SHEET_CRM_ID }}",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Leads_PA4_Comment_To_DM",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Timestamp": "={{ $('5. Build Public Reply, Case Study DM & PA1.1 Handoff').first().json.receivedAt }}",
+            "Platform": "={{ $('5. Build Public Reply, Case Study DM & PA1.1 Handoff').first().json.platform }}",
+            "PostID": "={{ $('5. Build Public Reply, Case Study DM & PA1.1 Handoff').first().json.postId }}",
+            "CommentID": "={{ $('5. Build Public Reply, Case Study DM & PA1.1 Handoff').first().json.commentId }}",
+            "SenderName": "={{ $('5. Build Public Reply, Case Study DM & PA1.1 Handoff').first().json.senderName }}",
+            "Keyword": "={{ $('5. Build Public Reply, Case Study DM & PA1.1 Handoff').first().json.matchedKeyword }}",
+            "CommentText": "={{ $('5. Build Public Reply, Case Study DM & PA1.1 Handoff').first().json.commentText }}",
+            "RoutedPA1Webhook": "={{ $('5. Build Public Reply, Case Study DM & PA1.1 Handoff').first().json.targetWebhookPath }}",
+            "Status": "DM_SENT_AND_HANDED_OFF_TO_PA1"
+          }
+        },
+        "options": {}
+      },
+      "id": "c5000001-0001-4000-8000-000000000009",
+      "name": "9. Google Sheets CRM — Log Viral Comment Lead",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [1680, 440]
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $env.TELEGRAM_SALES_CHAT_ID }}",
+        "text": "=🔥 *[PA4 → PA1.1 COMMENT-TO-DM TRIGGERED]*\n📱 *Nền tảng:* {{ $('5. Build Public Reply, Case Study DM & PA1.1 Handoff').first().json.platform }}\n👤 *Khách bình luận:* {{ $('5. Build Public Reply, Case Study DM & PA1.1 Handoff').first().json.senderName }}\n🏷️ *Từ khóa kích hoạt:* `{{ $('5. Build Public Reply, Case Study DM & PA1.1 Handoff').first().json.matchedKeyword }}`\n💬 *Bình luận:* \"{{ $('5. Build Public Reply, Case Study DM & PA1.1 Handoff').first().json.commentText }}\"\n🎬 *Đã gửi DM:* Video Case Study + Trả lời công khai sau 15s\n🤖 *Bàn giao sang AI Lễ Tân:* `{{ $('5. Build Public Reply, Case Study DM & PA1.1 Handoff').first().json.targetWebhookPath }}`",
+        "additionalFields": {
+          "parse_mode": "Markdown"
+        }
+      },
+      "id": "c5000001-0001-4000-8000-000000000010",
+      "name": "10. Telegram Alert -> Growth & Sales Team",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [2200, 320]
+    }
+  ],
+  "connections": {
+    "1. Webhook Receiver (FB Page / IG Reel Comments)": {
+      "main": [
+        [
+          {
+            "node": "2. Parse Comment & Filter Trigger Keywords",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "2. Parse Comment & Filter Trigger Keywords": {
+      "main": [
+        [
+          {
+            "node": "3. IF Trigger Keyword Matched & Valid User",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "3. IF Trigger Keyword Matched & Valid User": {
+      "main": [
+        [
+          {
+            "node": "4. Wait 15s Anti-Spam Delay (Tránh Spam Meta)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "4. Wait 15s Anti-Spam Delay (Tránh Spam Meta)": {
+      "main": [
+        [
+          {
+            "node": "5. Build Public Reply, Case Study DM & PA1.1 Handoff",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "5. Build Public Reply, Case Study DM & PA1.1 Handoff": {
+      "main": [
+        [
+          {
+            "node": "6. Post Public Reply Under Comment (15s Delayed)",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "9. Google Sheets CRM — Log Viral Comment Lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "6. Post Public Reply Under Comment (15s Delayed)": {
+      "main": [
+        [
+          {
+            "node": "7. Send Private DM + Video Case Study (Meta API)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "7. Send Private DM + Video Case Study (Meta API)": {
+      "main": [
+        [
+          {
+            "node": "8. Forward Lead to PA1.1 AI Receptionist Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "8. Forward Lead to PA1.1 AI Receptionist Webhook": {
+      "main": [
+        [
+          {
+            "node": "10. Telegram Alert -> Growth & Sales Team",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "9. Google Sheets CRM — Log Viral Comment Lead": {
+      "main": [
+        [
+          {
+            "node": "10. Telegram Alert -> Growth & Sales Team",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": true
+  }
+}

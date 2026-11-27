@@ -29,13 +29,15 @@
     }
     /* TOP HEADER BAR FOR OBS SHOWREEL */
     header {
-      height: 62px;
+      min-height: 62px;
       background: linear-gradient(90deg, #0f172a 0%, #172554 50%, #0f172a 100%);
       border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0 20px;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 8px 16px;
       flex-shrink: 0;
     }
     .brand-title {
@@ -71,21 +73,22 @@
     }
     .industry-tabs {
       display: flex;
-      gap: 8px;
+      flex-wrap: wrap;
+      gap: 6px;
     }
     .tab-btn {
       background: #1e293b;
       color: #cbd5e1;
       border: 1px solid #334155;
-      padding: 7px 13px;
+      padding: 6px 11px;
       border-radius: 8px;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 600;
       cursor: pointer;
       transition: all 0.2s;
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
     }
     .tab-btn:hover {
       background: #334155;
@@ -512,9 +515,10 @@
     </div>
 
     <div class="industry-tabs">
-      <button class="tab-btn active" onclick="switchIndustry('dental')" id="tab-dental">🦷 Nha Khoa Quốc Tế Smile</button>
-      <button class="tab-btn" onclick="switchIndustry('medspa')" id="tab-medspa">✨ Aura MedSpa & Clinic</button>
-      <button class="tab-btn" onclick="switchIndustry('realestate')" id="tab-realestate">☀️ Sydney Solar & HVAC (AU/EN-VN)</button>
+      <button class="tab-btn active" onclick="switchIndustry('dental')" id="tab-dental">🦷 Nha Khoa Smile</button>
+      <button class="tab-btn" onclick="switchIndustry('medspa')" id="tab-medspa">✨ Aura MedSpa</button>
+      <button class="tab-btn" onclick="switchIndustry('realestate')" id="tab-realestate">☀️ Sydney Solar/HVAC</button>
+      <button class="tab-btn" onclick="switchIndustry('education')" id="tab-education">🎓 Học Viện Anh Ngữ &amp; IELTS Pro</button>
     </div>
 
     <div class="action-controls">
@@ -700,6 +704,29 @@
           { time: '01:00 PM', detail: 'Cabramatta — 6.6kW Solar Roof Check', tag: 'CONFIRMED', booked: false },
           { time: '03:30 PM', detail: 'OPEN SLOT — Senior Bilingual CEC Engineer', tag: 'AVAILABLE', booked: false, targetSlot: true }
         ]
+      },
+      education: {
+        brand: 'Học viện Anh ngữ & Luyện thi IELTS Pro Academy',
+        agent: '🟢 Cô/Chị Thảo Vy (AI Cố Vấn Học Thuật 24/7) — Chấm Mini-Test 60s',
+        avatar: '🎓',
+        autopilotLabel: '▶️ Chạy Mini-Test 3 Câu IELTS & Chốt Lịch Speaking 1-1',
+        welcome: 'Chào em/Anh Chị! 🎓 Mình là Thảo Vy — Cố vấn Học thuật trực tuyến 24/7 của **Học viện Anh ngữ & Luyện thi IELTS Pro Academy**. Hiện học viện hỗ trợ làm nhanh **Mini-Test 3 câu (60 giây)** định Band điểm ngay tại đây và tặng suất **Test 4 Kỹ Năng + Speaking 1-1 Miễn phí (30 phút)** cùng Giảng viên IELTS 8.5. Em/Anh Chị đang hướng tới mục tiêu **IELTS 6.5** hay **7.5+** ạ?',
+        chips: [
+          'Em mất gốc lớp 11 muốn lên IELTS 6.5, gửi em làm bài Mini-Test 3 câu nhé!',
+          'Em chọn 1C, 2B. Câu 3: I prefer studying alone because I can concentrate better and control my own schedule, although group study helps me exchange ideas.',
+          'Em là Nguyễn Minh Khôi, sđt 0912345678, đặt lịch 19h30 tối mai test Speaking 1-1 qua Zoom ạ',
+          'Học phí Combo Mất Gốc lên 6.5 có trả góp 0% và cam kết đầu ra không chị?'
+        ],
+        autopilot: [
+          'Chị ơi em học lớp 11, hiện tại gần như mất gốc tiếng Anh nhưng muốn thi IELTS 6.5 vào cuối năm lớp 12 để xét tuyển đại học. Cho em làm nhanh bài Mini-Test 3 câu kiểm tra trình độ được không ạ?',
+          'Em chọn 1C, 2B. Câu 3: I prefer studying alone because I can concentrate better and control my own schedule, although group study helps me exchange ideas.',
+          'Tuyệt quá ạ! Em là Nguyễn Minh Khôi, sđt 0912345678, em đặt lịch 19h30 tối mai test Speaking 1-1 Online qua Zoom ạ.'
+        ],
+        initialCal: [
+          { time: '09:30 Sáng', detail: 'Lê Hoàng Nam — Test Speaking 1-1 (Mục tiêu 7.5+)', tag: 'ĐÃ XÁC NHẬN', booked: false },
+          { time: '15:00 Chiều', detail: 'Trần Gia Hân — Đánh giá 4 kỹ năng (Offline Cơ sở Q1)', tag: 'ĐÃ XÁC NHẬN', booked: false },
+          { time: '19:30 Tối', detail: 'Slot Trống — Giảng viên IELTS 8.5 (Test Speaking 1-1 Zoom)', tag: 'CÒN TRỐNG', booked: false, targetSlot: true }
+        ]
       }
     };
 
@@ -814,7 +841,8 @@
     const WORKFLOW_FILES = {
       dental: '../workflows/PA1_1_Dental_AI_Receptionist_n8n.json',
       medspa: '../workflows/PA1_1_MedSpa_AI_Receptionist_n8n.json',
-      realestate: '../workflows/PA1_1_RealEstate_HomeServices_n8n.json'
+      realestate: '../workflows/PA1_1_RealEstate_HomeServices_n8n.json',
+      education: '../workflows/PA1_1_Education_IELTS_AI_Receptionist_n8n.json'
     };
 
     // Client-Side Fallback Smart Engine (runs seamlessly on static GitHub Pages 24/7 without Node.js)
@@ -826,7 +854,7 @@
       let time = null;
       const timePatterns = [
         /(\d{1,2}\s*(?:h|giờ|:)\s*\d{0,2}\s*(?:sáng|chiều|tối|mai|AM|PM)?)/i,
-        /(\d{1,2}:\d{2}\s*(?:AM|PM)?\s*(?:tomorrow|sáng mai|chiều mai)?)/i,
+        /(\d{1,2}:\d{2}\s*(?:AM|PM)?\s*(?:tomorrow|sáng mai|chiều mai|tối mai)?)/i,
         /(sáng mai|chiều mai|tối mai|tomorrow morning|tomorrow afternoon)/i
       ];
       for (const pat of timePatterns) {
@@ -839,7 +867,7 @@
 
       let customerName = null;
       const namePatterns = [
-        /(?:chị là|anh là|tên là|tên|mình là|chị|anh|name is|i am|i'm|under)\s+([A-ZÀÁẠẢÃÂẦẤẬẨẪĂẰẮẶẲẴÈÉẸẺẼÊỀẾỆỂỄÌÍỊỈĨÒÓỌỎÕÔỒỐỘỔỖƠỜỚỢỞỠÙÚỤỦŨƯỪỨỰỬỮỲÝỴỶỸĐ][a-zàáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]+(?:\s+[A-ZÀÁẠẢÃÂẦẤẬẨẪĂẰẮẶẲẴÈÉẸẺẼÊỀẾỆỂỄÌÍỊỈĨÒÓỌỎÕÔỒỐỘỔỖƠỜỚỢỞỠÙÚỤỦŨƯỪỨỰỬỮỲÝỴỶỸĐ][a-zàáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]+)?)/
+        /(?:em là|học viên|bé là|con là|chị là|anh là|tên là|tên|mình là|chị|anh|name is|i am|i'm|under)\s+([A-ZÀÁẠẢÃÂẦẤẬẨẪĂẰẮẶẲẴÈÉẸẺẼÊỀẾỆỂỄÌÍỊỈĨÒÓỌỎÕÔỒỐỘỔỖƠỜỚỢỞỠÙÚỤỦŨƯỪỨỰỬỮỲÝỴỶỸĐ][a-zàáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]+(?:\s+[A-ZÀÁẠẢÃÂẦẤẬẨẪĂẰẮẶẲẴÈÉẸẺẼÊỀẾỆỂỄÌÍỊỈĨÒÓỌỎÕÔỒỐỘỔỖƠỜỚỢỞỠÙÚỤỦŨƯỪỨỰỬỮỲÝỴỶỸĐ][a-zàáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]+){0,3})/
       ];
       for (const pat of namePatterns) {
         const m = text.match(pat) || fullConversation.match(pat);
@@ -871,6 +899,16 @@
         } else {
           service = 'Soi da cắt lớp Visia 8 chiều + Phác đồ Bác sĩ Da liễu';
         }
+      } else if (industryId === 'education') {
+        const isOffline = lower.includes('offline') || lower.includes('quận 1') || lower.includes('cầu giấy') || lower.includes('cơ sở');
+        const fmt = isOffline ? 'Offline Cơ sở' : 'Online qua Zoom';
+        if (lower.includes('7.5') || lower.includes('8.0') || lower.includes('học bổng')) {
+          service = `Test 4 Kỹ Năng + Speaking 1-1 (${fmt}) — Lộ trình Intensive 7.5+`;
+        } else if (lower.includes('1c') || lower.includes('2b')) {
+          service = `Test Speaking 1-1 Miễn phí (${fmt}) — Chặng 3 Target 6.5 (Band ước lượng 5.0–5.5)`;
+        } else {
+          service = `Test Đầu Vào 4 Kỹ Năng + Speaking 1-1 Miễn phí (${fmt}) — IELTS Target 6.5`;
+        }
       } else {
         if (lower.includes('solar') || lower.includes('battery') || lower.includes('điện mặt trời')) {
           service = '10.5kW Tier-1 Solar + 10kWh Battery Rebate Inspection';
@@ -882,6 +920,20 @@
       }
 
       if (phone) {
+        if (industryId === 'education') {
+          const isOffline = lower.includes('offline') || lower.includes('quận 1') || lower.includes('cầu giấy');
+          return {
+            customer_name: customerName || 'Nguyễn Minh Khôi',
+            role: lower.includes('phụ huynh') || lower.includes('con ') ? 'PhuHuynh' : 'HocVien',
+            phone,
+            estimated_band: (lower.includes('1c') && lower.includes('2b')) ? '5.0 - 5.5 IELTS' : 'Pre-IELTS (Chờ Test 1-1)',
+            target_band: lower.includes('7.5') ? '7.5+ IELTS' : '6.5+ IELTS',
+            service,
+            format: isOffline ? 'Offline CoSo' : 'Online Zoom',
+            time: time || '19:30 Tối Mai',
+            value_estimate: (lower.includes('1c') && lower.includes('2b')) ? '9.900.000đ (Chặng 3 Target 6.5)' : '19.900.000đ (Combo Mất Gốc → 6.5)'
+          };
+        }
         return {
           customer_name: customerName || (industryId === 'realestate' ? 'David Nguyen' : 'Khách VIP Đặt Lịch Đêm'),
           phone,
@@ -903,6 +955,8 @@
           reply = `Dạ tuyệt vời quá! Em Minh Anh đã khóa lịch hẹn ưu tiên cho **${booking.customer_name} (${booking.phone})** vào khung giờ **${booking.time}** cho dịch vụ **${booking.service}** cùng Bác sĩ Trưởng khoa Thẩm mỹ rồi ạ! 🦷✨\n\nEm cũng đã kích hoạt mã **Miễn phí 100% Chụp phim CT ConeBeam 3D & Thiết kế nụ cười DSD (trị giá 1.500.000đ)** theo số điện thoại của mình. Sáng mai lễ tân sẽ gửi định vị Google Maps qua Zalo cho mình nhé. Chúc Anh/Chị ngủ ngon ạ!`;
         } else if (industryId === 'medspa') {
           reply = `Dạ em Bảo Ngọc đã giữ lịch hẹn VIP lúc **${booking.time}** cho **${booking.customer_name} (${booking.phone})** — gói **${booking.service}** cùng Bác sĩ Chuyên khoa Da liễu rồi ạ! ✨\n\nPhòng Soi da cắt lớp **Visia 8 chiều Hoa Kỳ (Miễn phí 100%)** đã được khóa riêng cho Chị để không phải chờ đợi. Hẹn gặp Chị tại Aura MedSpa ngày mai, chúc Chị ngủ ngon ạ!`;
+        } else if (industryId === 'education') {
+          reply = `Tuyệt vời quá! Chị Thảo Vy đã khóa lịch **${booking.service}** cho **${booking.customer_name} (${booking.phone})** vào lúc **${booking.time}** cùng Giảng viên IELTS 8.5 rồi nhé! 🎓✨\n\n• **Trình độ ước lượng:** ${booking.estimated_band} → **Mục tiêu:** ${booking.target_band}\n• **Hình thức:** ${booking.format} (Miễn phí 100% — trị giá 500.000đ)\n\nTrước giờ test 30 phút, hệ thống sẽ gửi link Zoom + bộ đề khởi động & **Bản đồ Lộ trình Cá nhân hóa PDF** qua Zalo cho em. Chúc ${booking.customer_name} buổi tối tự tin và ngủ ngon nhé!`;
         } else {
           reply = `Awesome, thank you **${booking.customer_name}**! I have locked in your **${booking.service}** for **${booking.time}** under mobile **${booking.phone}** (Cập nhật trực tiếp lên Google Calendar đội Kỹ sư hiện trường). ☀️🇦🇺\n\nOur bilingual Vietnamese/English CEC-accredited engineer will SMS you 30 minutes before arrival. Have a great night!`;
         }
@@ -922,6 +976,16 @@
         } else {
           reply = `Dạ em Bảo Ngọc Aura MedSpa vẫn đang trực hỗ trợ Chị đây ạ! Dù là **Trị nám PicoSure Pro (890k buổi đầu)**, **Nâng cơ Ultherapy Prime (24tr/400 lines)** hay **Meso Exosome căng bóng**, Bác sĩ Chuyên khoa Da liễu bên em đều bắt đầu bằng bước **Soi da cắt lớp 8 chiều Visia Mỹ (Miễn phí 100% khi đặt lịch trước)**.\n\nNgày mai Chị ghé được tầm **10h30 sáng** hay **16h00 chiều**? Cho em xin **Họ tên + SĐT Zalo** để em giữ mã ưu đãi ngay trên hệ thống nhé!`;
         }
+      } else if (industryId === 'education') {
+        if (lower.includes('1c') || lower.includes('2b') || lower.includes('prefer') || lower.includes('studying alone') || lower.includes('câu 3')) {
+          reply = `Ồ bất ngờ nha, em không hề mất gốc đâu! 🎯 Chị chấm nhanh Mini-Test của em nè:\n• **Câu 1 (1C — Future Perfect Continuous):** Chính xác 100%!\n• **Câu 2 (2B — mitigate adverse impacts):** Hiểu chuẩn từ vựng học thuật Reading!\n• **Câu 3 (Speaking):** Dùng được cấu trúc tương phản \`although\` và collocation tự nhiên (\`concentrate better\`, \`exchange ideas\`).\n\n📊 **Ước lượng trình độ hiện tại:** **5.0 – 5.5 IELTS**! Em không cần học lại từ Mất Gốc mà chỉ cần đi thẳng **Chặng 3 Target 6.5 (3 tháng — học phí ưu đãi 9.900.000đ**, kèm Hợp đồng cam kết đầu ra & 6 buổi Speaking 1-1), tiết kiệm tới 10 triệu luôn!\n\nĐể Giảng viên IELTS 8.5 kiểm tra thêm Phát âm & Listening **Miễn phí 30 phút**, em chọn khung giờ **19h30 tối mai** hay **15h00 Thứ 7** (Online Zoom / Offline Q1) và cho chị xin **Họ tên + SĐT Zalo** nhé?`;
+        } else if (lower.includes('mini-test') || lower.includes('3 câu') || lower.includes('kiểm tra') || lower.includes('trình độ') || lower.includes('mất gốc')) {
+          reply = `Chào em! Mục tiêu **6.5 IELTS** hoàn toàn khả thi nếu đi đúng lộ trình (sĩ số vàng 8–12 bạn + ký **Hợp đồng cam kết đầu ra** học lại miễn phí 100%). Em làm ngay **BÀI MINI-TEST 3 CÂU (60 GIÂY)** bên dưới để chị ước lượng Band điểm thực tế nhé:\n\n• **Câu 1 (Ngữ pháp):** *"By the time she graduates next year, she ____ English for six years."*\n  A. studies | B. will study | C. will have been studying | D. has studied\n• **Câu 2 (Từ vựng Reading):** Cụm *"mitigate the adverse impacts of urbanization"* nghĩa là gì?\n  A. Tăng tốc đô thị hóa | B. Giảm nhẹ tác động tiêu cực của đô thị hóa | C. Ngăn chặn xây thành phố\n• **Câu 3 (Mini Speaking — 2 câu tiếng Anh):** *"Do you prefer studying alone or in a group, and why?"*\n\n👉 Em nhắn đáp án (VD: 1C, 2B + câu 3) để chị chấm Band ngay sau 4 giây nha!`;
+        } else if (lower.includes('học phí') || lower.includes('giá') || lower.includes('trả góp') || lower.includes('cam kết')) {
+          reply = `Dạ chị Thảo Vy gửi bảng học phí minh bạch (sĩ số vàng 8–12 bạn, Giảng viên IELTS 8.0–8.5) nhé:\n• **Combo Mất Gốc → 6.5 IELTS (3 chặng, 7,5 tháng):** ưu đãi trọn gói **19.900.000đ** (Hỗ trợ **trả góp 0% chỉ từ 2.200.000đ/tháng**).\n• **Chặng 3 Target 6.5 (đầu vào 5.0–5.5, 3 tháng):** ưu đãi **9.900.000đ**.\n• **Cam kết bằng Hợp đồng văn bản:** Chưa đạt Band đầu ra được **học lại hoàn toàn Miễn phí 100%** + Báo cáo tiến độ Zalo cho Phụ huynh mỗi thứ Sáu.\n\nTrước khi quyết định, em/Anh Chị làm nhanh **Mini-Test 3 câu (60s)** hoặc để lại **Họ tên + SĐT Zalo** để đặt lịch **Test Speaking 1-1 Miễn phí (19h30 tối mai)** nhé!`;
+        } else {
+          reply = `Chào em/Anh Chị! Học viện IELTS Pro Academy hỗ trợ chấm nhanh **Mini-Test 3 câu (60 giây)** ngay trong khung chat để xem chính xác mình đang ở Band nào (Pre-IELTS / 4.5 / 5.5+), sau đó tặng **1 suất Test 4 Kỹ Năng + Speaking 1-1 Miễn phí (30 phút)** cùng Giảng viên IELTS 8.5.\n\nEm muốn làm thử **Mini-Test 3 câu** ngay bây giờ hay đặt lịch Test Speaking 1-1 vào **19h30 tối mai** ạ?`;
+        }
       } else {
         reply = `Hi there! Yes, we cover all Sydney Metro & local suburbs — và bên em có đội kỹ sư người Việt tư vấn tận nơi luôn ạ! ☀️🇦🇺\n• **10.5kW Tier-1 Solar + 10kWh LFP Battery:** **$11,900 – $13,500 AUD** after NSW/STC rebates (cuts $1,100+ quarterly bills by up to 90%).\n• **14kW Daikin Ducted Aircon (5 Wi-Fi Zones):** **$9,400 – $10,800 AUD** fully installed.\n\nWe have a senior CEC/ARCtick accredited inspector in your area tomorrow. Would **10:00 AM or 3:30 PM tomorrow** work for a **Free 15-Minute On-Site Roof & Rebate Assessment**? Just reply with your **Name + Mobile Number** to lock it in!`;
       }
@@ -936,12 +1000,21 @@
       };
     }
 
+    function getAutopilotButtonLabel(id) {
+      return (SCENARIOS[id] && SCENARIOS[id].autopilotLabel) || '▶️ Chạy Kịch Bản Tự Động 23:30 Đêm';
+    }
+
     function switchIndustry(id) {
       currentIndustry = id;
       chatHistory = [];
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
       document.getElementById(`tab-${id}`).classList.add('active');
       document.getElementById('btn-download-json').href = WORKFLOW_FILES[id] || WORKFLOW_FILES.dental;
+
+      const autopilotBtn = document.getElementById('btn-autopilot');
+      if (!isRunningAutopilot && autopilotBtn) {
+        autopilotBtn.textContent = getAutopilotButtonLabel(id);
+      }
 
       const sc = SCENARIOS[id];
       document.getElementById('ui-avatar').textContent = sc.avatar;
@@ -959,7 +1032,7 @@
       renderCalendar(null);
       document.getElementById('telegram-feed').innerHTML = `
         <div style="font-size:11.5px; color:#64748b; text-align:center; padding:18px 8px;">
-          Chưa có thông báo mới trong phiên này. Hãy bấm <b>"Chạy Kịch Bản Tự Động 23:30 Đêm"</b> hoặc nhập SĐT đặt lịch để xem AI bắn thông báo Telegram & khóa lịch Google Calendar!
+          Chưa có thông báo mới trong phiên này. Hãy bấm <b>"${getAutopilotButtonLabel(id).replace('▶️ ', '')}"</b> hoặc nhập SĐT đặt lịch để xem AI bắn thông báo Telegram &amp; khóa lịch Google Calendar!
         </div>
       `;
     }
@@ -977,7 +1050,9 @@
         if (i === 3) {
           timerEl.textContent = '⏳ Node #3: Đang gom tin nhắn (Debounce 4.0s)...';
         } else if (i === 5) {
-          timerEl.textContent = '📚 Node #5: Đang tra cứu Bảng Giá Strict-RAG...';
+          timerEl.textContent = currentIndustry === 'education'
+            ? '📚 Node #5: Đang chấm Mini-Test & tra cứu Lộ Trình IELTS Strict-RAG...'
+            : '📚 Node #5: Đang tra cứu Bảng Giá Strict-RAG...';
         } else if (i === 10) {
           timerEl.textContent = '📅 Node #10: Đang khóa lịch Google Calendar & bắn Telegram...';
         }
@@ -986,7 +1061,9 @@
       renderNodes(13, hasBooking);
       timerEl.textContent = hasBooking
         ? '✅ ĐÃ CHỐT LỊCH HẸN & BẮN TELEGRAM TRONG 3.8 GIÂY!'
-        : '✅ Đã phản hồi tư vấn chuẩn giá & dẫn dắt xin SĐT!';
+        : (currentIndustry === 'education'
+          ? '✅ Đã chấm Mini-Test / Tư vấn chuẩn Lộ trình & dẫn dắt chốt lịch 1-1!'
+          : '✅ Đã phản hồi tư vấn chuẩn giá & dẫn dắt xin SĐT!');
     }
 
     async function sendUserMessage(customText = null) {
@@ -995,7 +1072,7 @@
       if (!text) return;
       input.value = '';
 
-      appendChatMessage('user', text, 'Khách hàng • 23:31 Đêm');
+      appendChatMessage('user', text, currentIndustry === 'education' ? 'Học viên / Phụ huynh • 22:48 Đêm' : 'Khách hàng • 23:31 Đêm');
       chatHistory.push({ role: 'user', text });
 
       let data = null;
@@ -1047,7 +1124,9 @@
         addTelegramAlert(data.booking);
         bookedCount++;
         document.getElementById('kpi-booked').textContent = String(bookedCount);
-        document.getElementById('kpi-rev').textContent = currentIndustry === 'realestate' ? '$24.8K' : '96.5Tr';
+        document.getElementById('kpi-rev').textContent = currentIndustry === 'realestate'
+          ? '$24.8K'
+          : (currentIndustry === 'education' ? '29.8Tr' : '96.5Tr');
       }
     }
 
@@ -1056,19 +1135,20 @@
       isRunningAutopilot = true;
       const btn = document.getElementById('btn-autopilot');
       btn.disabled = true;
-      btn.textContent = '⏳ Đang diễn kịch bản 23:30 đêm...';
+      btn.textContent = currentIndustry === 'education'
+        ? '⏳ Đang chạy Mini-Test 3 câu & chốt Speaking 1-1...'
+        : '⏳ Đang diễn kịch bản 23:30 đêm...';
 
       switchIndustry(currentIndustry);
       const steps = SCENARIOS[currentIndustry].autopilot;
 
-      await new Promise(r => setTimeout(r, 600));
-      await sendUserMessage(steps[0]);
-
-      await new Promise(r => setTimeout(r, 1800));
-      await sendUserMessage(steps[1]);
+      for (let idx = 0; idx < steps.length; idx++) {
+        await new Promise(r => setTimeout(r, idx === 0 ? 600 : 1800));
+        await sendUserMessage(steps[idx]);
+      }
 
       btn.disabled = false;
-      btn.textContent = '▶️ Chạy Kịch Bản Tự Động 23:30 Đêm';
+      btn.textContent = getAutopilotButtonLabel(currentIndustry);
       isRunningAutopilot = false;
     }
 

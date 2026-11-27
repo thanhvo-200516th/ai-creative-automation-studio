@@ -85,7 +85,7 @@
         <div>
           <div class="font-bold tracking-tight text-white flex items-center gap-2">
             THANH.STUDIO
-            <span class="text-[10px] font-mono uppercase px-2 py-0.5 rounded-full bg-neonLime/15 text-neonLime border border-neonLime/30">v2.6 Engine</span>
+            <span class="text-[10px] font-mono uppercase px-2 py-0.5 rounded-full bg-neonLime/15 text-neonLime border border-neonLime/30">v2.0 Engine</span>
           </div>
           <p class="text-xs text-gray-400 font-mono">AI Creative & Autonomous Systems</p>
         </div>
@@ -106,6 +106,10 @@
           <span class="lang-en">Live AI Demo</span>
         </a>
         <a href="#showreel" class="hover:text-neonLime transition">Showreel</a>
+        <a href="#digital-kits" class="hover:text-neonLime transition">
+          <span class="lang-vi">Starter Kits ($19–$49)</span>
+          <span class="lang-en">Starter Kits ($19–$49)</span>
+        </a>
         <a href="#pricing" class="hover:text-neonLime transition">
           <span class="lang-vi">Bảng Giá</span>
           <span class="lang-en">Pricing</span>
@@ -485,6 +489,11 @@
           <span class="lang-vi">✨ Thẩm Mỹ Viện &amp; Spa (MedSpa)</span>
           <span class="lang-en">✨ Aesthetic MedSpa Clinic</span>
         </button>
+        <button onclick="switchIndustry('education')" id="tab-education" class="px-5 py-3 rounded-2xl font-bold text-xs sm:text-sm flex items-center gap-2 transition bg-white/5 text-gray-300 border border-white/10 hover:bg-white/10">
+          <i data-lucide="graduation-cap" class="w-4 h-4"></i>
+          <span class="lang-vi">🎓 Học Viện Anh Ngữ &amp; IELTS Pro</span>
+          <span class="lang-en">🎓 IELTS &amp; Education Academy</span>
+        </button>
         <button onclick="switchIndustry('saas')" id="tab-saas" class="px-5 py-3 rounded-2xl font-bold text-xs sm:text-sm flex items-center gap-2 transition bg-white/5 text-gray-300 border border-white/10 hover:bg-white/10">
           <i data-lucide="cpu" class="w-4 h-4"></i>
           <span class="lang-vi">💻 Phần Mềm B2B / SaaS (Tech Demo)</span>
@@ -543,20 +552,27 @@
     </div>
   </section>
 
-  <!-- 5. SHOWREEL GALLERY (PA4.1 & PA4.2) -->
+  <!-- 5. SHOWREEL GALLERY (PA4.1, PA4.2 & CASE STUDIES — 4 VIDEOS 60FPS) -->
   <section id="showreel" class="py-24 border-b border-white/10 bg-panel/30">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
         <div>
-          <div class="text-xs font-mono uppercase tracking-widest text-neonCyan mb-2">CODE-DRIVEN VIDEO STUDIO (PA4.1 &amp; PA4.2)</div>
+          <div class="text-xs font-mono uppercase tracking-widest text-neonCyan mb-2">CODE-DRIVEN VIDEO STUDIO • 4 SHOWREELS &amp; CASE STUDIES (60FPS)</div>
           <h2 class="text-3xl sm:text-5xl font-black text-white tracking-tight">
             <span class="lang-vi">Showreel: Video Dựng Bằng Code &amp; AI</span>
             <span class="lang-en">Showreel: Code-Engineered Motion &amp; Reels</span>
           </h2>
         </div>
-        <p class="text-gray-400 text-sm max-w-md font-mono">
-          Rendered locally on Linux GPU with HyperFrames, Remotion, GSAP &amp; FFmpeg. Zero generic Canva templates.
-        </p>
+        <div class="space-y-2 max-w-md">
+          <p class="text-gray-400 text-sm font-mono">
+            Rendered locally on Linux GPU with Python, HyperFrames, GSAP &amp; FFmpeg (-14 LUFS). Zero generic Canva templates.
+          </p>
+          <a href="./renders/TikTok_Short_02_Code_vs_Manual_Edit_9x16_60fps.mp4" target="_blank" class="inline-flex items-center gap-2 text-xs font-mono text-neonLime hover:underline">
+            <i data-lucide="play-circle" class="w-4 h-4"></i>
+            <span class="lang-vi">Xem thêm Bonus Reel: Code 60fps vs. Edit Tay 15 Tiếng →</span>
+            <span class="lang-en">Watch Bonus Reel: Code 60fps vs. 15h Manual Edit →</span>
+          </a>
+        </div>
       </div>
 
       <div class="grid lg:grid-cols-2 gap-8">
@@ -566,19 +582,19 @@
             <video class="w-full h-full object-cover" controls preload="metadata" poster="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='1280' height='720'><rect width='100%' height='100%' fill='%23090b10'/><text x='50%' y='45%' fill='%23c4f82a' font-family='monospace' font-size='28' font-weight='bold' text-anchor='middle'>PA4.1 — 72H SAAS LAUNCH SHOWREEL (16:9)</text><text x='50%' y='55%' fill='%239ca3af' font-family='sans-serif' font-size='16' text-anchor='middle'>./renders/pa4_1_saas_launch_showreel.mp4</text></svg>">
               <source src="./renders/pa4_1_saas_launch_showreel.mp4" type="video/mp4" />
             </video>
-            <div class="absolute top-4 left-4 px-3 py-1 rounded-full bg-obsidian/80 border border-neonLime/40 text-neonLime font-mono text-xs">
-              PA4.1 • 16:9 SaaS Product Launch
+            <div class="absolute top-4 left-4 px-3 py-1 rounded-full bg-obsidian/80 border border-neonLime/40 text-neonLime font-mono text-xs pointer-events-none">
+              PA4.1 • Showreel #1 • 16:9 SaaS Launch
             </div>
           </div>
 
           <div class="p-6 sm:p-8">
             <div class="flex items-center justify-between text-xs font-mono text-gray-400 mb-2">
-              <span>ENGINE: HYPERFRAMES + GSAP + 3D HUD</span>
+              <span>ENGINE: PYTHON + HYPERFRAMES + 3D HUD</span>
               <span class="text-neonLime">1920x1080 • 60FPS</span>
             </div>
             <h3 class="text-xl font-bold text-white mb-2">
-              <span class="lang-vi">PA4.1 — Video Ra Mắt Sản Phẩm SaaS &amp; AI Trong 72 Giờ</span>
-              <span class="lang-en">PA4.1 — 72-Hour SaaS &amp; AI Product Launch Film</span>
+              <span class="lang-vi">Showreel #1 — Video Ra Mắt Sản Phẩm SaaS &amp; AI Trong 72 Giờ</span>
+              <span class="lang-en">Showreel #1 — 72-Hour SaaS &amp; AI Product Launch Film</span>
             </h3>
             <p class="text-sm text-gray-400 leading-relaxed mb-4">
               <span class="lang-vi">Thiết kế chuyển động Kinetic Typography kết hợp mô phỏng giao diện UI sản phẩm sắc nét đến từng pixel. Dành cho Founder gọi vốn, ra mắt trên ProductHunt, X (Twitter) và Landing Page.</span>
@@ -590,33 +606,241 @@
           </div>
         </div>
 
-        <!-- Showreel Card 2: PA4.2 Executive Short-Form -->
+        <!-- Showreel Card 2: PA4.2 Dental & MedSpa AI Short-Form -->
         <div class="glass-card rounded-3xl overflow-hidden border border-white/15 flex flex-col justify-between">
-          <div class="relative aspect-video bg-black flex items-center justify-center overflow-hidden group">
-            <video class="w-full h-full object-cover" controls preload="metadata" poster="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='1280' height='720'><rect width='100%' height='100%' fill='%23090b10'/><text x='50%' y='45%' fill='%2300f0ff' font-family='monospace' font-size='28' font-weight='bold' text-anchor='middle'>PA4.2 — EXECUTIVE SHORT-FORM REEL (9:16)</text><text x='50%' y='55%' fill='%239ca3af' font-family='sans-serif' font-size='16' text-anchor='middle'>./renders/pa4_2_executive_short_showreel.mp4</text></svg>">
+          <div class="relative aspect-video bg-obsidian flex items-center justify-center overflow-hidden group">
+            <video class="w-full h-full object-contain" controls preload="metadata" poster="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='1280' height='720'><rect width='100%' height='100%' fill='%23090b10'/><text x='50%' y='45%' fill='%2300f0ff' font-family='monospace' font-size='28' font-weight='bold' text-anchor='middle'>PA4.2 — AI RECEPTIONIST SHOWREEL #2 (9:16)</text><text x='50%' y='55%' fill='%239ca3af' font-family='sans-serif' font-size='16' text-anchor='middle'>./renders/pa4_2_executive_short_showreel.mp4</text></svg>">
               <source src="./renders/pa4_2_executive_short_showreel.mp4" type="video/mp4" />
             </video>
-            <div class="absolute top-4 left-4 px-3 py-1 rounded-full bg-obsidian/80 border border-neonCyan/40 text-neonCyan font-mono text-xs">
-              PA4.2 • 9:16 Executive Authority Shorts
+            <div class="absolute top-4 left-4 px-3 py-1 rounded-full bg-obsidian/80 border border-neonCyan/40 text-neonCyan font-mono text-xs pointer-events-none">
+              PA4.2 • Showreel #2 • 9:16 Dental &amp; MedSpa AI
             </div>
           </div>
 
           <div class="p-6 sm:p-8">
             <div class="flex items-center justify-between text-xs font-mono text-gray-400 mb-2">
-              <span>ENGINE: FILMCRAFT + EMBEDDED CAPTIONS + SFX</span>
+              <span>ENGINE: CODE MOTION + TELEGRAM ALERT SFX</span>
               <span class="text-neonCyan">1080x1920 • 60FPS</span>
             </div>
             <h3 class="text-xl font-bold text-white mb-2">
-              <span class="lang-vi">PA4.2 — Gói 15 Video Ngắn Xây Thương Hiệu Chủ Doanh Nghiệp</span>
-              <span class="lang-en">PA4.2 — Executive &amp; Clinic Founder Short-Form Engine</span>
+              <span class="lang-vi">Showreel #2 — Video Chuyển Đổi Lễ Tân AI 24/7 Cho Nha Khoa &amp; MedSpa</span>
+              <span class="lang-en">Showreel #2 — 24/7 AI Receptionist Conversion Reel (9:16)</span>
             </h3>
             <p class="text-sm text-gray-400 leading-relaxed mb-4">
-              <span class="lang-vi">Chữ chìm sau lưng chủ thể (Depth-Matted Captions), đồ họa số liệu nổi trực quan, âm thanh SFX chuẩn điện ảnh giúp Bác sĩ / CEO xây kênh TikTok, Reels &amp; Shorts thu hút khách hàng cao cấp.</span>
-              <span class="lang-en">Subject-matted depth typography, dynamic data callouts, and studio-mastered -14 LUFS sound design tailored for TikTok, Reels, and YouTube Shorts.</span>
+              <span class="lang-vi">Mô phỏng thực tế khách nhắn tin lúc nửa đêm, AI chốt lịch hẹn và bắn chuông Telegram trong 4 giây — tối ưu chạy Ads Facebook/TikTok kéo thẳng tin nhắn cho Phòng khám &amp; Spa.</span>
+              <span class="lang-en">Demonstrates live midnight lead capture, 4-second AI pricing reply, and instant Telegram booking alert — engineered to stop the scroll on TikTok &amp; Reels.</span>
             </p>
             <div class="text-xs font-mono text-gray-500 bg-obsidian/70 px-3 py-2 rounded-xl border border-white/5 truncate">
               Path: ./renders/pa4_2_executive_short_showreel.mp4
             </div>
+          </div>
+        </div>
+
+        <!-- Showreel Card 3: Showreel #3 Executive Short-Form 9x16 -->
+        <div class="glass-card rounded-3xl overflow-hidden border border-neonLime/30 flex flex-col justify-between relative">
+          <div class="relative aspect-video bg-obsidian flex items-center justify-center overflow-hidden group">
+            <video class="w-full h-full object-contain" controls preload="metadata" poster="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='1280' height='720'><rect width='100%' height='100%' fill='%23090b10'/><text x='50%' y='44%' fill='%23c4f82a' font-family='monospace' font-size='28' font-weight='bold' text-anchor='middle'>SHOWREEL #3 — EXECUTIVE SHORT-FORM (9:16)</text><text x='50%' y='55%' fill='%239ca3af' font-family='sans-serif' font-size='16' text-anchor='middle'>./renders/Showreel_03_Executive_ShortForm_9x16_60fps.mp4</text></svg>">
+              <source src="./renders/Showreel_03_Executive_ShortForm_9x16_60fps.mp4" type="video/mp4" />
+            </video>
+            <div class="absolute top-4 left-4 px-3 py-1 rounded-full bg-neonLime text-obsidian font-mono font-bold text-xs pointer-events-none">
+              NEW • Showreel #3 • 9:16 Executive Authority
+            </div>
+          </div>
+
+          <div class="p-6 sm:p-8">
+            <div class="flex items-center justify-between text-xs font-mono text-gray-400 mb-2">
+              <span>ENGINE: DEPTH CAPTIONS + KINETIC HUD + -14 LUFS</span>
+              <span class="text-neonLime">1080x1920 • 60FPS • 18s</span>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-2">
+              <span class="lang-vi">Showreel #3 — Gói 15 Video Ngắn Xây Nhân Hiệu CEO / Bác Sĩ / Founder</span>
+              <span class="lang-en">Showreel #3 — Executive &amp; Clinic Founder Short-Form Engine</span>
+            </h3>
+            <p class="text-sm text-gray-400 leading-relaxed mb-4">
+              <span class="lang-vi">Chữ chuyển động đa lớp, thẻ số liệu nổi chuẩn Silicon Valley và thiết kế âm thanh điện ảnh -14 LUFS — giúp Bác sĩ, CEO và Chủ Học viện xây kênh TikTok/Reels uy tín hàng đầu.</span>
+              <span class="lang-en">Multi-layered kinetic captions, crisp Silicon Valley data cards, and broadcast-mastered -14 LUFS sound design tailored for Founders, Doctors, and Executives.</span>
+            </p>
+            <div class="text-xs font-mono text-gray-500 bg-obsidian/70 px-3 py-2 rounded-xl border border-white/5 truncate">
+              Path: ./renders/Showreel_03_Executive_ShortForm_9x16_60fps.mp4
+            </div>
+          </div>
+        </div>
+
+        <!-- Showreel Card 4: TikTok Case Study #03 Night Audit 9x16 -->
+        <div class="glass-card rounded-3xl overflow-hidden border border-purple-500/35 flex flex-col justify-between relative">
+          <div class="relative aspect-video bg-obsidian flex items-center justify-center overflow-hidden group">
+            <video class="w-full h-full object-contain" controls preload="metadata" poster="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='1280' height='720'><rect width='100%' height='100%' fill='%23090b10'/><text x='50%' y='44%' fill='%23a855f7' font-family='monospace' font-size='28' font-weight='bold' text-anchor='middle'>TIKTOK CASE STUDY #03 — NIGHT AUDIT 23:30 (9:16)</text><text x='50%' y='55%' fill='%239ca3af' font-family='sans-serif' font-size='16' text-anchor='middle'>./renders/TikTok_Short_03_Night_Audit_9x16_60fps.mp4</text></svg>">
+              <source src="./renders/TikTok_Short_03_Night_Audit_9x16_60fps.mp4" type="video/mp4" />
+            </video>
+            <div class="absolute top-4 left-4 px-3 py-1 rounded-full bg-purple-500/90 text-white font-mono font-bold text-xs pointer-events-none">
+              CASE STUDY • TikTok #03 • Night Audit 23:30
+            </div>
+          </div>
+
+          <div class="p-6 sm:p-8">
+            <div class="flex items-center justify-between text-xs font-mono text-gray-400 mb-2">
+              <span>ENGINE: VIRAL HOOK + LIVE AUDIT + PA4→PA1 CTA</span>
+              <span class="text-purple-400">1080x1920 • 60FPS • 18s</span>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-2">
+              <span class="lang-vi">TikTok Case Study #03 — Kiểm Toán Nhắn Tin Đêm 23:30 (Bắt Mạch Rớt Khách)</span>
+              <span class="lang-en">TikTok Case Study #03 — 11:30 PM Night Audit Revenue Leak</span>
+            </h3>
+            <p class="text-sm text-gray-400 leading-relaxed mb-4">
+              <span class="lang-vi">Case study trực diện bóc trần thực trạng rớt 45% khách hàng nhắn hỏi giá lúc 23h30 đêm — kết hợp luồng tự động bình luận Comment-to-DM đẩy thẳng khách vào phễu Demo AI 24/7.</span>
+              <span class="lang-en">High-converting case study exposing the 45% after-hours lead leak at 11:30 PM — paired with automated Comment-to-DM triggers that route viewers directly into the 24/7 AI funnel.</span>
+            </p>
+            <div class="text-xs font-mono text-gray-500 bg-obsidian/70 px-3 py-2 rounded-xl border border-white/5 truncate">
+              Path: ./renders/TikTok_Short_03_Night_Audit_9x16_60fps.mp4
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5.5. DIGITAL STARTER KITS ($19-$49) -->
+  <section id="digital-kits" class="py-24 border-b border-white/10 bg-obsidian/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-neonCyan/15 text-neonCyan font-mono text-xs mb-3 border border-neonCyan/30">
+          INSTANT DOWNLOAD • BYOK ($0 MONTHLY SAAS FEE)
+        </div>
+        <h2 class="text-3xl sm:text-5xl font-black text-white tracking-tight">
+          <span class="lang-vi">2 Bộ Digital Starter Kits Thực Chiến ($19 – $49)</span>
+          <span class="lang-en">2 Production Digital Starter Kits ($19 – $49)</span>
+        </h2>
+        <p class="text-gray-400 mt-4 text-base">
+          <span class="lang-vi">Muốn tự tay triển khai trong 10 phút với chi phí SaaS 0đ? Sở hữu trọn bộ mã nguồn Python render video 60fps &amp; 5 Workflow n8n AI Lễ Tân kèm bản quyền thương mại triển khai cho khách hàng.</span>
+          <span class="lang-en">Deploy in 10 minutes with zero recurring SaaS subscriptions. Grab our complete n8n AI Receptionist workflows and Python 60fps Code-Motion render engines with full commercial licenses.</span>
+        </p>
+      </div>
+
+      <div class="grid lg:grid-cols-2 gap-8 items-stretch">
+        <!-- Digital Kit 1: AI Receptionist 24/7 Starter Kit -->
+        <div class="glass-card rounded-3xl overflow-hidden border border-neonLime/35 flex flex-col justify-between">
+          <div>
+            <div class="relative aspect-video bg-black overflow-hidden border-b border-white/10">
+              <img src="./assets/Product_Cover_Starter_Kit_1280x720.png" alt="AI Receptionist 24/7 Starter Kit v1 Cover" class="w-full h-full object-cover hover:scale-[1.02] transition duration-500" loading="lazy" />
+              <div class="absolute top-4 left-4 px-3 py-1 rounded-full bg-neonLime text-obsidian font-mono font-black text-xs uppercase shadow-lg">
+                KIT #01 • $19 EARLY-BIRD ($29 RETAIL)
+              </div>
+            </div>
+
+            <div class="p-6 sm:p-8">
+              <div class="flex items-center justify-between text-xs font-mono text-gray-400 mb-2">
+                <span>N8N + GEMINI 2.5 FLASH • STRICT-RAG</span>
+                <span class="text-neonLime font-bold">CODE: LAUNCH19</span>
+              </div>
+              <h3 class="text-2xl font-black text-white mb-3">
+                <span class="lang-vi">Bộ Kit Lễ Tân AI 24/7 v1 (5 Workflow n8n + Strict-RAG KB)</span>
+                <span class="lang-en">AI Receptionist 24/7 Starter Kit v1 (n8n + Strict-RAG KBs)</span>
+              </h3>
+              <p class="text-sm text-gray-400 leading-relaxed mb-5">
+                <span class="lang-vi">Import 1-click vào n8n, dán API Gemini 2.5 Flash và chạy ngay Lễ tân AI chốt lịch đêm 24/7 cho Nha khoa, MedSpa, Học viện IELTS, Solar/HVAC (Song ngữ EN-VN) kèm luồng Comment-to-DM.</span>
+                <span class="lang-en">1-click n8n import with 4s debounce buffer, anti-hallucination pricing guardrails, Google Calendar sync, Sheets CRM, Telegram hot-lead alerts, and Agency Commercial License.</span>
+              </p>
+
+              <ul class="space-y-2.5 text-xs text-gray-300 mb-6">
+                <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-neonLime shrink-0 mt-0.5"></i><span><strong>5 Production n8n JSON Workflows:</strong> Dental, MedSpa, AU/US Solar-HVAC, Education IELTS &amp; PA4→PA1 Comment-to-DM</span></li>
+                <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-neonLime shrink-0 mt-0.5"></i><span><strong>Strict-RAG Knowledge Bases (.md)</strong> chống bịa giá + kịch bản xử lý từ chối &amp; Mini-Test 3 câu</span></li>
+                <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-neonLime shrink-0 mt-0.5"></i><span><strong>Bilingual EN/VN 10-Min Quickstart</strong> + Commercial License (triển khai tối đa 5 khách hàng)</span></li>
+              </ul>
+
+              <!-- Free Sample Workflow JSON Downloads -->
+              <div class="p-4 rounded-2xl bg-white/[0.03] border border-white/10 mb-6 space-y-2">
+                <div class="text-[11px] font-mono uppercase text-neonCyan font-bold flex items-center gap-1.5">
+                  <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                  <span class="lang-vi">Tải Miễn Phí Mẫu Workflow n8n (.json) Trải Nghiệm Trước:</span>
+                  <span class="lang-en">Download Free Sample n8n Workflows (.json):</span>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                  <a href="./workflows/PA1_1_Dental_AI_Receptionist_n8n.json" download class="text-[11px] font-mono px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-neonLime/20 hover:text-neonLime border border-white/10 text-gray-300 transition">
+                    ⬇️ Dental AI (.json)
+                  </a>
+                  <a href="./workflows/PA1_1_Education_IELTS_AI_Receptionist_n8n.json" download class="text-[11px] font-mono px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-neonLime/20 hover:text-neonLime border border-white/10 text-gray-300 transition">
+                    ⬇️ IELTS AI (.json)
+                  </a>
+                  <a href="./workflows/PA4_to_PA1_Comment_To_DM_Trigger_n8n.json" download class="text-[11px] font-mono px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-neonLime/20 hover:text-neonLime border border-white/10 text-gray-300 transition">
+                    ⬇️ Comment→DM (.json)
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="px-6 sm:px-8 pb-8 flex flex-col sm:flex-row items-center gap-3">
+            <button type="button" onclick="openKitOrderModal('ai-kit')" class="w-full sm:flex-1 py-4 px-5 rounded-2xl bg-neonLime hover:bg-lime-300 text-obsidian font-black text-xs sm:text-sm uppercase tracking-wider transition glow-lime flex items-center justify-center gap-2">
+              <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+              <span class="lang-vi">Đặt Mua Kit #01 — $19 (Code LAUNCH19)</span>
+              <span class="lang-en">Get Starter Kit #01 — $19 (LAUNCH19)</span>
+            </button>
+            <a href="./demo/" class="w-full sm:w-auto py-4 px-5 rounded-2xl border border-white/15 bg-white/5 hover:bg-white/10 text-white font-bold text-xs uppercase tracking-wider text-center transition">
+              <span class="lang-vi">Test Live Demo</span>
+              <span class="lang-en">Live Demo</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Digital Kit 2: Code-Motion Video Studio Starter Kit -->
+        <div class="glass-card rounded-3xl overflow-hidden border border-neonCyan/35 flex flex-col justify-between">
+          <div>
+            <div class="relative aspect-video bg-black overflow-hidden border-b border-white/10">
+              <img src="./assets/Product_Cover_Code_Motion_Kit_1280x720.png" alt="Code-Motion Video Studio Starter Kit v1 Cover" class="w-full h-full object-cover hover:scale-[1.02] transition duration-500" loading="lazy" />
+              <div class="absolute top-4 left-4 px-3 py-1 rounded-full bg-neonCyan text-obsidian font-mono font-black text-xs uppercase shadow-lg">
+                KIT #02 • $29 EARLY-BIRD ($49 RETAIL)
+              </div>
+            </div>
+
+            <div class="p-6 sm:p-8">
+              <div class="flex items-center justify-between text-xs font-mono text-gray-400 mb-2">
+                <span>PYTHON + FFMPEG • 60FPS • -14 LUFS</span>
+                <span class="text-neonCyan font-bold">CODE: MOTION29</span>
+              </div>
+              <h3 class="text-2xl font-black text-white mb-3">
+                <span class="lang-vi">Bộ Kit Code-Motion Video Studio v1 (Render Video 60FPS Bằng Python)</span>
+                <span class="lang-en">Code-Motion Video Studio Starter Kit v1 (Python + FFmpeg 60fps)</span>
+              </h3>
+              <p class="text-sm text-gray-400 leading-relaxed mb-5">
+                <span class="lang-vi">Bỏ ngay gói Adobe $60/tháng &amp; 15 tiếng edit tay. Chạy 1 dòng lệnh Python xuất ngay video 60fps chuẩn Silicon Valley, tự tổng hợp nhạc + SFX không bản quyền và GIF &lt;2.5MB gửi khách B2B.</span>
+                <span class="lang-en">Ditch $60/mo After Effects &amp; 15-hour timelines. Render broadcast-ready 60fps SaaS launches, 9:16 Reels, procedural -14 LUFS audio, and &lt;2.5MB cold-outreach GIFs in 3 minutes.</span>
+              </p>
+
+              <ul class="space-y-2.5 text-xs text-gray-300 mb-6">
+                <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-neonCyan shrink-0 mt-0.5"></i><span><strong>3 Full 60fps Python Render Engines:</strong> 16:9 SaaS Launch, 9:16 AI Receptionist Reel &amp; 9:16 Split-Screen TikTok</span></li>
+                <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-neonCyan shrink-0 mt-0.5"></i><span><strong>Built-in Procedural Sound Designer</strong> (48kHz Stereo Synth + SFX + 2-Pass EBU R128 -14 LUFS)</span></li>
+                <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-neonCyan shrink-0 mt-0.5"></i><span><strong>1-Command &lt;2.5MB Outreach GIF CLI</strong> + Commercial License (tối đa 10 dự án khách hàng)</span></li>
+              </ul>
+
+              <!-- Free Sample Output & Trigger Workflow -->
+              <div class="p-4 rounded-2xl bg-white/[0.03] border border-white/10 mb-6 space-y-2">
+                <div class="text-[11px] font-mono uppercase text-neonLime font-bold flex items-center gap-1.5">
+                  <i data-lucide="film" class="w-3.5 h-3.5"></i>
+                  <span class="lang-vi">Xem Mẫu Video Xuất Từ Bộ Code &amp; Tải Trigger JSON Miễn Phí:</span>
+                  <span class="lang-en">Preview Rendered Output &amp; Free Trigger Workflow:</span>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                  <a href="./renders/TikTok_Short_02_Code_vs_Manual_Edit_9x16_60fps.mp4" target="_blank" class="text-[11px] font-mono px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-neonCyan/20 hover:text-neonCyan border border-white/10 text-gray-300 transition">
+                    ▶️ TikTok #02 Code vs Manual (60fps)
+                  </a>
+                  <a href="./workflows/PA4_to_PA1_Comment_To_DM_Trigger_n8n.json" download class="text-[11px] font-mono px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-neonCyan/20 hover:text-neonCyan border border-white/10 text-gray-300 transition">
+                    ⬇️ PA4→PA1 Auto-DM (.json)
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="px-6 sm:px-8 pb-8 flex flex-col sm:flex-row items-center gap-3">
+            <button type="button" onclick="openKitOrderModal('motion-kit')" class="w-full sm:flex-1 py-4 px-5 rounded-2xl bg-neonCyan hover:bg-cyan-300 text-obsidian font-black text-xs sm:text-sm uppercase tracking-wider transition glow-cyan flex items-center justify-center gap-2">
+              <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+              <span class="lang-vi">Đặt Mua Kit #02 — $29 (Code MOTION29)</span>
+              <span class="lang-en">Get Starter Kit #02 — $29 (MOTION29)</span>
+            </button>
+            <a href="#showreel" class="w-full sm:w-auto py-4 px-5 rounded-2xl border border-white/15 bg-white/5 hover:bg-white/10 text-white font-bold text-xs uppercase tracking-wider text-center transition">
+              <span class="lang-vi">Xem 4 Showreel</span>
+              <span class="lang-en">4 Showreels</span>
+            </a>
           </div>
         </div>
       </div>
@@ -775,6 +999,57 @@
     </div>
   </footer>
 
+  <!-- DIGITAL KIT ORDER MODAL -->
+  <div id="kitOrderModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-md p-4">
+    <div class="glass-card rounded-3xl max-w-lg w-full border border-neonLime/40 p-6 sm:p-8 shadow-2xl relative">
+      <button type="button" onclick="closeKitOrderModal()" class="absolute top-5 right-5 w-9 h-9 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 flex items-center justify-center text-gray-300 hover:text-white transition" aria-label="Close">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+
+      <div id="kitModalBadge" class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-neonLime/15 text-neonLime font-mono text-[11px] font-bold mb-3">
+        INSTANT DIGITAL DELIVERY
+      </div>
+      <h3 id="kitModalTitle" class="text-2xl font-black text-white mb-2">Starter Kit Order</h3>
+      <p id="kitModalDesc" class="text-sm text-gray-400 mb-5"></p>
+
+      <div class="p-4 rounded-2xl bg-obsidian/80 border border-white/10 mb-5 space-y-2 font-mono text-xs">
+        <div class="flex items-center justify-between">
+          <span class="text-gray-400">Early-Bird Offer:</span>
+          <span id="kitModalPrice" class="text-lg font-black text-neonLime">$19 USD</span>
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="text-gray-400">Launch Promo Code:</span>
+          <button type="button" onclick="copyKitPromo()" class="px-2.5 py-1 rounded-lg bg-neonLime/15 text-neonLime border border-neonLime/30 hover:bg-neonLime/25 transition font-bold" id="kitModalPromoBtn">
+            LAUNCH19 (Copy)
+          </button>
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="text-gray-400">Deliverable:</span>
+          <span id="kitModalFile" class="text-neonCyan truncate max-w-[230px]">ZIP + Commercial License</span>
+        </div>
+      </div>
+
+      <form onsubmit="submitKitOrder(event)" class="space-y-3 mb-4">
+        <input id="kitBuyerContact" type="text" required placeholder="Email hoặc Số Zalo nhận link tải .ZIP tức thì..." class="w-full bg-obsidian border border-white/15 rounded-xl px-4 py-3 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-neonLime" />
+        <button type="submit" class="w-full py-3.5 px-5 rounded-xl bg-neonLime hover:bg-lime-300 text-obsidian font-black text-xs uppercase tracking-wider transition glow-lime">
+          <span class="lang-vi">Xác Nhận Nhận Link Đặt Mua &amp; Mã Giảm Giá</span>
+          <span class="lang-en">Unlock Instant Checkout &amp; Promo Link</span>
+        </button>
+      </form>
+
+      <div id="kitOrderConfirmation" class="hidden p-3.5 rounded-xl bg-emerald-500/15 border border-emerald-400/40 text-xs text-emerald-200 leading-relaxed mb-4"></div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-white/10 text-xs font-mono">
+        <a id="kitModalSampleLink" href="./workflows/PA1_1_Dental_AI_Receptionist_n8n.json" download class="text-neonCyan hover:underline">
+          ⬇️ Tải mẫu miễn phí trước
+        </a>
+        <a href="./demo/" class="text-gray-300 hover:text-neonLime">
+          Mở Live Demo Studio →
+        </a>
+      </div>
+    </div>
+  </div>
+
   <!-- JAVASCRIPT LOGIC -->
   <script>
     lucide.createIcons();
@@ -870,6 +1145,25 @@
           return 'Dạ liệu trình bên em hoàn toàn không sưng, không nghỉ dưỡng, làm xong đi tiệc được ngay ạ. Chị cho em xin **Số điện thoại** và **Giờ hẹn dự kiến** để em khóa mã giảm 40% ngay trên hệ thống cho mình nhé!';
         }
       },
+      education: {
+        title: 'AI Cố Vấn Học Thuật — Học Viện Anh Ngữ & IELTS Pro Academy',
+        greeting: 'Chào em/Anh Chị! 🎓 Mình là Thảo Vy — Cố vấn Học thuật AI trực 24/7 của Học viện IELTS Pro Academy. Học viện hỗ trợ chấm **Mini-Test 3 câu (60 giây)** định trình độ ngay tại đây và tặng suất **Test Speaking 1-1 Miễn phí (30 phút)** cùng Giảng viên IELTS 8.5. Mình đang nhắm mục tiêu Band 6.5 hay 7.5+ ạ?',
+        chips: [
+          'Gửi em làm nhanh bài Mini-Test 3 câu IELTS nhé!',
+          'Em chọn 1C, 2B. Câu 3: I prefer studying alone to concentrate better.',
+          'Em là Minh Khôi 0912345678, đặt 19h30 tối mai test Speaking 1-1 Zoom'
+        ],
+        replyLogic: (msg) => {
+          const m = msg.toLowerCase();
+          if (m.includes('09') || m.includes('08') || m.includes('03') || m.includes('đặt') || m.includes('19h30')) {
+            return '✅ Chị đã khóa lịch **Test Speaking 1-1 Miễn phí (30 phút)** vào **19h30 tối mai (Online Zoom)** cùng Giảng viên IELTS 8.5 rồi nhé! Link phòng Zoom & Bản đồ Lộ trình cá nhân hóa đã sẵn sàng gửi qua Zalo cho mình!';
+          }
+          if (m.includes('1c') || m.includes('2b') || m.includes('prefer')) {
+            return '🎯 Xuất sắc! Em đúng cả **1C & 2B**, tư duy Speaking mạch lạc — trình độ ước lượng hiện tại đạt **5.0 – 5.5 IELTS**! Em chỉ cần đi đúng **Chặng 3 Target 6.5 (3 tháng — ưu đãi 9,9 triệu)** kèm Hợp đồng cam kết đầu ra. Em để lại **Họ tên + SĐT Zalo + Khung giờ 19h30 tối mai** để chốt suất Test Speaking 1-1 miễn phí cùng Giảng viên 8.5 nhé!';
+          }
+          return '📝 **MINI-TEST 3 CÂU (60 GIÂY):**<br>1) *"By next year, she ____ English for 6 years."* (A. studies | B. will study | C. will have been studying)<br>2) *"Mitigate adverse impacts"* nghĩa là gì? (A. Tăng tốc | B. Giảm nhẹ tác động tiêu cực | C. Ngăn chặn)<br>3) Trả lời 1–2 câu tiếng Anh: *"Do you prefer studying alone or in a group?"*<br>👉 Nhắn đáp án để chị chấm Band ngay nhé!';
+        }
+      },
       saas: {
         title: 'AI Growth Concierge — B2B SaaS & Enterprise Automation',
         greeting: 'Welcome! ⚡ I am the 24/7 AI Sales Engineer for Thanh Studio. Whether you need a 72-hour SaaS Launch Video (PA4.1) or want to deploy this exact 24/7 AI Receptionist on your company website/Fanpage, I can quote and schedule your architecture call right now. What are you building?',
@@ -895,8 +1189,9 @@
 
     function switchIndustry(key) {
       activeIndustry = key;
-      ['dental', 'medspa', 'saas'].forEach(k => {
+      ['dental', 'medspa', 'education', 'saas'].forEach(k => {
         const btn = document.getElementById('tab-' + k);
+        if (!btn) return;
         if (k === key) {
           btn.className = 'px-5 py-3 rounded-2xl font-bold text-xs sm:text-sm flex items-center gap-2 transition bg-neonLime text-obsidian';
         } else {
@@ -909,16 +1204,17 @@
     function appendMessage(sender, text) {
       const container = document.getElementById('chatMessages');
       const wrapper = document.createElement('div');
+      const formatted = text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
       if (sender === 'ai') {
         wrapper.className = 'flex items-start gap-3';
         wrapper.innerHTML = `
           <div class="w-8 h-8 rounded-xl bg-neonLime/20 border border-neonLime/40 flex items-center justify-center text-neonLime shrink-0 font-mono text-xs font-bold">AI</div>
-          <div class="max-w-xl rounded-2xl rounded-tl-none bg-white/[0.06] border border-white/10 px-4 py-3 text-sm text-gray-100 leading-relaxed">${text}</div>
+          <div class="max-w-xl rounded-2xl rounded-tl-none bg-white/[0.06] border border-white/10 px-4 py-3 text-sm text-gray-100 leading-relaxed">${formatted}</div>
         `;
       } else {
         wrapper.className = 'flex items-start justify-end gap-3';
         wrapper.innerHTML = `
-          <div class="max-w-xl rounded-2xl rounded-tr-none bg-neonLime text-obsidian font-semibold px-4 py-3 text-sm leading-relaxed">${text}</div>
+          <div class="max-w-xl rounded-2xl rounded-tr-none bg-neonLime text-obsidian font-semibold px-4 py-3 text-sm leading-relaxed">${formatted}</div>
         `;
       }
       container.appendChild(wrapper);
@@ -959,6 +1255,84 @@
       if (!val) return;
       input.value = '';
       triggerUserMessage(val);
+    }
+
+    // 4. Digital Starter Kits Order Modal
+    const KIT_CATALOG = {
+      'ai-kit': {
+        badge: 'KIT #01 • N8N + GEMINI 2.5 FLASH • BYOK',
+        title: 'AI Receptionist 24/7 Starter Kit v1',
+        desc: 'Trọn bộ 5 Workflow n8n JSON (Dental, MedSpa, AU/US Solar-HVAC, Education IELTS, Comment-to-DM) + Strict-RAG Knowledge Bases + Hướng dẫn 10 phút + Bản quyền thương mại (5 khách).',
+        price: '$19 USD (Early-Bird • Giá gốc $29)',
+        promo: 'LAUNCH19',
+        file: 'AI_Receptionist_24_7_Starter_Kit_v1.zip',
+        sampleHref: './workflows/PA1_1_Education_IELTS_AI_Receptionist_n8n.json',
+        sampleLabel: '⬇️ Tải mẫu IELTS AI Workflow (.json)'
+      },
+      'motion-kit': {
+        badge: 'KIT #02 • PYTHON + FFMPEG 60FPS STUDIO',
+        title: 'Code-Motion Video Studio Starter Kit v1',
+        desc: 'Trọn bộ 3 Engine Python render video 60fps (16:9 SaaS Launch, 9:16 AI Reel, 9:16 Split-Screen TikTok) + Tự tổng hợp âm thanh -14 LUFS + CLI tạo GIF <2.5MB + Commercial License (10 dự án).',
+        price: '$29 USD (Early-Bird • Giá gốc $49)',
+        promo: 'MOTION29',
+        file: 'Code_Motion_Video_Studio_Starter_Kit_v1.zip',
+        sampleHref: './workflows/PA4_to_PA1_Comment_To_DM_Trigger_n8n.json',
+        sampleLabel: '⬇️ Tải mẫu PA4→PA1 Auto-DM (.json)'
+      }
+    };
+
+    let activeKitId = 'ai-kit';
+
+    function openKitOrderModal(kitId) {
+      activeKitId = kitId;
+      const kit = KIT_CATALOG[kitId] || KIT_CATALOG['ai-kit'];
+      document.getElementById('kitModalBadge').textContent = kit.badge;
+      document.getElementById('kitModalTitle').textContent = kit.title;
+      document.getElementById('kitModalDesc').textContent = kit.desc;
+      document.getElementById('kitModalPrice').textContent = kit.price;
+      document.getElementById('kitModalPromoBtn').textContent = kit.promo + ' (Copy)';
+      document.getElementById('kitModalFile').textContent = kit.file;
+      const sampleEl = document.getElementById('kitModalSampleLink');
+      sampleEl.href = kit.sampleHref;
+      sampleEl.textContent = kit.sampleLabel;
+
+      const conf = document.getElementById('kitOrderConfirmation');
+      conf.classList.add('hidden');
+      conf.textContent = '';
+      document.getElementById('kitBuyerContact').value = '';
+
+      const modal = document.getElementById('kitOrderModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      lucide.createIcons();
+    }
+
+    function closeKitOrderModal() {
+      const modal = document.getElementById('kitOrderModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function copyKitPromo() {
+      const kit = KIT_CATALOG[activeKitId] || KIT_CATALOG['ai-kit'];
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(kit.promo).catch(() => {});
+      }
+      const btn = document.getElementById('kitModalPromoBtn');
+      btn.textContent = kit.promo + ' ✓ Copied!';
+      setTimeout(() => {
+        btn.textContent = kit.promo + ' (Copy)';
+      }, 1800);
+    }
+
+    function submitKitOrder(e) {
+      e.preventDefault();
+      const contact = document.getElementById('kitBuyerContact').value.trim();
+      if (!contact) return;
+      const kit = KIT_CATALOG[activeKitId] || KIT_CATALOG['ai-kit'];
+      const conf = document.getElementById('kitOrderConfirmation');
+      conf.innerHTML = `✅ Đã ghi nhận đăng ký đặt mua <strong>${kit.title}</strong> với mã ưu đãi <strong>${kit.promo}</strong> cho liên hệ <strong>${contact}</strong>! Hệ thống Thanh Studio sẽ gửi link thanh toán Polar.sh / Gumroad &amp; gói <code>${kit.file}</code> trực tiếp qua Zalo/Email trong vòng 5 phút.`;
+      conf.classList.remove('hidden');
     }
 
     // Initialize on load
