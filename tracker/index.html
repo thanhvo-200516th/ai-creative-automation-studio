@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SOLO EMPIRE 2027 — Bảng Theo Dõi Tiến Độ Tự Động (Command Tracker)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { background: #06070A; color: #F1F5F9; font-family: Inter, system-ui, -apple-system, sans-serif; }
+    .glass { background: rgba(15, 23, 42, 0.72); border: 1px solid rgba(148, 163, 184, 0.16); backdrop-filter: blur(12px); }
+    .neon-lime { color: #C4F82A; }
+    .neon-cyan { color: #00F0FF; }
+    .bg-lime-soft { background: rgba(196, 248, 42, 0.12); border: 1px solid rgba(196, 248, 42, 0.35); }
+    .bg-amber-soft { background: rgba(251, 191, 36, 0.12); border: 1px solid rgba(251, 191, 36, 0.35); }
+  </style>
+</head>
+<body class="min-h-screen p-4 md:p-8">
+  <div class="max-w-5xl mx-auto space-y-6">
+    <!-- Top Nav -->
+    <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-800">
+      <div>
+        <div class="text-xs font-mono tracking-widest uppercase neon-cyan">SOLO EMPIRE 2027 • AUTO COMMAND TRACKER</div>
+        <h1 class="text-2xl md:text-3xl font-black mt-1">Bảng Theo Dõi Tiến Độ Thực Chiến (Từ Day 001 → Hôm Nay)</h1>
+        <p class="text-sm text-slate-400 mt-1">Cập nhật tự động bởi Hội đồng Agent • Ngày kiểm kê: <span class="text-white font-semibold">Chủ Nhật, 29/11/2026 (Day 005)</span></p>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <a href="../" class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold">🌐 Portfolio v2</a>
+        <a href="../demo/" class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold">🤖 Live AI Demo</a>
+        <a href="../teleprompter/" class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold">🎙️ Teleprompter</a>
+        <a href="https://drive.google.com/drive/folders/1FpL0ktO1LMMOz-xZfSY9TlJ5ajlfQjZa" target="_blank" class="px-3 py-2 rounded-lg bg-lime-soft neon-lime text-xs font-bold">📱 Google Drive (33 Files)</a>
+      </div>
+    </div>
+
+    <!-- KPI Summary Cards -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+      <div class="glass rounded-2xl p-4">
+        <div class="text-xs text-slate-400 font-mono">TỔNG VIỆC DAY 001 → 005</div>
+        <div class="text-3xl font-black mt-1 text-white">15 <span class="text-sm font-normal text-slate-400">đầu việc</span></div>
+        <div class="text-xs text-slate-400 mt-1">Lịch gốc 25/11 → 29/11/2026</div>
+      </div>
+      <div class="glass rounded-2xl p-4">
+        <div class="text-xs text-slate-400 font-mono">AGENT ĐÃ XỬ LÝ XONG</div>
+        <div class="text-3xl font-black mt-1 neon-lime" id="agent-done-count">11/15</div>
+        <div class="text-xs text-emerald-400 mt-1">73.3% hoàn tất tự động (0đ)</div>
+      </div>
+      <div class="glass rounded-2xl p-4">
+        <div class="text-xs text-slate-400 font-mono">CHỈ CÒN TỰ BẤM NÚT</div>
+        <div class="text-3xl font-black mt-1 text-amber-400" id="human-left-count">4</div>
+        <div class="text-xs text-amber-300 mt-1">Liên quan tài khoản cá nhân</div>
+      </div>
+      <div class="glass rounded-2xl p-4">
+        <div class="text-xs text-slate-400 font-mono">LÀM VƯỢT TIẾN ĐỘ (T12–T1)</div>
+        <div class="text-3xl font-black mt-1 neon-cyan">+18</div>
+        <div class="text-xs text-cyan-300 mt-1">5 n8n • 5 Video • 15 Teasers • 2 ZIP</div>
+      </div>
+    </div>
+
+    <!-- Progress Bar -->
+    <div class="glass rounded-2xl p-5">
+      <div class="flex justify-between items-center mb-2">
+        <span class="text-sm font-bold">Tiến độ Giai đoạn Khởi động (Day 001 – Day 005)</span>
+        <span class="text-sm font-mono neon-lime" id="progress-pct">73%</span>
+      </div>
+      <div class="w-full h-3 bg-slate-800 rounded-full overflow-hidden">
+        <div id="progress-bar" class="h-full bg-gradient-to-r from-cyan-400 to-lime-400 transition-all duration-300" style="width: 73%"></div>
+      </div>
+      <p class="text-xs text-slate-400 mt-2">Tích vào 4 ô màu vàng bên dưới khi bạn làm xong trên điện thoại/máy tính — trạng thái tự động lưu trên trình duyệt của bạn.</p>
+    </div>
+
+    <!-- 4 HUMAN-ONLY TASKS -->
+    <div class="glass rounded-2xl p-5 border-amber-500/40">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-lg font-extrabold text-amber-400">⚡ CHỈ CÒN ĐÚNG 4 ĐẦU VIỆC BẠN CẦN TỰ BẤM NÚT (Tổng ~2 tiếng)</h2>
+        <span class="text-xs font-mono px-2.5 py-1 rounded bg-amber-soft text-amber-300">CẦN TÀI KHOẢN CÁ NHÂN</span>
+      </div>
+      <div id="human-tasks-list" class="space-y-3"></div>
+    </div>
+
+    <!-- 11 AGENT-COMPLETED TASKS (DAY 001 - DAY 005) -->
+    <div class="glass rounded-2xl p-5">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-lg font-extrabold neon-lime">✅ 11/15 ĐẦU VIỆC DAY 001 → DAY 005 ĐÃ ĐƯỢC AGENT HOÀN TẤT 100%</h2>
+        <span class="text-xs font-mono px-2.5 py-1 rounded bg-lime-soft neon-lime">VERIFIED LIVE</span>
+      </div>
+      <div id="agent-tasks-list" class="grid md:grid-cols-2 gap-3 text-sm"></div>
+    </div>
+
+    <!-- BONUS AHEAD OF SCHEDULE -->
+    <div class="glass rounded-2xl p-5">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-lg font-extrabold neon-cyan">🚀 +18 ĐẦU VIỆC THÁNG 12/2026 & THÁNG 01/2027 ĐÃ LÀM VƯỢT TIẾN ĐỘ</h2>
+        <span class="text-xs font-mono px-2.5 py-1 rounded bg-cyan-500/10 border border-cyan-500/30 neon-cyan">WAVE 1 + 2 + 3</span>
+      </div>
+      <div class="grid md:grid-cols-3 gap-3 text-xs text-slate-300">
+        <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800">
+          <div class="font-bold text-white mb-1">⚙️ 5 Workflows n8n Sẵn Chạy</div>
+          Nha khoa, MedSpa, Úc/Mỹ Home Services, Giáo dục/IELTS (Day 049) & Comment-to-DM (Day 022) đã import vào <code>~/.n8n</code>.
+        </div>
+        <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800">
+          <div class="font-bold text-white mb-1">🎬 5 Video 60fps + 4 Ảnh Kênh</div>
+          Showreel #1, #2, #3 + TikTok #02, #03 (<code>-14 LUFS</code>, sạch metadata) + Banner 2560×1440 & 3 Thumbnail YouTube.
+        </div>
+        <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800">
+          <div class="font-bold text-white mb-1">🎯 38 Web Audit + 15 Gói Teaser</div>
+          15 Video 10s + 15 GIF cá nhân hóa chia sẵn 3 đợt (5 hôm nay, 5 Thứ Hai VN, 5 Quốc tế Úc/SG/US).
+        </div>
+        <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800">
+          <div class="font-bold text-white mb-1">📦 2 Sản Phẩm Số `.zip` ($19–$49)</div>
+          Kit #01 AI Receptionist & Kit #02 Code-Motion Video Studio kèm Cover 1280×720 & Copy Gumroad/Polar.sh.
+        </div>
+        <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800">
+          <div class="font-bold text-white mb-1">🌐 GitHub Pages v2 Online 24/7</div>
+          Portfolio Song ngữ + Live AI Demo 4 ngành + Teleprompter + Tracker chạy vĩnh viễn 0đ.
+        </div>
+        <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800">
+          <div class="font-bold text-white mb-1">📱 Đồng Bộ Google Drive (33 Files)</div>
+          Toàn bộ video, ảnh, 15 GIF & 2 ZIP đã có sẵn trên Google Drive riêng tư để mở bằng điện thoại.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const HUMAN_TASKS = [
+      {
+        id: 'h1',
+        day: 'Day 001-002',
+        title: 'Lấy 3 API Key 0đ (Gemini, Groq, Telegram @BotFather)',
+        time: '15 phút',
+        detail: 'Vào aistudio.google.com, console.groq.com và Telegram @BotFather lấy key rồi dán vào file 01_pa1_ai_receptionist/.env để kích hoạt n8n chạy live.',
+        link: 'https://aistudio.google.com/apikey',
+        linkText: 'Mở Google AI Studio →'
+      },
+      {
+        id: 'h2',
+        day: 'Day 002-003',
+        title: 'Tạo/Chuẩn hóa 3 kênh YouTube + TikTok + Facebook & Đăng Bài #01',
+        time: '25 phút',
+        detail: 'Mở Google Drive tải Banner + Video Showreel #02 / TikTok #02 / #03. Gắn link Portfolio 24/7 lên Bio. Ngâm TikTok 15p/ngày, đăng bài FB khai hỏa ngay.',
+        link: 'https://drive.google.com/drive/folders/1FpL0ktO1LMMOz-xZfSY9TlJ5ajlfQjZa',
+        linkText: 'Mở Google Drive lấy Video & Banner →'
+      },
+      {
+        id: 'h3',
+        day: 'Day 004 & Day 006',
+        title: 'Mở Gumroad / Polar.sh + Cal.com & Upload 2 Gói Sản Phẩm Số (.zip)',
+        time: '20 phút',
+        detail: 'Đăng ký Gumroad/Polar.sh (0đ) & Payoneer. Upload 2 file .zip + 2 ảnh Cover trong thư mục 04_San_Pham_So_Upload_Gumroad trên Drive.',
+        link: 'https://gumroad.com',
+        linkText: 'Mở Gumroad (0đ) →'
+      },
+      {
+        id: 'h4',
+        day: 'Hôm nay & Thứ Hai',
+        title: 'Gửi 15 Gói Outreach Cá Nhân Hóa (Đợt 1 Hôm nay • Đợt 2 Thứ Hai • Đợt 3 Quốc tế)',
+        time: '45 phút',
+        detail: 'Mở 3 thư mục GIF trên Drive (03, 05, 06), copy tin nhắn đã soạn sẵn + đính kèm GIF + dán link Demo 24/7 gửi qua Zalo/FB/Email/X DM.',
+        link: '../demo/',
+        linkText: 'Copy Link Live Demo 24/7 →'
+      }
+    ];
+
+    const AGENT_TASKS = [
+      ['Day 001 Ca 1', 'Dựng cây thư mục & Cài n8n v2.8.4 Local trên Linux'],
+      ['Day 001 Ca 3', 'Khóa Định vị Creative Director AI & Bộ Bio Song Ngữ'],
+      ['Day 002 Ca 3', 'Render Bộ Nhận Diện Kênh (Banner 2560×1440 & 3 Thumbnails)'],
+      ['Day 003 Ca 1', 'Chuẩn hóa Pipeline Code-Motion PA4.1 (Showreel #1 60fps)'],
+      ['Day 003 Ca 2', 'Chuẩn hóa Pipeline Talking-Head PA4.2 (Showreel #2 & #3 60fps)'],
+      ['Day 004 Ca 1', 'Cài & Test Cloudflare Tunnel HTTPS + GitHub Pages 24/7'],
+      ['Day 004 Ca 2', 'Xây dựng & Import 6 Node đầu AI Receptionist trên n8n'],
+      ['Day 005 Ca 1', 'Hoàn thiện Node Google Calendar, Sheets & Telegram Alert'],
+      ['Day 005 Ca 2', 'Nạp 4 Knowledge Bases Strict-RAG (Nha khoa, Spa, AU/US, IELTS)'],
+      ['Day 005 Ca 3', 'Chạy Test Thực Chiến 20 Tình Huống Khó (20/20 PASS)'],
+      ['Day 006 Ca 1-3', 'Deploy Portfolio v2 + Live Demo 4 Ngành + Teleprompter + Upload Kit YT #01']
+    ];
+
+    const STORAGE_KEY = 'solo_empire_human_tasks_v1';
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+
+    function render() {
+      const hList = document.getElementById('human-tasks-list');
+      hList.innerHTML = '';
+      let humanDone = 0;
+
+      HUMAN_TASKS.forEach(t => {
+        const checked = Boolean(saved[t.id]);
+        if (checked) humanDone++;
+        const card = document.createElement('div');
+        card.className = `p-4 rounded-xl border transition ${checked ? 'bg-emerald-950/30 border-emerald-500/40 opacity-75' : 'bg-slate-900/90 border-amber-500/30'}`;
+        card.innerHTML = `
+          <div class="flex items-start gap-3">
+            <input type="checkbox" id="${t.id}" ${checked ? 'checked' : ''} class="mt-1 w-5 h-5 accent-lime-400 cursor-pointer" />
+            <div class="flex-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-xs font-mono px-2 py-0.5 rounded bg-slate-800 text-cyan-300">${t.day}</span>
+                <span class="text-xs font-mono text-amber-300">⏱ ${t.time}</span>
+                <label for="${t.id}" class="font-bold cursor-pointer ${checked ? 'line-through text-slate-400' : 'text-white'}">${t.title}</label>
+              </div>
+              <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">${t.detail}</p>
+              <a href="${t.link}" target="_blank" class="inline-block mt-2 text-xs font-bold neon-cyan hover:underline">${t.linkText}</a>
+            </div>
+          </div>`;
+        card.querySelector('input').addEventListener('change', (e) => {
+          saved[t.id] = e.target.checked;
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
+          render();
+        });
+        hList.appendChild(card);
+      });
+
+      const aList = document.getElementById('agent-tasks-list');
+      aList.innerHTML = AGENT_TASKS.map(([day, desc]) => `
+        <div class="flex items-start gap-2.5 p-3 rounded-xl bg-slate-900/70 border border-slate-800">
+          <span class="text-emerald-400 font-bold">✅</span>
+          <div>
+            <div class="text-xs font-mono text-slate-400">${day}</div>
+            <div class="text-slate-200 font-medium">${desc}</div>
+          </div>
+        </div>`).join('');
+
+      const totalDone = 11 + humanDone;
+      const pct = Math.round((totalDone / 15) * 100);
+      document.getElementById('agent-done-count').textContent = `${totalDone}/15`;
+      document.getElementById('human-left-count').textContent = `${4 - humanDone}`;
+      document.getElementById('progress-pct').textContent = `${pct}%`;
+      document.getElementById('progress-bar').style.width = `${pct}%`;
+    }
+    render();
+  </script>
+</body>
+</html>
